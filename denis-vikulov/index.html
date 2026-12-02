@@ -249,6 +249,13 @@ dialog p{color:var(--muted);font-size:14.5px;margin-bottom:8px}
 .rev .st{color:var(--gold-hi);letter-spacing:2px;font-size:13px}
 
 /* свои посёлки */
+.vid{display:inline-flex;align-items:center;gap:12px;justify-self:start;margin-top:4px;padding:8px 16px 8px 8px;border-radius:999px;text-decoration:none;background:var(--surface);border:1px solid var(--gold-line);transition:border-color .15s,background .15s}
+.vid:hover{border-color:var(--gold-hi);background:var(--surface2)}
+.vid .pl{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--gold-ink)}
+.vid .pl svg{width:16px;height:16px;margin-left:2px}
+.vid b{display:block;font-size:15px;line-height:1.2}
+.vid small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+
 .vill{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .v{border-radius:22px;overflow:hidden;background:var(--surface);border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr}
 .v .ph{position:relative;aspect-ratio:4/3;background:var(--surface3) center/cover}
@@ -485,6 +492,7 @@ dialog.view .cap button{flex:none}
         <span class="eyebrow">Свои посёлки</span>
         <h2>Строим малоэтажную Россию: <em>три посёлка под Шелеховом</em></h2>
         <p>Один уже построен, во&nbsp;втором живут семьи, в&nbsp;третьем открыты продажи. Строим и&nbsp;в&nbsp;своих посёлках, и&nbsp;на&nbsp;участке клиента.</p>
+        <a class="vid" href="https://rutube.ru/video/fea5bc9b77586083fafcc396a76bcbd5/" target="_blank" rel="noopener"><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span><b>Живи в&nbsp;Шелехове!</b><small>Видео: почему стоит переехать в&nbsp;Шелехов</small></span></a>
       </div>
       <div class="vill">
         <article class="v">
