@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Денис Викулов: агентство недвижимости «Гарант», свои коттеджные посёлки в Шелеховском районе, инвестиции и жизнь на полную">
 <meta name="theme-color" content="#0B1017">
-<title>Денис Викулов · главный экран</title>
+<title>Денис Викулов · недвижимость и свои посёлки под Иркутском</title>
 <link rel="icon" href="img/avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -208,6 +208,166 @@ dialog h3{font-size:20px;margin-bottom:10px}
 dialog p{color:var(--muted);font-size:14.5px;margin-bottom:8px}
 .msg{background:#0B2E21;border:1px solid #1C5A40;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:14.5px;line-height:1.55;white-space:pre-line;margin:10px 0 14px}
 .msg b{display:block;color:#6EE2A0;font-size:12.5px;margin-bottom:4px}
+
+/* ===== Этап 2: блоки сайта ===== */
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn.sm{padding:11px 16px;font-size:14.5px;border-radius:12px}
+.btn.ghost:hover{border-color:var(--gold-line)}
+.ticks{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.ticks li{position:relative;padding-left:20px;font-size:15px;color:#D5D9E0;line-height:1.5}
+.ticks li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.ticks li b{color:var(--ink)}
+
+/* агентство «Гарант» */
+.garant-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:16px;align-items:start}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.svc>div{padding:18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);display:grid;gap:6px;align-content:start}
+.svc i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--gold-tint);color:var(--gold-hi);box-shadow:inset 0 0 0 1px var(--gold-line);margin-bottom:4px}
+.svc i svg{width:20px;height:20px}
+.svc b{font-size:17px;line-height:1.25}
+.svc span{font-size:14.5px;color:var(--muted);line-height:1.5}
+.gcard{border-radius:22px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.gcard .ph{aspect-ratio:1600/1131;background:#000 url(img/garant-banner.jpg) center/cover}
+.gcard .in{padding:18px;display:grid;gap:14px}
+.rate{display:flex;align-items:center;gap:12px}
+.rate b{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1;color:var(--gold-hi)}
+.rate span{font-size:13.5px;color:var(--muted);line-height:1.4}
+.rate em{font-style:normal;color:var(--gold-hi);letter-spacing:2px}
+.addr{font-size:14.5px;color:#D5D9E0;line-height:1.5}
+.addr a{color:var(--ink);font-weight:700;text-decoration:none}
+.awards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.awards button{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:10px 10px 12px;display:grid;gap:9px;text-align:left;transition:border-color .15s}
+.awards button:hover{border-color:var(--gold-line)}
+.awards span.im{aspect-ratio:4/3;border-radius:10px;background:#F4F1EA center/contain no-repeat}
+.awards b{font-size:14px;line-height:1.3;padding-inline:2px}
+.awards small{font-size:12.5px;color:var(--muted);padding-inline:2px}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.rev{padding:18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);display:grid;gap:12px;align-content:space-between}
+.rev p{font-size:15px;line-height:1.6;color:#E2E5EA}
+.rev .who{font-size:13px;color:var(--muted);line-height:1.4}
+.rev .who b{display:block;color:var(--ink);font-size:14px}
+.rev .st{color:var(--gold-hi);letter-spacing:2px;font-size:13px}
+
+/* свои посёлки */
+.vill{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.v{border-radius:22px;overflow:hidden;background:var(--surface);border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr}
+.v .ph{position:relative;aspect-ratio:4/3;background:var(--surface3) center/cover}
+.v .badge{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:rgb(11 16 23 / .62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgb(255 255 255 / .2)}
+.v .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 10px 2px rgb(240 197 106 / .6)}
+.v .thumbs{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.v .thumbs button{width:58px;height:42px;border-radius:9px;border:1.5px solid rgb(255 255 255 / .75);background:var(--surface3) center/cover;padding:0;box-shadow:0 6px 14px -6px rgb(0 0 0 / .8)}
+.v .in{padding:18px;display:grid;gap:12px;grid-template-rows:auto auto 1fr auto}
+.v .ticks{align-content:start}
+.v .btns .btn.gold{flex:1 1 100%}
+.v h3{font-family:var(--serif);font-weight:500;font-size:27px;line-height:1.1}
+.v .stage-t{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-hi)}
+.v .price{font-weight:800;font-size:15px;color:var(--ink)}
+.v .price span{color:var(--muted);font-weight:500}
+.reestr{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:16px 18px;border-radius:18px;border:1px solid var(--gold-line);background:var(--gold-tint)}
+.reestr p{font-size:15px;color:#E6DCC4;line-height:1.5;max-width:70ch}
+.reestr b{color:var(--ink)}
+
+/* как построить дом: эскроу */
+.esk{position:relative;isolation:isolate;border-radius:28px;overflow:hidden;padding:clamp(22px,4vw,48px);border:1px solid var(--line)}
+.esk::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/zelenaya-dolina/dom-terrasa.jpg) center 60%/cover}
+.esk::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(11 16 23 / .92),rgb(11 16 23 / .78) 45%,rgb(11 16 23 / .9))}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:8px}
+.step{display:grid;gap:8px;align-content:start;padding:16px;border-radius:18px;background:linear-gradient(135deg,rgb(255 255 255 / .12),rgb(255 255 255 / .03) 50%,rgb(214 166 69 / .08)),rgb(11 16 23 / .45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgb(255 255 255 / .18)}
+.step .n{font-family:var(--serif);font-size:30px;line-height:1;color:var(--gold-hi)}
+.step b{font-size:16px;line-height:1.3}
+.step span{font-size:13.5px;color:#C9D0DA;line-height:1.5}
+.esk .why{margin-top:18px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+.esk .why p{font-size:15.5px;color:#E2E5EA;max-width:62ch;line-height:1.55}
+.esk .why p b{color:var(--gold-hi)}
+
+/* инвестиции */
+.inv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:center}
+.inv .ph{aspect-ratio:3/2;border-radius:24px;background:#000 url(img/real-invest.jpg) center/cover;border:1px solid var(--line)}
+.inv .t{display:grid;gap:18px}
+
+/* обо мне */
+.about{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(20px,4vw,52px);align-items:start}
+.about .t{display:grid;gap:18px}
+.quote{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(21px,2.1vw,27px);line-height:1.4;color:#EDE7DA;border-left:3px solid var(--gold);padding-left:18px}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.feats div{padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.feats b{display:block;font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.1;color:var(--gold-hi)}
+.feats span{display:block;font-size:13.5px;color:var(--muted);line-height:1.45;margin-top:4px}
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:118px;gap:10px}
+.gal button{border:0;padding:0;border-radius:16px;background:var(--surface3) center/cover;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .08);transition:transform .2s}
+.gal button:hover{transform:scale(1.015)}
+.gal .big{grid-column:span 4;grid-row:span 2}
+.gal .m{grid-column:span 2}
+.gal .w{grid-column:span 3}
+
+/* квиз */
+.qz{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.qintro{display:grid;gap:18px;align-content:start}
+.getbox{padding:16px 18px;border-radius:18px;border:1px solid rgb(240 197 106 / .45);background:rgb(214 166 69 / .1);display:grid;gap:4px}
+.getbox i{font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-hi)}
+.getbox b{font-size:17px;line-height:1.35}
+.calm{display:flex;flex-wrap:wrap;gap:8px}
+.calm span{font-size:13.5px;font-weight:600;padding:8px 12px;border-radius:999px;background:rgb(255 255 255 / .05);border:1px solid rgb(255 255 255 / .14)}
+.calm span::before{content:"✓ ";color:#6EE2A0}
+.qcard{min-height:380px;align-content:start}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.qtop small{font-size:13px;color:var(--muted);font-weight:600}
+.qback{background:none;border:0;padding:0;color:var(--muted);font-size:14px;font-weight:600}
+.qback:hover{color:var(--gold-hi)}
+.qprog{display:flex;gap:6px}
+.qprog i{flex:1;height:4px;border-radius:2px;background:var(--surface3)}
+.qprog i.on{background:var(--gold)}
+.qh{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.3vw,30px);line-height:1.15}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qopts button{min-height:60px;border-radius:14px;border:1px solid var(--line2);background:var(--surface2);text-align:left;padding:12px 16px;font-weight:600;font-size:15.5px;line-height:1.3;transition:border-color .15s,background .15s}
+.qopts button:hover{border-color:var(--gold);background:var(--gold-tint)}
+.qopts button.main{border-color:var(--gold-line);background:var(--gold-tint)}
+.qopts button small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);margin-top:3px}
+.inp textarea{min-height:96px;border-radius:12px;border:1px solid var(--line2);background:var(--surface2);color:var(--ink);padding:12px 14px;font:500 16px var(--font);letter-spacing:0;text-transform:none;resize:vertical}
+.inp textarea:focus{outline:none;border-color:var(--gold)}
+.inp.err input{border-color:#E07A5F}
+.hint{font-size:12.5px;color:#E07A5F;letter-spacing:0;text-transform:none;font-weight:500}
+.ways{display:flex;flex-wrap:wrap;gap:6px}
+.promise{font-size:13px;color:var(--muted)}
+
+/* контакты */
+.kont{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kont>div{padding:20px;border-radius:20px;background:var(--surface);border:1px solid var(--line);display:grid;gap:12px;align-content:start}
+.kont .lbl{margin:0}
+.kont .big{font-variant-numeric:lining-nums;font-family:var(--serif);font-size:24px;line-height:1.25;color:var(--ink);text-decoration:none}
+.kont p{color:#D5D9E0;font-size:15px;line-height:1.5}
+
+/* окно с документом или фото */
+dialog.view{width:min(920px,calc(100vw - 24px));padding:12px;background:#0E141D}
+dialog.view img{display:block;width:100%;max-height:78vh;object-fit:contain;border-radius:12px;background:#000}
+dialog.view .cap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 4px 2px}
+dialog.view .cap p{margin:0;color:#D5D9E0}
+dialog.view .cap button{flex:none}
+
+@media (max-width:1100px){
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .vill{grid-template-columns:1fr 1fr}
+  .awards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:960px){
+  .garant-grid,.inv,.about,.qz{grid-template-columns:1fr}
+  .revs,.kont{grid-template-columns:1fr}
+  .inv .ph{order:-1}
+}
+@media (max-width:640px){
+  .svc{grid-template-columns:1fr}
+  .vill{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .step{grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:start}
+  .step .n{grid-row:span 2;font-size:26px}
+  .qopts{grid-template-columns:1fr}
+  .qopts button{min-height:52px}
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:110px}
+  .gal .big{grid-column:span 2;grid-row:span 2}
+  .gal .m,.gal .w{grid-column:span 1}
+  .feats b{font-size:21px}
+  .esk{border-radius:22px}
+}
 </style>
 </head>
 <body>
@@ -216,15 +376,15 @@ dialog p{color:var(--muted);font-size:14.5px;margin-bottom:8px}
   <div class="wrap">
     <a class="logo" href="#top"><span class="mono">ДВ</span><b>Денис Викулов</b></a>
     <nav aria-label="Разделы">
-      <a href="#struktura">Агентство «Гарант»</a>
-      <a href="#struktura">Посёлки</a>
-      <a href="#struktura">Инвестиции</a>
-      <a href="#struktura">Обо мне</a>
-      <a href="#kviz">Контакты</a>
+      <a href="#garant">Агентство «Гарант»</a>
+      <a href="#poselki">Посёлки</a>
+      <a href="#invest">Инвестиции</a>
+      <a href="#obo-mne">Обо мне</a>
+      <a href="#kontakty">Контакты</a>
     </nav>
     <div class="h-right">
-      <a class="ic soc" href="#struktura" aria-label="Rutube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></a>
-      <a class="ic soc" href="#struktura" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.8 17.5c-5.6 0-8.8-3.9-8.9-10.3h2.8c.1 4.7 2.1 6.7 3.8 7.1V7.2h2.6v4c1.6-.2 3.3-2 3.9-4h2.6c-.4 2.5-2.3 4.3-3.6 5.1 1.3.6 3.4 2.3 4.2 5.2h-2.9c-.6-1.9-2.2-3.4-4.2-3.6v3.6z"/></svg></a>
+      <a class="ic soc" href="https://rutube.ru/channel/46363543/playlists/" target="_blank" rel="noopener" aria-label="Rutube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></a>
+      <a class="ic soc" href="https://vkvideo.ru/playlist/-212232018_1/season_0" target="_blank" rel="noopener" aria-label="VK Видео"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.8 17.5c-5.6 0-8.8-3.9-8.9-10.3h2.8c.1 4.7 2.1 6.7 3.8 7.1V7.2h2.6v4c1.6-.2 3.3-2 3.9-4h2.6c-.4 2.5-2.3 4.3-3.6 5.1 1.3.6 3.4 2.3 4.2 5.2h-2.9c-.6-1.9-2.2-3.4-4.2-3.6v3.6z"/></svg></a>
       <a class="btn gold h-cta" href="#kviz">Написать Денису</a>
       <button class="ic menu" type="button" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
@@ -245,13 +405,13 @@ dialog p{color:var(--muted);font-size:14.5px;margin-bottom:8px}
           <small>Три коротких вопроса, и&nbsp;заявка уходит Денису в&nbsp;мессенджер</small>
         </div>
       </div>
-      <a class="sber" href="#struktura">Золотой партнёр Сбербанка <small>· Домклик</small></a>
+      <a class="sber" href="#garant" data-img="img/dokumenty/domklik-zolotoj-partner-2021.jpg" data-cap="Домклик: «Золотой партнёр», диплом с&nbsp;QR-кодом для проверки подлинности">Золотой партнёр Сбербанка <small>· Домклик</small></a>
       <span class="sign">Денис Викулов</span>
       <div class="go" role="navigation" aria-label="Направления">
-        <a href="#struktura"><span class="pic" style="background-image:url(img/garant-shirokij.jpg)"></span><span><b>Агентство «Гарант»</b><small>Купить, продать, ипотека, юрист</small></span><span class="ar">→</span></a>
-        <a href="#struktura"><span class="pic" style="background-image:url(img/dom-noch.jpg);background-position:50% 55%"></span><span><b>Свои посёлки</b><small>Три посёлка под Шелеховом</small></span><span class="ar">→</span></a>
-        <a href="#struktura"><span class="pic" style="background-image:url(img/real-invest-shirokij.jpg);background-position:50% 60%"></span><span><b>Инвестиции</b><small>Россия и&nbsp;зарубеж</small></span><span class="ar">→</span></a>
-        <a href="#struktura"><span class="pic gold" style="background-image:url(img/frirayd.jpg);background-position:45% 40%"></span><span><b>Обо мне</b><small>Днём брус и&nbsp;бетон, утром сделка</small></span><span class="ar">→</span></a>
+        <a href="#garant"><span class="pic" style="background-image:url(img/garant-shirokij.jpg)"></span><span><b>Агентство «Гарант»</b><small>Купить, продать, ипотека, юрист</small></span><span class="ar">→</span></a>
+        <a href="#poselki"><span class="pic" style="background-image:url(img/dom-noch.jpg);background-position:50% 55%"></span><span><b>Свои посёлки</b><small>Три посёлка под Шелеховом</small></span><span class="ar">→</span></a>
+        <a href="#invest"><span class="pic" style="background-image:url(img/real-invest-shirokij.jpg);background-position:50% 60%"></span><span><b>Инвестиции</b><small>Россия и&nbsp;зарубеж</small></span><span class="ar">→</span></a>
+        <a href="#obo-mne"><span class="pic gold" style="background-image:url(img/frirayd.jpg);background-position:45% 40%"></span><span><b>Обо мне</b><small>Днём брус и&nbsp;бетон, утром сделка</small></span><span class="ar">→</span></a>
       </div>
     </div>
   </div>
@@ -259,89 +419,213 @@ dialog p{color:var(--muted);font-size:14.5px;margin-bottom:8px}
 
   <div class="wrap napr" id="vhody">
     <div class="stats">
-      <a href="#struktura"><b>с 2007 года</b><span>в&nbsp;недвижимости</span><i>свидетельство</i></a>
-      <a href="#struktura"><b>Топ-100</b><span>агентств России по&nbsp;версии Домклик</span><i>диплом</i></a>
-      <a href="#struktura"><b>Сбербанк</b><span>золотой партнёр, аккредитованный застройщик</span><i>сертификат</i></a>
-      <a href="#struktura"><b>4,9</b><span>на&nbsp;Яндексе, 27 оценок</span><i>отзывы</i></a>
-      <a href="#struktura"><b>3 посёлка</b><span>строим сами</span><i>смотреть</i></a>
+      <a href="#garant" data-img="img/dokumenty/svidetelstvo-ip-2007.jpg" data-cap="Свидетельство о&nbsp;регистрации, 5&nbsp;декабря 2007"><b>с 2007 года</b><span>в&nbsp;недвижимости</span><i>свидетельство</i></a>
+      <a href="#garant" data-img="img/dokumenty/domklik-top-100-2024.jpg" data-cap="Домклик: ТОП-100 агентств недвижимости России, 1&nbsp;полугодие 2024"><b>Топ-100</b><span>агентств России по&nbsp;версии Домклик</span><i>диплом</i></a>
+      <a href="#garant" data-img="img/dokumenty/domklik-zolotoj-partner-2021.jpg" data-cap="Домклик: «Золотой партнёр»"><b>Сбербанк</b><span>золотой партнёр, аккредитованный застройщик</span><i>сертификат</i></a>
+      <a href="https://yandex.ru/profile/111247031015" target="_blank" rel="noopener"><b>4,9</b><span>на&nbsp;Яндексе, 27 оценок</span><i>отзывы</i></a>
+      <a href="#poselki"><b>3 посёлка</b><span>строим сами</span><i>смотреть</i></a>
     </div>
   </div>
 
-  <section id="struktura">
+  <section id="garant">
     <div class="wrap">
       <div class="sec-h">
-        <span class="eyebrow">Структура сайта</span>
-        <h2>Всё о&nbsp;вас на&nbsp;одной странице: <em>сначала дело, потом характер</em></h2>
-        <p>Сейчас это разбросано по&nbsp;Rutube, ВК, Яндекс Картам, Авито и&nbsp;презентациям. Здесь человек за&nbsp;минуту понимает, кто вы и&nbsp;с&nbsp;чем к&nbsp;вам прийти.</p>
+        <span class="eyebrow">Агентство недвижимости «Гарант»</span>
+        <h2>Купить, продать, оформить ипотеку <em>в&nbsp;одних руках</em></h2>
+        <p>С&nbsp;2007 года в&nbsp;Шелехове, Иркутске и&nbsp;по&nbsp;всей Иркутской области. Двое специалистов ведут квартиры, двое дома. Денис контролирует каждую сделку, а&nbsp;юрист проверяет документы до&nbsp;последней подписи.</p>
       </div>
-      <div class="blocks">
-        <div class="blk"><span class="no">01</span><h3>Главный экран</h3><p>Фото на&nbsp;стройке, «Строю и&nbsp;продаю дома под Иркутском», кнопка «Написать Денису» и&nbsp;справа четыре кнопки направлений в&nbsp;чёрно-золотом. Под экраном цифры с&nbsp;документами.</p></div>
-        <div class="blk"><span class="no">02</span><h3>Цифры и&nbsp;доверие</h3><p>С&nbsp;2007 года, аккредитованный застройщик и&nbsp;золотой партнёр Сбербанка, топ-100 Домклик, дипломы.</p></div>
-        <div class="blk"><span class="no">03</span><h3>Агентство «Гарант»</h3><p>Покупка, продажа, льготные ипотеки (семейная, сельская, IT), маткапитал, юрист и&nbsp;суд. Команда и&nbsp;отзывы с&nbsp;Яндекса.</p></div>
-        <div class="blk"><div class="pic" style="background-image:url(img/dom-render.jpg)"></div><span class="no">04</span><h3>Строим малоэтажную Россию</h3><p>Три посёлка карточками: фото, площадь домов, ипотека, кнопки «Презентация» и&nbsp;«Видео», плейлист «Обзоры домов».</p></div>
-        <div class="blk"><span class="no">05</span><h3>Как купить дом</h3><p>Пять шагов через эскроу-счёт: деньги лежат в&nbsp;банке, пока дом не&nbsp;построен и&nbsp;не&nbsp;поставлен на&nbsp;кадастр.</p></div>
-        <div class="blk"><span class="no">06</span><h3>Инвестиции</h3><p>Россия и&nbsp;зарубеж, «Риелторы России», сделки между городами, флиппинг квартир с&nbsp;примером «до и&nbsp;после».</p></div>
-        <div class="blk"><div class="pic" style="background-image:url(img/vershina.jpg);background-position:50% 40%"></div><span class="no">07</span><h3>Обо мне</h3><p>Днём брус с&nbsp;бригадами, утром сделка в&nbsp;галстуке. Эльбрус и&nbsp;200&nbsp;км по&nbsp;льду Байкала как характер: такой человек доведёт сделку до&nbsp;конца. Кнопки на&nbsp;плейлисты «Спорт» и&nbsp;«Путешествия».</p></div>
-        <div class="blk"><span class="no">08</span><h3>Квиз «Чем могу помочь?»</h3><p>Три вопроса, и&nbsp;заявка приходит уже с&nbsp;пометкой: покупатель, продавец, инвестор или вопрос к&nbsp;юристу.</p></div>
-        <div class="blk"><span class="no">09</span><h3>Контакты и&nbsp;все каналы</h3><p>Офис в&nbsp;Шелехове на&nbsp;карте, мессенджеры, Rutube, ВК и&nbsp;YouTube одной строкой.</p></div>
+      <div class="garant-grid">
+        <div class="svc">
+          <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></i><b>Покупка</b><span>Готовые дома, квартиры и&nbsp;участки по&nbsp;Иркутской области. Подберём под бюджет и&nbsp;проверим историю объекта.</span></div>
+          <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V7l-8-4-8 4v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9Z"/><path d="m9 12 2 2 4-4"/></svg></i><b>Продажа</b><span>Оценим, за&nbsp;сколько реально продать, найдём покупателя и&nbsp;проведём сделку без нервов.</span></div>
+          <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></i><b>Ипотека</b><span>Семейная, сельская, IT. Поможем с&nbsp;одобрением, Сбербанк назвал «Гарант» лидером по&nbsp;ипотечным сделкам.</span></div>
+          <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5"/><path d="M15 15c2.5 0 6 1 6 4"/></svg></i><b>Маткапитал и&nbsp;доли</b><span>Выделим доли детям и&nbsp;оформим маткапитал так, чтобы банк и&nbsp;опека приняли документы с&nbsp;первого раза.</span></div>
+          <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 7a3 3 0 0 0 6 0Z"/><path d="m19 7-3 7a3 3 0 0 0 6 0Z"/><path d="M8 21h8"/></svg></i><b>Юрист и&nbsp;суд</b><span>Проверка документов, сложные сделки, защита в&nbsp;суде. Денис сам юрист по&nbsp;образованию.</span></div>
+          <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></i><b>Сделки между городами</b><span>С&nbsp;партнёрами из&nbsp;сообщества «Риелторы России»: продать в&nbsp;Иркутске и&nbsp;купить в&nbsp;другом городе одной цепочкой.</span></div>
+        </div>
+        <aside class="gcard">
+          <div class="ph" role="img" aria-label="Агентство недвижимости «Гарант»"></div>
+          <div class="in">
+            <div class="rate"><b>4,9</b><span><em>★★★★★</em><br>27 оценок и&nbsp;18 отзывов на&nbsp;Яндексе</span></div>
+            <p class="addr">Шелехов, 4-й микрорайон, 30А, офис&nbsp;93<br><a href="tel:+79647445555">+7 964 744-55-55</a></p>
+            <div class="btns">
+              <a class="btn gold sm" href="https://go.2gis.com/IdK7C" target="_blank" rel="noopener">Открыть в&nbsp;2ГИС</a>
+              <a class="btn ghost sm" href="https://yandex.ru/maps/-/CXgyvV-s" target="_blank" rel="noopener">Яндекс Карты</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <div class="awards">
+        <button type="button" data-img="img/dokumenty/domklik-top-100-2024.jpg" data-cap="Домклик: «Гарант» в&nbsp;ТОП-100 агентств недвижимости России, 1&nbsp;полугодие 2024"><span class="im" style="background-image:url(img/dokumenty/domklik-top-100-2024.jpg)"></span><b>ТОП-100 агентств России</b><small>Домклик, 2024</small></button>
+        <button type="button" data-img="img/dokumenty/domklik-1-mesto-shelehov-2024.jpg" data-cap="Домклик: 1&nbsp;место по&nbsp;количеству сделок в&nbsp;Шелехове, 2024"><span class="im" style="background-image:url(img/dokumenty/domklik-1-mesto-shelehov-2024.jpg)"></span><b>1&nbsp;место по&nbsp;сделкам в&nbsp;Шелехове</b><small>Домклик, 2024</small></button>
+        <button type="button" data-img="img/dokumenty/domklik-zolotoj-partner-2021.jpg" data-cap="Домклик: «Золотой партнёр», диплом с&nbsp;QR-кодом для проверки подлинности"><span class="im" style="background-image:url(img/dokumenty/domklik-zolotoj-partner-2021.jpg)"></span><b>Золотой партнёр</b><small>Домклик и&nbsp;Сбербанк</small></button>
+        <button type="button" data-img="img/dokumenty/sber-lider-ipoteka-2022.jpg" data-cap="Сбербанк: лидер по&nbsp;количеству ипотечных сделок, декабрь 2022"><span class="im" style="background-image:url(img/dokumenty/sber-lider-ipoteka-2022.jpg)"></span><b>Лидер по&nbsp;ипотечным сделкам</b><small>Сбербанк, 2022</small></button>
+      </div>
+      <div class="revs">
+        <div class="rev"><span class="st">★★★★★</span><p>Одно из&nbsp;лучших агентств в&nbsp;области. Денис и&nbsp;его команда действительно решают! Решают то, что не&nbsp;могут сделать другие!</p><span class="who"><b>Владимир Анисимов</b>Яндекс Карты · «Гарант» · декабрь 2024</span></div>
+        <div class="rev"><span class="st">★★★★★</span><p>Работают с&nbsp;льготными ипотеками: семейная, сельская, айти. Помогают спроектировать дом под себя. Ведут сделку от&nbsp;начала до&nbsp;конца.</p><span class="who"><b>Покупательница дома</b>Яндекс Карты · «Квартал Семейный» · июль</span></div>
+        <div class="rev"><span class="st">★★★★★</span><p>Поговорил с&nbsp;местными жителями. Они хвалят: не&nbsp;нужно думать о&nbsp;вывозе мусора и&nbsp;освещении, всё оперативно решает управляющая компания. И&nbsp;материалы качественные, дома тёплыми оказались.</p><span class="who"><b>Алексей Юрьевич</b>Яндекс Карты · «Квартал Семейный» · декабрь 2024</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="poselki" class="quiz">
+    <div class="wrap">
+      <div class="sec-h">
+        <span class="eyebrow">Свои посёлки</span>
+        <h2>Строим малоэтажную Россию: <em>три посёлка под Шелеховом</em></h2>
+        <p>Один уже построен, во&nbsp;втором живут семьи, в&nbsp;третьем открыты продажи. Строим и&nbsp;в&nbsp;своих посёлках, и&nbsp;на&nbsp;участке клиента.</p>
+      </div>
+      <div class="vill">
+        <article class="v">
+          <div class="ph" style="background-image:url(img/krylatyj/dom.jpg)">
+            <span class="badge">Построен · с&nbsp;2013 года</span>
+            <div class="thumbs"><button type="button" aria-label="Лестница внутри" style="background-image:url(img/krylatyj/lestnica.jpg)" data-img="img/krylatyj/lestnica.jpg" data-cap="«Крылатый»: дом из&nbsp;бруса внутри"></button><button type="button" aria-label="Балкон" style="background-image:url(img/krylatyj/balkon.jpg)" data-img="img/krylatyj/balkon.jpg" data-cap="«Крылатый»: балкон второго этажа"></button><button type="button" aria-label="Планировка" style="background-image:url(img/krylatyj/plan.jpg);background-color:#fff" data-img="img/krylatyj/plan.jpg" data-cap="«Крылатый»: одноэтажный проект 71&nbsp;м², три спальни, кухня-гостиная 27,6&nbsp;м²"></button></div>
+          </div>
+          <div class="in">
+            <span class="stage-t">ЖК «Крылатый»</span>
+            <h3>Дома из&nbsp;бруса с&nbsp;балконом</h3>
+            <ul class="ticks">
+              <li>Первый посёлок Дениса, строится с&nbsp;2013 года, третья очередь с&nbsp;2022</li>
+              <li>Двухэтажные дома и&nbsp;одноэтажный проект <b>71&nbsp;м²</b>: три спальни, кухня-гостиная 27,6&nbsp;м², терраса и&nbsp;навес для машины</li>
+            </ul>
+            <div class="btns"><a class="btn ghost sm" href="https://rutube.ru/plst/633739/" target="_blank" rel="noopener">Обзоры домов</a><button class="btn gold sm" type="button" data-q="build">Узнать цену</button></div>
+          </div>
+        </article>
+        <article class="v">
+          <div class="ph" style="background-image:url(img/dom-render.jpg)">
+            <span class="badge">Живут семьи</span>
+          </div>
+          <div class="in">
+            <span class="stage-t">«Квартал Семейный»</span>
+            <h3>Дома до&nbsp;120&nbsp;м² для&nbsp;семьи</h3>
+            <ul class="ticks">
+              <li>Гостиная, три спальни, гараж и&nbsp;терраса</li>
+              <li>Шелеховский район, Баклашинское МО. Дороги, свет и&nbsp;вывоз мусора берёт на&nbsp;себя управляющая компания</li>
+              <li><b>4,4</b> на&nbsp;Яндекс Картах</li>
+            </ul>
+            <div class="btns"><a class="btn ghost sm" href="https://docs.google.com/presentation/d/1VDyEpaXGtqfi9tIVpiSGKKW_vYiS1apyTbxB-d2v8Yw/edit" target="_blank" rel="noopener">Презентация</a><a class="btn ghost sm" href="https://rutube.ru/video/056b072ab7c10546286d2515f2a398f5/" target="_blank" rel="noopener">Видео</a><button class="btn gold sm" type="button" data-q="build">Узнать цену</button></div>
+          </div>
+        </article>
+        <article class="v">
+          <div class="ph" style="background-image:url(img/zelenaya-dolina/kostrovaya-zona-vecher.jpg)">
+            <span class="badge">Продажи открыты</span>
+            <div class="thumbs"><button type="button" aria-label="Дом днём" style="background-image:url(img/zelenaya-dolina/dom-naves.jpg)" data-img="img/zelenaya-dolina/dom-naves.jpg" data-cap="«Зелёная долина»: дом с&nbsp;навесом и&nbsp;террасой"></button><button type="button" aria-label="Кухня-гостиная" style="background-image:url(img/zelenaya-dolina/gostinaya-kuhnya.jpg)" data-img="img/zelenaya-dolina/gostinaya-kuhnya.jpg" data-cap="«Зелёная долина»: кухня-гостиная 20,8&nbsp;м²"></button><button type="button" aria-label="Планировка" style="background-image:url(img/zelenaya-dolina/plan.jpg);background-color:#fff" data-img="img/zelenaya-dolina/plan.jpg" data-cap="«Зелёная долина»: планировка дома"></button></div>
+          </div>
+          <div class="in">
+            <span class="stage-t">«Зелёная долина» · д.&nbsp;Олха</span>
+            <h3>Одноэтажный дом с&nbsp;двумя террасами</h3>
+            <ul class="ticks">
+              <li>Кухня-гостиная 20,8&nbsp;м², спальня и&nbsp;две детские, санузел с&nbsp;ванной</li>
+              <li>Две террасы по&nbsp;20&nbsp;м² и&nbsp;навес для машины</li>
+              <li class="price">от 6,2 млн&nbsp;₽ <span>· можно с&nbsp;семейной ипотекой и&nbsp;маткапиталом</span></li>
+            </ul>
+            <div class="btns"><a class="btn ghost sm" href="https://docs.google.com/presentation/d/1Jeiw2WUmfebiTLP85RVFpe6CXDYYuny0nmIDwinhNyg/edit" target="_blank" rel="noopener">Презентация</a><a class="btn ghost sm" href="https://rutube.ru/video/056b072ab7c10546286d2515f2a398f5/" target="_blank" rel="noopener">Видео</a><button class="btn gold sm" type="button" data-q="build">Посчитать платёж</button></div>
+          </div>
+        </article>
+      </div>
+      <div class="reestr">
+        <p><b>Аккредитованный застройщик Сбербанка.</b> Проверить нас можно в&nbsp;государственном реестре подрядчиков: Строим.дом.рф, ID&nbsp;7777.</p>
+        <a class="btn ghost sm" href="https://xn--h1aieheg.xn--d1aqf.xn--p1ai/contractor/7777" target="_blank" rel="noopener">Открыть реестр</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="eskrou">
+    <div class="wrap">
+      <div class="esk">
+        <div class="sec-h">
+          <span class="eyebrow">Как построить дом</span>
+          <h2>Дом с&nbsp;ипотекой и&nbsp;маткапиталом: <em>пять шагов через эскроу</em></h2>
+          <p>Ваши деньги лежат в&nbsp;банке, пока дом не&nbsp;готов. Мы получаем их&nbsp;только после сдачи.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="n">1</span><b>Участок и&nbsp;проект</b><span>Свой участок, в&nbsp;нашем посёлке или подберём новый</span></div>
+          <div class="step"><span class="n">2</span><b>Договор и&nbsp;ипотека</b><span>Помогаем с&nbsp;одобрением, маткапитал и&nbsp;семейная ипотека работают на&nbsp;стройку</span></div>
+          <div class="step"><span class="n">3</span><b>Деньги на&nbsp;эскроу</b><span>Счёт в&nbsp;банке. До&nbsp;сдачи дома мы&nbsp;к&nbsp;деньгам не&nbsp;прикасаемся</span></div>
+          <div class="step"><span class="n">4</span><b>Строим</b><span>Отчитываемся перед банком и&nbsp;на&nbsp;портале Строим.дом.рф</span></div>
+          <div class="step"><span class="n">5</span><b>Ключи</b><span>Кадастр, акт приёма-передачи и&nbsp;залог в&nbsp;банке. До&nbsp;этого шага вас ведёт наша команда</span></div>
+        </div>
+        <div class="why">
+          <p>Почему мы предлагаем строить: <b>на&nbsp;стройку работают семейная ипотека и&nbsp;маткапитал</b>, а&nbsp;на&nbsp;готовый дом маткапитал не&nbsp;взять и&nbsp;ставка выше.</p>
+          <button class="btn gold" type="button" data-q="build">Посчитать платёж за&nbsp;дом</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="invest" class="quiz">
+    <div class="wrap inv">
+      <div class="ph" role="img" aria-label="Сцена Real Invest"></div>
+      <div class="t">
+        <div class="sec-h" style="margin:0">
+          <span class="eyebrow">Инвестиции</span>
+          <h2>Вкладываю в&nbsp;недвижимость <em>сам и&nbsp;вместе с&nbsp;инвесторами</em></h2>
+        </div>
+        <ul class="ticks">
+          <li>Объекты в&nbsp;Иркутской области, по&nbsp;всей России и&nbsp;за&nbsp;рубежом</li>
+          <li>Сделки между городами с&nbsp;партнёрами из&nbsp;сообщества «Риелторы России»</li>
+          <li>Наставник направления «Загородный девелопмент» в&nbsp;клубе «Лаборатория девелопмента», 2025</li>
+        </ul>
+        <div class="btns"><button class="btn gold" type="button" data-q="ask">Задать вопрос</button><button class="btn ghost" type="button" data-img="img/dokumenty/nastavnik-laboratoriya-developmenta-2025.jpg" data-cap="Благодарственное письмо наставнику направления «Загородный девелопмент», 2025">Благодарственное письмо</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="obo-mne">
+    <div class="wrap about">
+      <div class="t">
+        <div class="sec-h" style="margin:0">
+          <span class="eyebrow">Обо мне</span>
+          <h2>Строй своё дело, <em>живи по&nbsp;своим правилам</em></h2>
+        </div>
+        <blockquote class="quote">Днём разгружаю брус с&nbsp;бригадами и&nbsp;принимаю бетон, а&nbsp;утром в&nbsp;рубашке с&nbsp;галстуком лечу на&nbsp;сделку.</blockquote>
+        <p class="sub">Мне 46. Юрист по&nbsp;образованию, в&nbsp;недвижимости с&nbsp;2007 года. Горы и&nbsp;долгие маршруты для меня то&nbsp;же, что и&nbsp;сделки: если начал, дойду до&nbsp;конца.</p>
+        <div class="feats">
+          <div><b>Эльбрус</b><span>пешком со&nbsp;сноубордом наверх и&nbsp;на&nbsp;доске вниз</span></div>
+          <div><b>200&nbsp;км</b><span>по&nbsp;льду Байкала за&nbsp;2&nbsp;дня пешком</span></div>
+          <div><b>Ольхон</b><span>на&nbsp;велосипедах с&nbsp;друзьями</span></div>
+          <div><b>«Суперниндзя»</b><span>участник спортивного шоу</span></div>
+        </div>
+        <div class="btns"><a class="btn ghost sm" href="https://rutube.ru/plst/638279/" target="_blank" rel="noopener">Путешествия на&nbsp;Rutube</a><a class="btn ghost sm" href="https://vkvideo.ru/playlist/-212232018_2/season_0" target="_blank" rel="noopener">Путешествия в&nbsp;VK&nbsp;Видео</a></div>
+      </div>
+      <div class="gal">
+        <button class="big" type="button" style="background-image:url(img/vershina.jpg);background-position:50% 40%" data-img="img/vershina.jpg" data-cap="На&nbsp;вершине" aria-label="Фото на вершине"></button>
+        <button class="m" type="button" style="background-image:url(img/frirayd.jpg);background-position:45% 40%" data-img="img/frirayd.jpg" data-cap="Фрирайд" aria-label="Фрирайд"></button>
+        <button class="m" type="button" style="background-image:url(img/baikal.jpg);background-position:60% 40%" data-img="img/baikal.jpg" data-cap="200&nbsp;километров по&nbsp;Байкалу" aria-label="Байкал"></button>
+        <button class="w" type="button" style="background-image:url(img/spusk.jpg)" data-img="img/spusk.jpg" data-cap="Спуск на&nbsp;сноуборде" aria-label="Спуск на сноуборде"></button>
+        <button class="w" type="button" style="background-image:url(img/kajt.jpg)" data-img="img/kajt.jpg" data-cap="Кайт" aria-label="Кайт"></button>
       </div>
     </div>
   </section>
 
   <section class="quiz" id="kviz">
     <div class="wrap qz">
-      <div>
-        <div class="sec-h" style="margin-bottom:0">
-          <span class="eyebrow">Квиз</span>
-          <h2>Чем могу <em>помочь?</em></h2>
-          <p>Три коротких ответа, и&nbsp;Денис сразу понимает, с&nbsp;чем вы пришли и&nbsp;кому из&nbsp;команды передать заявку.</p>
+      <div class="qintro">
+        <div class="sec-h" style="margin:0">
+          <span class="eyebrow">Чем могу помочь?</span>
+          <h2>Три вопроса, и&nbsp;мы подберём <em>решение под&nbsp;вас</em></h2>
+          <p>Строим дома под семейную ипотеку с&nbsp;маткапиталом, продаём и&nbsp;покупаем жильё по&nbsp;Иркутской области.</p>
         </div>
-        <div class="side-list">
-          <div><i>1</i><span><b>Покупка или продажа</b>квартира, дом, участок в&nbsp;Шелехове и&nbsp;районе</span></div>
-          <div><i>2</i><span><b>Дом в&nbsp;своём посёлке</b>с&nbsp;проектом под вас и&nbsp;льготной ипотекой</span></div>
-          <div><i>3</i><span><b>Инвестиции и&nbsp;юрист</b>сделки в&nbsp;других городах, сложные случаи, суд</span></div>
-        </div>
+        <div class="getbox"><i>Что вы получите</i><b id="qget">Подборку и&nbsp;расчёт под вашу ситуацию</b></div>
+        <p class="promise">Не&nbsp;названиваем. Ответим один раз и&nbsp;туда, где вам удобно.</p>
+        <div class="calm"><span>Все сделки через эскроу</span><span>Юрист контролирует сделку</span><span>4,9 на&nbsp;Яндексе</span></div>
       </div>
       <form class="qcard" id="qform" novalidate>
-        <div><span class="lbl">Что нужно</span>
-          <div class="opts" data-q="need">
-            <label><input type="radio" name="need" value="Купить квартиру или дом" checked><span>Купить</span></label>
-            <label><input type="radio" name="need" value="Продать недвижимость"><span>Продать</span></label>
-            <label><input type="radio" name="need" value="Дом в посёлке Дениса"><span>Дом в&nbsp;посёлке</span></label>
-            <label><input type="radio" name="need" value="Инвестировать"><span>Инвестировать</span></label>
-            <label><input type="radio" name="need" value="Вопрос к юристу"><span>Вопрос к&nbsp;юристу</span></label>
-          </div></div>
-        <div><span class="lbl">Где</span>
-          <div class="opts">
-            <label><input type="radio" name="where" value="Шелехов и район" checked><span>Шелехов и&nbsp;район</span></label>
-            <label><input type="radio" name="where" value="Иркутск"><span>Иркутск</span></label>
-            <label><input type="radio" name="where" value="Другой город или зарубеж"><span>Другой город или зарубеж</span></label>
-          </div></div>
-        <div><span class="lbl">Как планируете покупать</span>
-          <div class="opts">
-            <label><input type="radio" name="when" value="Семейная ипотека" checked><span>Семейная ипотека</span></label>
-            <label><input type="radio" name="when" value="С маткапиталом"><span>С&nbsp;маткапиталом</span></label>
-            <label><input type="radio" name="when" value="Другая ипотека"><span>Другая ипотека</span></label>
-            <label><input type="radio" name="when" value="Свои деньги"><span>Свои деньги</span></label>
-          </div></div>
-        <div class="two">
-          <label class="inp">Имя<input name="name" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
-          <label class="inp">Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7"></label>
-        </div>
-        <label class="agree"><input type="checkbox" id="ok"><span>Согласен на&nbsp;обработку персональных данных по&nbsp;<button type="button" data-open="pol">политике конфиденциальности</button></span></label>
-        <button class="btn gold" id="send" type="submit" disabled>Отправить Денису</button>
-        <p class="demo">Это набросок: заявка никуда не&nbsp;отправится, покажу, как она придёт</p>
+        <div class="qtop"><button class="qback" type="button" id="qback" hidden>← Назад</button><small id="qstep">Шаг 1 из&nbsp;4</small></div>
+        <div class="qprog" id="qprog"><i class="on"></i><i></i><i></i><i></i></div>
+        <div id="qbody"></div>
       </form>
     </div>
   </section>
 
-  <section>
+  <section id="kontakty">
     <div class="wrap">
-      <div class="sec-h"><span class="eyebrow">Что дальше</span><h2>Как соберём <em>сайт</em></h2></div>
-      <div class="next">
-        <div><b>Шаг 1</b><p>Утверждаем структуру и&nbsp;главный экран. Слоган и&nbsp;фото выбираете вы.</p></div>
-        <div><b>Шаг 2</b><p>Собираю все блоки: тексты по&nbsp;вашим материалам, видео с&nbsp;Rutube, презентации посёлков.</p></div>
-        <div><b>Шаг 3</b><p>Подключаю домен и&nbsp;заявки в&nbsp;мессенджер, проверяем на&nbsp;телефоне и&nbsp;запускаем.</p></div>
+      <div class="sec-h"><span class="eyebrow">Контакты</span><h2>Офис в&nbsp;Шелехове <em>и&nbsp;все каналы</em></h2></div>
+      <div class="kont">
+        <div><span class="lbl">Телефон</span><a class="big" href="tel:+79647445555">+7 964 744-55-55</a><p>Агентство недвижимости «Гарант»</p><button class="btn gold sm" type="button" data-q="ask">Написать Денису</button></div>
+        <div><span class="lbl">Офис</span><p class="big" style="font-size:21px">Шелехов, 4-й микрорайон, 30А, офис&nbsp;93</p><div class="btns"><a class="btn ghost sm" href="https://go.2gis.com/IdK7C" target="_blank" rel="noopener">2ГИС</a><a class="btn ghost sm" href="https://yandex.ru/maps/-/CXgyvV-s" target="_blank" rel="noopener">Яндекс Карты</a></div></div>
+        <div><span class="lbl">Видео</span><p>Обзоры домов, ипотека и&nbsp;путешествия</p><div class="btns"><a class="btn ghost sm" href="https://rutube.ru/channel/46363543/playlists/" target="_blank" rel="noopener">Rutube</a><a class="btn ghost sm" href="https://vkvideo.ru/playlist/-212232018_1/season_0" target="_blank" rel="noopener">VK Видео</a><a class="btn ghost sm" href="https://www.youtube.com/@Baikalrealestate/videos" target="_blank" rel="noopener">YouTube</a></div></div>
       </div>
     </div>
   </section>
@@ -349,39 +633,104 @@ dialog p{color:var(--muted);font-size:14.5px;margin-bottom:8px}
 
 <footer>
   <div class="wrap">
-    <span>Набросок сайта для&nbsp;Дениса Викулова · сделано FOR.MI</span>
+    <span>© 2026 Денис Викулов · Агентство недвижимости «Гарант», Шелехов</span>
     <button type="button" data-open="pol">Политика конфиденциальности</button>
   </div>
 </footer>
 
 <dialog id="pol">
   <h3>Политика конфиденциальности</h3>
-  <p>Имя и&nbsp;телефон из&nbsp;формы нужны только для&nbsp;ответа на&nbsp;заявку. Мы не&nbsp;передаём их&nbsp;третьим лицам и&nbsp;удаляем по&nbsp;первому запросу.</p>
-  <p>Полный текст политики и&nbsp;реквизиты появятся на&nbsp;готовом сайте.</p>
+  <p>Имя, телефон и&nbsp;почта из&nbsp;формы нужны только для&nbsp;ответа на&nbsp;вашу заявку. Мы не&nbsp;передаём их&nbsp;третьим лицам и&nbsp;удаляем по&nbsp;первому запросу.</p>
+  <p>Полный текст политики с&nbsp;реквизитами добавим при запуске сайта.</p>
   <form method="dialog"><button class="btn gold" style="width:100%">Понятно</button></form>
 </dialog>
 
 <dialog id="done">
-  <h3>Так заявка придёт вам</h3>
-  <p>В&nbsp;Telegram или WhatsApp, сразу с&nbsp;ответами из&nbsp;квиза.</p>
+  <h3>Так заявка придёт команде</h3>
+  <p>В&nbsp;общий чат Telegram: сразу видно, что нужно человеку и&nbsp;насколько срочно. Отправку подключим при запуске.</p>
   <div class="msg" id="msg"></div>
-  <form method="dialog"><button class="btn gold" style="width:100%">Закрыть</button></form>
+  <form method="dialog"><button class="btn gold" style="width:100%">Понятно</button></form>
+</dialog>
+
+<dialog id="view" class="view">
+  <img id="viewImg" alt="">
+  <div class="cap"><p id="viewCap"></p><form method="dialog"><button class="btn ghost sm">Закрыть</button></form></div>
 </dialog>
 
 <script>
-const f=document.getElementById('qform'),ok=document.getElementById('ok'),send=document.getElementById('send');
-ok.addEventListener('change',()=>{send.disabled=!ok.checked});
+/* окна: политика, документы и фото */
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.open).showModal()));
-f.addEventListener('submit',e=>{
+const view=document.getElementById('view');
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-img]');if(!b)return;
   e.preventDefault();
-  const d=new FormData(f);
-  const name=(d.get('name')||'').trim()||'Имя не указано',phone=(d.get('phone')||'').trim()||'телефон не указан';
-  const m=document.getElementById('msg');
-  m.textContent='';
-  const t=document.createElement('b');t.textContent='Заявка с сайта denisvikulov';m.append(t);
-  m.append(document.createTextNode(`• ${d.get('need')}\n• ${d.get('where')}\n• ${d.get('when')}\n• ${name}, ${phone}`));
-  document.getElementById('done').showModal();
+  document.getElementById('viewImg').src=b.dataset.img;
+  document.getElementById('viewCap').innerHTML=b.dataset.cap||'';
+  view.showModal();
 });
+view.addEventListener('click',e=>{if(e.target===view)view.close()});
+
+/* квиз */
+const Q={
+  buy:{t:'Покупка дома',get:'Подборку готовых домов и расчёт платежа',qs:[
+    ['Какой дом нужен?',['до 80 м²','80–120 м²','больше 120 м²','Подскажите']],
+    ['Какой способ оплаты?',['Ипотека','Наличные','Продам свою квартиру','Другое']],
+    ['Когда планируете заехать?',['В ближайший месяц','Через 3–6 месяцев','В течение года','Пока присматриваюсь']]]},
+  build:{t:'Строительство дома',get:'Проекты домов и ориентир по цене',qs:[
+    ['Участок уже есть?',['Свой участок','Ищу','Нужно подобрать']],
+    ['Какой площади дом?',['до 80 м²','80–120 м²','больше 120 м²','Пока не знаю']],
+    ['Какой способ оплаты?',['Семейная ипотека','Ипотека + маткапитал','Другая ипотека','Наличные']]]},
+  sell:{t:'Продажа жилья',get:'Оценку, за сколько реально продать',qs:[
+    ['Что продаёте?',['Квартира','Дом','Участок']],
+    ['Где?',['Шелехов','Иркутск','Район']],
+    ['Когда нужно продать?',['Срочно','За 2–3 месяца','Пока узнать цену']]]},
+  ask:{t:'Вопрос',get:'Ответ Дениса или юриста',qs:[]}
+};
+const HOT=['В ближайший месяц','Срочно'],COLD=['Пока присматриваюсь','Пока узнать цену'];
+const body=document.getElementById('qbody'),prog=document.getElementById('qprog'),stepTxt=document.getElementById('qstep'),back=document.getElementById('qback'),getEl=document.getElementById('qget');
+let br=null,ans=[],way='Звонок',cur=-1;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function total(){return br?Q[br].qs.length+2:4}
+function setProg(i){const n=total();prog.innerHTML=Array.from({length:n},(_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('');stepTxt.textContent=`Шаг ${i+1} из ${n}`;back.hidden=i===0}
+function start(){br=null;ans=[];cur=-1;way='Звонок';getEl.textContent='Подборку и расчёт под вашу ситуацию';setProg(0);
+  body.innerHTML=`<div style="display:grid;gap:16px"><h3 class="qh">Что вас интересует?</h3><div class="qopts">
+  <button type="button" data-b="buy">Купить дом<small>готовые дома по области</small></button>
+  <button type="button" class="main" data-b="build">Построить дом<small>с ипотекой и маткапиталом</small></button>
+  <button type="button" data-b="sell">Продать жильё<small>квартиру, дом или участок</small></button>
+  <button type="button" data-b="ask">Задать вопрос<small>инвестиции, юрист, другое</small></button></div></div>`;
+  body.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.b)));}
+function choose(b){br=b;ans=[];getEl.textContent=Q[b].get;ask(0)}
+function ask(i){const qs=Q[br].qs;if(i>=qs.length)return contacts();
+  cur=i;setProg(i+1);const [q,opts]=qs[i];
+  body.innerHTML=`<div style="display:grid;gap:16px"><h3 class="qh">${esc(q)}</h3><div class="qopts">${opts.map(o=>`<button type="button">${esc(o)}</button>`).join('')}</div></div>`;
+  body.querySelectorAll('.qopts button').forEach(b=>b.addEventListener('click',()=>{ans[i]=b.textContent;ask(i+1)}));}
+function contacts(){cur='c';way='Звонок';setProg(total()-1);
+  body.innerHTML=`<div style="display:grid;gap:14px"><h3 class="qh">${br==='ask'?'Ваш вопрос':'Куда прислать ответ?'}</h3>
+  ${br==='ask'?'<label class="inp">Вопрос<textarea name="question" placeholder="Например: хочу вложить деньги в участок, с чего начать?"></textarea></label>':''}
+  <div class="two"><label class="inp">Имя<input name="name" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
+  <label class="inp" id="phoneWrap">Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7"><span class="hint" id="phoneHint" hidden>Проверьте номер</span></label></div>
+  <div><span class="lbl">Где удобнее ответить</span><div class="opts ways">${['Звонок','Telegram','Max','Почта'].map((w,k)=>`<label><input type="radio" name="way" value="${w}" ${k===0?'checked':''}><span>${w}</span></label>`).join('')}</div></div>
+  <label class="inp" id="mailWrap" hidden>Рабочая почта<input name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@mail.ru"></label>
+  <label class="agree"><input type="checkbox" id="ok"><span>Согласен на&nbsp;обработку персональных данных по&nbsp;<button type="button" data-open="pol">политике конфиденциальности</button></span></label>
+  <button class="btn gold" id="send" type="submit" disabled>Отправить</button></div>`;
+  const ok=document.getElementById('ok'),send=document.getElementById('send');
+  ok.addEventListener('change',()=>{send.disabled=!ok.checked});
+  body.querySelector('[data-open]').addEventListener('click',()=>document.getElementById('pol').showModal());
+  body.querySelectorAll('input[name="way"]').forEach(r=>r.addEventListener('change',()=>{way=r.value;document.getElementById('mailWrap').hidden=r.value!=='Почта'}));}
+back.addEventListener('click',()=>{if(!br)return;const n=Q[br].qs.length;
+  if(cur==='c'){n?ask(n-1):start()}else if(cur>0){ask(cur-1)}else start();});
+document.getElementById('qform').addEventListener('submit',e=>{e.preventDefault();
+  const d=new FormData(e.target),phone=(d.get('phone')||'').trim();
+  if(phone.replace(/\D/g,'').length<10){document.getElementById('phoneHint').hidden=false;document.getElementById('phoneWrap').classList.add('err');return}
+  const name=(d.get('name')||'').trim()||'Имя не указано';
+  const urg=ans.some(a=>HOT.includes(a))?'🔥 срочно':ans.some(a=>COLD.includes(a))?'присматривается':'в планах';
+  const lines=[`• ${Q[br].t}${br==='ask'?'':' · '+urg}`].concat(ans.map(a=>'• '+a));
+  if(br==='ask')lines.push('• '+((d.get('question')||'').trim()||'вопрос не написан'));
+  lines.push(`• ${name}, ${phone}`);lines.push(`• Ответить: ${way==='Почта'?'почта '+((d.get('email')||'').trim()||'не указана'):way}`);
+  const m=document.getElementById('msg');m.textContent='';const t=document.createElement('b');t.textContent='Заявка с сайта Дениса Викулова';m.append(t);m.append(document.createTextNode(lines.join('\n')));
+  document.getElementById('done').showModal();start();});
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const k=b.dataset.q;document.getElementById('kviz').scrollIntoView({behavior:'smooth'});if(k==='ask'||Q[k])choose(k)}));
+start();
 </script>
 </body>
 </html>
