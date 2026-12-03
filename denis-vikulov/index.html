@@ -310,6 +310,11 @@ dialog p{color:var(--muted);font-size:14.5px;margin-bottom:8px}
 /* квиз */
 .qz{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
 .qintro{display:grid;gap:18px;align-content:start}
+.gift{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:12px 16px 12px 12px;border-radius:18px;background:var(--surface);border:1px dashed var(--gold-line)}
+.gift .gi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--gold);color:var(--gold-ink)}
+.gift .gi svg{width:22px;height:22px}
+.gift b{display:block;font-size:16px;line-height:1.3}
+.gift small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
 .getbox{padding:16px 18px;border-radius:18px;border:1px solid rgb(240 197 106 / .45);background:rgb(214 166 69 / .1);display:grid;gap:4px}
 .getbox i{font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-hi)}
 .getbox b{font-size:17px;line-height:1.35}
@@ -427,7 +432,7 @@ dialog.view .cap button{flex:none}
         <a href="#garant"><span class="pic" style="background-image:url(img/garant-shirokij.jpg)"></span><span><b>Агентство «Гарант»</b><small>Купить, продать, ипотека, юрист</small></span><span class="ar">→</span></a>
         <a href="#poselki"><span class="pic" style="background-image:url(img/dom-noch.jpg);background-position:50% 55%"></span><span><b>Свои посёлки</b><small>Три посёлка под Шелеховом</small></span><span class="ar">→</span></a>
         <a href="#invest"><span class="pic" style="background-image:url(img/real-invest-shirokij.jpg);background-position:50% 60%"></span><span><b>Инвестиции</b><small>Россия и&nbsp;зарубеж</small></span><span class="ar">→</span></a>
-        <a href="#obo-mne"><span class="pic gold" style="background-image:url(img/frirayd.jpg);background-position:45% 40%"></span><span><b>Обо мне</b><small>Днём брус и&nbsp;бетон, утром сделка</small></span><span class="ar">→</span></a>
+        <a href="#obo-mne"><span class="pic gold" style="background-image:url(img/frirayd.jpg);background-position:45% 40%"></span><span><b>Обо мне</b><small>Днём брус и&nbsp;бетон, утром сделка, в&nbsp;выходные Байкал и&nbsp;горы</small></span><span class="ar">→</span></a>
       </div>
     </div>
   </div>
@@ -439,7 +444,7 @@ dialog.view .cap button{flex:none}
       <a href="#garant" data-img="img/dokumenty/domklik-top-100-2024.jpg" data-cap="Домклик: ТОП-100 агентств недвижимости России, 1&nbsp;полугодие 2024"><b>Топ-100</b><span>агентств России по&nbsp;версии Домклик</span><i>диплом</i></a>
       <a href="#garant" data-img="img/dokumenty/domklik-zolotoj-partner-2021.jpg" data-cap="Домклик: «Золотой партнёр»"><b>Сбербанк</b><span>золотой партнёр, аккредитованный застройщик</span><i>сертификат</i></a>
       <a href="https://yandex.ru/profile/111247031015" target="_blank" rel="noopener"><b>4,9</b><span>на&nbsp;Яндексе, 27 оценок</span><i>отзывы</i></a>
-      <a href="#poselki"><b>3 посёлка</b><span>строим сами</span><i>смотреть</i></a>
+      <a href="#poselki"><b>3 посёлка</b><span>построили сами</span><i>смотреть</i></a>
     </div>
   </div>
 
@@ -448,16 +453,16 @@ dialog.view .cap button{flex:none}
       <div class="sec-h">
         <span class="eyebrow">Агентство недвижимости «Гарант»</span>
         <h2>Купить, продать, оформить ипотеку <em>в&nbsp;одних руках</em></h2>
-        <p>С&nbsp;2007 года в&nbsp;Шелехове, Иркутске и&nbsp;по&nbsp;всей Иркутской области. Двое специалистов ведут квартиры, двое дома. Денис контролирует каждую сделку, а&nbsp;юрист проверяет документы до&nbsp;последней подписи.</p>
+        <p>С&nbsp;2007 года в&nbsp;Шелехове, Иркутске и&nbsp;по&nbsp;всей Иркутской области. Двое специалистов ведут квартиры, двое дома. Я&nbsp;контролирую каждую сделку, а&nbsp;юрист Александр проверяет документы до&nbsp;последней подписи.</p>
       </div>
       <div class="garant-grid">
         <div class="svc">
           <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></i><b>Покупка</b><span>Готовые дома, квартиры и&nbsp;участки по&nbsp;Иркутской области. Подберём под бюджет и&nbsp;проверим историю объекта.</span></div>
-          <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V7l-8-4-8 4v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9Z"/><path d="m9 12 2 2 4-4"/></svg></i><b>Продажа</b><span>Оценим, за&nbsp;сколько реально продать, найдём покупателя и&nbsp;проведём сделку без нервов.</span></div>
-          <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></i><b>Ипотека</b><span>Семейная, сельская, IT. Поможем с&nbsp;одобрением, Сбербанк назвал «Гарант» лидером по&nbsp;ипотечным сделкам.</span></div>
+          <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V7l-8-4-8 4v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9Z"/><path d="m9 12 2 2 4-4"/></svg></i><b>Продажа</b><span>Оценим, за&nbsp;сколько реально продать, подскажем, как продать дороже, найдём покупателя и&nbsp;проведём сделку без нервов.</span></div>
+          <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></i><b>Ипотека</b><span>Семейная и&nbsp;IT-ипотека. Поможем с&nbsp;одобрением, Сбербанк назвал «Гарант» лидером по&nbsp;ипотечным сделкам.</span></div>
           <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5"/><path d="M15 15c2.5 0 6 1 6 4"/></svg></i><b>Маткапитал и&nbsp;доли</b><span>Выделим доли детям и&nbsp;оформим маткапитал так, чтобы банк и&nbsp;опека приняли документы с&nbsp;первого раза.</span></div>
-          <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 7a3 3 0 0 0 6 0Z"/><path d="m19 7-3 7a3 3 0 0 0 6 0Z"/><path d="M8 21h8"/></svg></i><b>Юрист и&nbsp;суд</b><span>Проверка документов, сложные сделки, защита в&nbsp;суде. Денис сам юрист по&nbsp;образованию.</span></div>
-          <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></i><b>Сделки между городами</b><span>С&nbsp;партнёрами из&nbsp;сообщества «Риелторы России»: продать в&nbsp;Иркутске и&nbsp;купить в&nbsp;другом городе одной цепочкой.</span></div>
+          <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 7a3 3 0 0 0 6 0Z"/><path d="m19 7-3 7a3 3 0 0 0 6 0Z"/><path d="M8 21h8"/></svg></i><b>Юрист и&nbsp;суд</b><span>Проверка документов, сложные сделки, защита в&nbsp;суде. Я&nbsp;сам юрист по&nbsp;образованию, а&nbsp;каждую сделку дополнительно проверяет юрист агентства Александр.</span></div>
+          <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></i><b>Сделки между городами</b><span>С&nbsp;партнёрами из&nbsp;сообщества «Риелторы России»: продать в&nbsp;Иркутске и&nbsp;купить в&nbsp;другом городе или за&nbsp;рубежом одной цепочкой.</span></div>
         </div>
         <aside class="gcard">
           <div class="ph" role="img" aria-label="Агентство недвижимости «Гарант»"></div>
@@ -504,11 +509,11 @@ dialog.view .cap button{flex:none}
             <span class="stage-t">ЖК «Крылатый»</span>
             <h3>Дома из&nbsp;бруса с&nbsp;балконом</h3>
             <ul class="ticks">
-              <li>Первый посёлок Дениса, строится с&nbsp;2013 года, третья очередь с&nbsp;2022</li>
+              <li>Мой первый посёлок, строили с&nbsp;2013 года. Сейчас новых продаж здесь нет, но&nbsp;такой&nbsp;же дом построим на&nbsp;вашем участке</li>
               <li>Двухэтажный дом 7×8&nbsp;м: внизу гостиная 24,8&nbsp;м² и&nbsp;кухня 12,6&nbsp;м², наверху три спальни и&nbsp;балкон 16&nbsp;м²</li>
               <li>Одноэтажный проект <b>71&nbsp;м²</b> с&nbsp;террасой и&nbsp;гаражом</li>
             </ul>
-            <div class="btns"><a class="btn ghost sm" href="https://rutube.ru/plst/633739/" target="_blank" rel="noopener">Обзоры домов</a><button class="btn gold sm" type="button" data-q="build">Узнать цену</button></div>
+            <div class="btns"><a class="btn ghost sm" href="https://rutube.ru/plst/633739/" target="_blank" rel="noopener">Обзоры домов</a><button class="btn gold sm" type="button" data-q="build">Построить такой&nbsp;же</button></div>
           </div>
         </article>
         <article class="v">
@@ -524,6 +529,7 @@ dialog.view .cap button{flex:none}
               <li>Гараж на&nbsp;машину прямо в&nbsp;доме и&nbsp;терраса во&nbsp;всю ширину</li>
               <li>Шелеховский район. Дороги, свет и&nbsp;вывоз мусора берёт на&nbsp;себя управляющая компания</li>
               <li><a href="https://yandex.ru/maps/org/kvartal_semeyny/102199416339/" target="_blank" rel="noopener" style="color:inherit"><b>4,4</b> на&nbsp;Яндекс Картах</a></li>
+              <li class="price">от 6,7 млн&nbsp;₽ <span>· семейная ипотека 6% и&nbsp;маткапитал</span></li>
             </ul>
             <div class="btns"><a class="btn ghost sm" href="https://docs.google.com/presentation/d/1VDyEpaXGtqfi9tIVpiSGKKW_vYiS1apyTbxB-d2v8Yw/edit" target="_blank" rel="noopener">Презентация</a><a class="btn ghost sm" href="https://rutube.ru/video/056b072ab7c10546286d2515f2a398f5/" target="_blank" rel="noopener">Видео</a><button class="btn gold sm" type="button" data-q="build">Узнать цену</button></div>
           </div>
@@ -539,7 +545,7 @@ dialog.view .cap button{flex:none}
             <ul class="ticks">
               <li>Кухня-гостиная 20,8&nbsp;м², спальня и&nbsp;две детские, санузел с&nbsp;ванной</li>
               <li>Две террасы по&nbsp;20&nbsp;м² и&nbsp;навес для машины</li>
-              <li class="price">от 6,2 млн&nbsp;₽ <span>· можно с&nbsp;семейной ипотекой и&nbsp;маткапиталом</span></li>
+              <li class="price">от 6,2 млн&nbsp;₽ <span>· семейная ипотека 6% и&nbsp;маткапитал</span></li>
             </ul>
             <div class="btns"><a class="btn ghost sm" href="https://docs.google.com/presentation/d/1Jeiw2WUmfebiTLP85RVFpe6CXDYYuny0nmIDwinhNyg/edit" target="_blank" rel="noopener">Презентация</a><a class="btn ghost sm" href="https://rutube.ru/video/056b072ab7c10546286d2515f2a398f5/" target="_blank" rel="noopener">Видео</a><button class="btn gold sm" type="button" data-q="build">Посчитать платёж</button></div>
           </div>
@@ -562,13 +568,13 @@ dialog.view .cap button{flex:none}
         </div>
         <div class="steps">
           <div class="step"><span class="n">1</span><b>Участок и&nbsp;проект</b><span>Свой участок, в&nbsp;нашем посёлке или подберём новый</span></div>
-          <div class="step"><span class="n">2</span><b>Договор и&nbsp;ипотека</b><span>Помогаем с&nbsp;одобрением, маткапитал и&nbsp;семейная ипотека работают на&nbsp;стройку</span></div>
+          <div class="step"><span class="n">2</span><b>Договор и&nbsp;ипотека</b><span>Помогаем с&nbsp;одобрением. На&nbsp;стройку работают семейная ипотека 6% и&nbsp;маткапитал</span></div>
           <div class="step"><span class="n">3</span><b>Деньги на&nbsp;эскроу</b><span>Счёт в&nbsp;банке. До&nbsp;сдачи дома мы&nbsp;к&nbsp;деньгам не&nbsp;прикасаемся</span></div>
           <div class="step"><span class="n">4</span><b>Строим</b><span>Отчитываемся перед банком и&nbsp;на&nbsp;портале Строим.дом.рф</span></div>
           <div class="step"><span class="n">5</span><b>Ключи</b><span>Кадастр, акт приёма-передачи и&nbsp;залог в&nbsp;банке. До&nbsp;этого шага вас ведёт наша команда</span></div>
         </div>
         <div class="why">
-          <p>Почему мы предлагаем строить: <b>на&nbsp;стройку работают семейная ипотека и&nbsp;маткапитал</b>, а&nbsp;на&nbsp;готовый дом маткапитал не&nbsp;взять и&nbsp;ставка выше.</p>
+          <p>Почему мы предлагаем строить: <b>на&nbsp;стройку работают семейная ипотека 6% и&nbsp;маткапитал</b>, а&nbsp;на&nbsp;готовый дом маткапитал не&nbsp;взять и&nbsp;ставка выше.</p>
           <button class="btn gold" type="button" data-q="build">Посчитать платёж за&nbsp;дом</button>
         </div>
       </div>
@@ -600,13 +606,13 @@ dialog.view .cap button{flex:none}
           <span class="eyebrow">Обо мне</span>
           <h2>Строй своё дело, <em>живи по&nbsp;своим правилам</em></h2>
         </div>
-        <blockquote class="quote">Днём разгружаю брус с&nbsp;бригадами и&nbsp;принимаю бетон, а&nbsp;утром в&nbsp;рубашке с&nbsp;галстуком лечу на&nbsp;сделку.</blockquote>
-        <p class="sub">Мне 46. Юрист по&nbsp;образованию, в&nbsp;недвижимости с&nbsp;2007 года. Горы и&nbsp;долгие маршруты для меня то&nbsp;же, что и&nbsp;сделки: если начал, дойду до&nbsp;конца.</p>
+        <blockquote class="quote">Днём разгружаю брус с&nbsp;бригадами и&nbsp;принимаю бетон, утром в&nbsp;рубашке с&nbsp;галстуком лечу на&nbsp;сделку, а&nbsp;в&nbsp;выходные еду на&nbsp;Байкал и&nbsp;в&nbsp;горы.</blockquote>
+        <p class="sub">Мне 49. Юрист по&nbsp;образованию, в&nbsp;недвижимости с&nbsp;2007 года. Горы и&nbsp;долгие маршруты для меня то&nbsp;же, что и&nbsp;сделки: если начал, дойду до&nbsp;конца.</p>
         <div class="feats">
           <div><b>Эльбрус</b><span>пешком со&nbsp;сноубордом наверх и&nbsp;на&nbsp;доске вниз</span></div>
           <div><b>200&nbsp;км</b><span>по&nbsp;льду Байкала за&nbsp;2&nbsp;дня пешком</span></div>
           <div><b>Ольхон</b><span>на&nbsp;велосипедах с&nbsp;друзьями</span></div>
-          <div><b>«Суперниндзя»</b><span>участник спортивного шоу</span></div>
+          <div><b>Кайт</b><span>новое увлечение: доска и&nbsp;парус</span></div>
         </div>
         <div class="btns"><a class="btn ghost sm" href="https://rutube.ru/plst/638279/" target="_blank" rel="noopener">Путешествия на&nbsp;Rutube</a><a class="btn ghost sm" href="https://vkvideo.ru/playlist/-212232018_2/season_0" target="_blank" rel="noopener">Путешествия в&nbsp;VK&nbsp;Видео</a></div>
       </div>
@@ -626,9 +632,10 @@ dialog.view .cap button{flex:none}
         <div class="sec-h" style="margin:0">
           <span class="eyebrow">Чем могу помочь?</span>
           <h2>Три вопроса, и&nbsp;мы подберём <em>решение под&nbsp;вас</em></h2>
-          <p>Строим дома под семейную ипотеку с&nbsp;маткапиталом, продаём и&nbsp;покупаем жильё по&nbsp;Иркутской области.</p>
+          <p>Строим дома под семейную ипотеку 6% с&nbsp;маткапиталом, продаём и&nbsp;покупаем жильё по&nbsp;Иркутской области.</p>
         </div>
         <div class="getbox"><i>Что вы получите</i><b id="qget">Подборку и&nbsp;расчёт под вашу ситуацию</b></div>
+        <div class="gift"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v9H5v-9"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><span><b>Подарок: 3&nbsp;варианта проекта дома</b><small>подберём под ваш участок и&nbsp;бюджет</small></span></div>
         <p class="promise">Не&nbsp;названиваем. Ответим один раз и&nbsp;туда, где вам удобно.</p>
         <div class="calm"><span>Все сделки через эскроу</span><span>Юрист контролирует сделку</span><span>4,9 на&nbsp;Яндексе</span></div>
       </div>
@@ -708,12 +715,12 @@ view.addEventListener('click',e=>{if(e.target===view)view.close()});
 const Q={
   buy:{t:'Покупка дома',get:'Подборку готовых домов и расчёт платежа',qs:[
     ['Какой дом нужен?',['до 80 м²','80–120 м²','больше 120 м²','Подскажите']],
-    ['Какой способ оплаты?',['Ипотека','Наличные','Продам свою квартиру','Другое']],
+    ['Какой способ оплаты?',['Ипотека','Собственные средства','Продам свою квартиру','Другое']],
     ['Когда планируете заехать?',['В ближайший месяц','Через 3–6 месяцев','В течение года','Пока присматриваюсь']]]},
-  build:{t:'Строительство дома',get:'Проекты домов и ориентир по цене',qs:[
+  build:{t:'Строительство дома',get:'3 варианта проекта в подарок и ориентир по цене',qs:[
     ['Участок уже есть?',['Свой участок','Ищу','Нужно подобрать']],
     ['Какой площади дом?',['до 80 м²','80–120 м²','больше 120 м²','Пока не знаю']],
-    ['Какой способ оплаты?',['Семейная ипотека','Ипотека + маткапитал','Другая ипотека','Наличные']]]},
+    ['Какой способ оплаты?',['Семейная ипотека 6%','Ипотека + маткапитал','Другая ипотека','Собственные средства']]]},
   sell:{t:'Продажа жилья',get:'Оценку, за сколько реально продать',qs:[
     ['Что продаёте?',['Квартира','Дом','Участок']],
     ['Где?',['Шелехов','Иркутск','Район']],
@@ -729,7 +736,7 @@ function setProg(i){const n=total();prog.innerHTML=Array.from({length:n},(_,k)=>
 function start(){br=null;ans=[];cur=-1;way='Звонок';getEl.textContent='Подборку и расчёт под вашу ситуацию';setProg(0);
   body.innerHTML=`<div style="display:grid;gap:16px"><h3 class="qh">Что вас интересует?</h3><div class="qopts">
   <button type="button" data-b="buy">Купить дом<small>готовые дома по области</small></button>
-  <button type="button" class="main" data-b="build">Построить дом<small>с ипотекой и маткапиталом</small></button>
+  <button type="button" class="main" data-b="build">Построить дом<small>ипотека 6% и маткапитал</small></button>
   <button type="button" data-b="sell">Продать жильё<small>квартиру, дом или участок</small></button>
   <button type="button" data-b="ask">Задать вопрос<small>инвестиции, юрист, другое</small></button></div></div>`;
   body.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.b)));}
