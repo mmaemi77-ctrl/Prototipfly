@@ -662,7 +662,7 @@ dialog.view .cap button{flex:none}
 <footer>
   <div class="wrap">
     <span>© 2026 Денис Викулов · Агентство недвижимости «Гарант», Шелехов</span>
-    <button type="button" data-open="pol">Политика конфиденциальности</button>
+    <a href="politika.html" style="color:var(--muted)">Политика конфиденциальности</a>
   </div>
 </footer>
 
@@ -674,9 +674,9 @@ dialog.view .cap button{flex:none}
 </dialog>
 
 <dialog id="done">
-  <h3>Так заявка придёт команде</h3>
-  <p>В&nbsp;общий чат Telegram: сразу видно, что нужно человеку и&nbsp;насколько срочно. Отправку подключим при запуске.</p>
-  <div class="msg" id="msg"></div>
+  <h3 id="doneT">Заявка отправлена</h3>
+  <p id="doneP"></p>
+  <div class="msg" id="msg" hidden></div>
   <form method="dialog"><button class="btn gold" style="width:100%">Понятно</button></form>
 </dialog>
 
@@ -752,11 +752,12 @@ function contacts(){cur='c';way='Звонок';setProg(total()-1);
   <label class="inp" id="phoneWrap">Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7"><span class="hint" id="phoneHint" hidden>Проверьте номер</span></label></div>
   <div><span class="lbl">Где удобнее ответить</span><div class="opts ways">${['Звонок','Telegram','Max','Почта'].map((w,k)=>`<label><input type="radio" name="way" value="${w}" ${k===0?'checked':''}><span>${w}</span></label>`).join('')}</div></div>
   <label class="inp" id="mailWrap" hidden>Рабочая почта<input name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@mail.ru"></label>
-  <label class="agree"><input type="checkbox" id="ok"><span>Согласен на&nbsp;обработку персональных данных по&nbsp;<button type="button" data-open="pol">политике конфиденциальности</button></span></label>
+  <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+  <label class="agree"><input type="checkbox" id="ok"><span>Согласен на&nbsp;обработку персональных данных по&nbsp;<a href="politika.html" target="_blank" style="color:var(--gold-hi)">политике конфиденциальности</a></span></label>
   <button class="btn gold" id="send" type="submit" disabled>Отправить</button></div>`;
   const ok=document.getElementById('ok'),send=document.getElementById('send');
   ok.addEventListener('change',()=>{send.disabled=!ok.checked});
-  body.querySelector('[data-open]').addEventListener('click',()=>document.getElementById('pol').showModal());
+  
   body.querySelectorAll('input[name="way"]').forEach(r=>r.addEventListener('change',()=>{way=r.value;document.getElementById('mailWrap').hidden=r.value!=='Почта'}));}
 back.addEventListener('click',()=>{if(!br)return;const n=Q[br].qs.length;
   if(cur==='c'){n?ask(n-1):start()}else if(cur>0){ask(cur-1)}else start();});
@@ -768,8 +769,13 @@ document.getElementById('qform').addEventListener('submit',e=>{e.preventDefault(
   const lines=[`• ${Q[br].t}${br==='ask'?'':' · '+urg}`].concat(ans.map(a=>'• '+a));
   if(br==='ask')lines.push('• '+((d.get('question')||'').trim()||'вопрос не написан'));
   lines.push(`• ${name}, ${phone}`);lines.push(`• Ответить: ${way==='Почта'?'почта '+((d.get('email')||'').trim()||'не указана'):way}`);
-  const m=document.getElementById('msg');m.textContent='';const t=document.createElement('b');t.textContent='Заявка с сайта Дениса Викулова';m.append(t);m.append(document.createTextNode(lines.join('\n')));
-  document.getElementById('done').showModal();start();});
+  const sendBtn=document.getElementById('send');sendBtn.disabled=true;sendBtn.textContent='Отправляю…';
+  const showDone=(ok)=>{document.getElementById('doneT').textContent=ok?'Заявка отправлена':'Не получилось отправить';
+    document.getElementById('doneP').innerHTML=ok?'Спасибо! Команда Дениса свяжется с&nbsp;вами в&nbsp;рабочее время, '+(way==='Звонок'?'позвоним':'напишем')+' туда, где вам удобно.':'Проверьте интернет и&nbsp;попробуйте ещё раз или позвоните: <a href="tel:+79647445555" style="color:var(--gold-hi)">+7 964 744-55-55</a>';
+    document.getElementById('done').showModal();if(ok)start();else{sendBtn.disabled=false;sendBtn.textContent='Отправить'}};
+  if(location.protocol==='file:'){const m=document.getElementById('msg');m.hidden=false;m.textContent='';const t=document.createElement('b');t.textContent='Так заявка придёт команде';m.append(t);m.append(document.createTextNode(lines.join('\n')));showDone(true);return}
+  const fd=new FormData();fd.append('name',name);fd.append('phone',phone);fd.append('text',lines.join('\n'));fd.append('site',d.get('site')||'');
+  fetch('send.php',{method:'POST',body:fd}).then(r=>r.json()).then(j=>{showDone(!!j.ok);if(j.ok&&window.ym&&window.YM_ID)ym(window.YM_ID,'reachGoal','lead')}).catch(()=>showDone(false));});
 document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const k=b.dataset.q;document.getElementById('kviz').scrollIntoView({behavior:'smooth'});if(k==='ask'||Q[k])choose(k)}));
 start();
 </script>
