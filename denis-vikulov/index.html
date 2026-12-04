@@ -278,7 +278,12 @@ dialog p{color:var(--muted);font-size:14.5px;margin-bottom:8px}
 
 .vill{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .v{border-radius:22px;overflow:hidden;background:var(--surface);border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr}
-.v .ph{position:relative;aspect-ratio:4/3;background:var(--surface3) center/cover}
+.v .ph{position:relative;aspect-ratio:4/3;background:var(--surface3) center/cover;cursor:zoom-in}
+.v .ph .sl{position:absolute;inset:0;background:center/cover;opacity:0;transition:opacity 1.4s ease}
+.v .ph .sl.on{opacity:1}
+.v .ph .dots{position:absolute;left:14px;bottom:14px;display:flex;gap:5px;pointer-events:none}
+.v .ph .dots i{width:6px;height:6px;border-radius:50%;background:rgb(255 255 255 / .45);box-shadow:0 1px 4px rgb(0 0 0 / .5);transition:background .3s,width .3s}
+.v .ph .dots i.on{width:16px;border-radius:3px;background:#fff}
 .v .badge{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:rgb(11 16 23 / .62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgb(255 255 255 / .2)}
 .v .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 10px 2px rgb(240 197 106 / .6)}
 .v .thumbs{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
@@ -531,7 +536,7 @@ dialog.view .cap button{flex:none}
       </div>
       <div class="vill">
         <article class="v">
-          <div class="ph" style="background-image:url(img/krylatyj/dom.jpg)">
+          <div class="ph" data-show="krylatyj" data-slides="0,1,2,6" style="background-image:url(img/krylatyj/dom.jpg)">
             <span class="badge">Построен · с&nbsp;2013 года</span>
             <button class="allph" type="button" data-gal="krylatyj" data-i="0">Фото · 9</button><div class="thumbs"><button type="button" aria-label="Посёлок с высоты" style="background-image:url(img/krylatyj/dron-zima.jpg)" data-gal="krylatyj" data-i="1"></button><button type="button" aria-label="Лестница внутри" style="background-image:url(img/krylatyj/lestnica.jpg)" data-gal="krylatyj" data-i="3"></button><button type="button" aria-label="Планировка" style="background-image:url(img/krylatyj/plan-2-etazha.jpg);background-color:#fff" data-gal="krylatyj" data-i="5"></button></div>
           </div>
@@ -547,7 +552,7 @@ dialog.view .cap button{flex:none}
           </div>
         </article>
         <article class="v">
-          <div class="ph" style="background-image:url(img/kvartal-semejnyj/dron.jpg);background-position:50% 45%">
+          <div class="ph" data-show="kvartal" data-slides="0,1,2,3" style="background-image:url(img/kvartal-semejnyj/dron.jpg);background-position:50% 45%">
             <span class="badge">Живут семьи</span>
             <button class="allph" type="button" data-gal="kvartal" data-i="0">Фото · 6</button><div class="thumbs"><button type="button" aria-label="Кухня-гостиная" style="background-image:url(img/kvartal-semejnyj/kuhnya.jpg)" data-gal="kvartal" data-i="2"></button><button type="button" aria-label="Спальня" style="background-image:url(img/kvartal-semejnyj/spalnya.jpg)" data-gal="kvartal" data-i="4"></button><button type="button" aria-label="Планировка" style="background-image:url(img/kvartal-semejnyj/plan.jpg);background-color:#fff" data-gal="kvartal" data-i="5"></button></div>
           </div>
@@ -565,7 +570,7 @@ dialog.view .cap button{flex:none}
           </div>
         </article>
         <article class="v">
-          <div class="ph" style="background-image:url(img/zelenaya-dolina/kostrovaya-zona-vecher.jpg)">
+          <div class="ph" data-show="dolina" data-slides="0,1,2,4" style="background-image:url(img/zelenaya-dolina/kostrovaya-zona-vecher.jpg)">
             <span class="badge">Продажи открыты</span>
             <button class="allph" type="button" data-gal="dolina" data-i="0">Фото · 9</button><div class="thumbs"><button type="button" aria-label="Дом днём" style="background-image:url(img/zelenaya-dolina/dom-naves.jpg)" data-gal="dolina" data-i="1"></button><button type="button" aria-label="Кухня-гостиная" style="background-image:url(img/zelenaya-dolina/gostinaya-kuhnya.jpg)" data-gal="dolina" data-i="4"></button><button type="button" aria-label="Планировка" style="background-image:url(img/zelenaya-dolina/plan.jpg);background-color:#fff" data-gal="dolina" data-i="8"></button></div>
           </div>
@@ -725,6 +730,29 @@ const GAL={
   dolina:[['img/zelenaya-dolina/kostrovaya-zona-vecher.jpg','«Зелёная долина»: участок вечером, костровая зона'],['img/zelenaya-dolina/dom-naves.jpg','«Зелёная долина»: дом с&nbsp;навесом и&nbsp;террасой'],['img/zelenaya-dolina/dom-terrasa.jpg','«Зелёная долина»: терраса'],['img/zelenaya-dolina/dom-ugol.jpg','«Зелёная долина»: дом сбоку'],['img/zelenaya-dolina/gostinaya-kuhnya.jpg','«Зелёная долина»: кухня-гостиная 20,8&nbsp;м²'],['img/zelenaya-dolina/stolovaya.jpg','«Зелёная долина»: столовая'],['img/zelenaya-dolina/spalnya.jpg','«Зелёная долина»: спальня'],['img/zelenaya-dolina/detskaya.jpg','«Зелёная долина»: детская'],['img/zelenaya-dolina/plan.jpg','«Зелёная долина»: планировка дома']]
 };
 let gal=null,gi=0;
+/* карточки посёлков: фото плавно сменяются раз в 6 секунд, только когда карточка на экране */
+(function(){
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.ph[data-show]').forEach((ph,k)=>{
+    const g=ph.dataset.show,idx=ph.dataset.slides.split(',').map(Number),list=idx.map(i=>GAL[g][i][0]);
+    let cur=0,timer=null,visible=false;
+    ph.dataset.gal=g;ph.dataset.i=idx[0];
+    const sl=document.createElement('span');sl.className='sl';ph.prepend(sl);
+    const dots=document.createElement('span');dots.className='dots';dots.innerHTML=list.map((_,i)=>'<i class="'+(i?'':'on')+'"></i>').join('');ph.append(dots);
+    function next(){
+      if(document.hidden||(typeof view!=='undefined'&&view.open))return;
+      const n=(cur+1)%list.length,img=new Image();
+      img.onload=()=>{sl.style.backgroundImage='url('+list[n]+')';sl.classList.add('on');
+        setTimeout(()=>{ph.style.backgroundImage='url('+list[n]+')';ph.style.backgroundPosition='center';sl.classList.remove('on');},1500);
+        cur=n;ph.dataset.i=idx[n];dots.querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===n));};
+      img.src=list[n];
+    }
+    function start(){if(timer||reduce)return;timer=setTimeout(function tick(){next();timer=setTimeout(tick,6000)},2000*k+3500)}
+    function stop(){clearTimeout(timer);timer=null}
+    if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{visible=e.isIntersecting;visible?start():stop()}),{threshold:.4}).observe(ph);
+    else start();
+  });
+})();
 const vImg=document.getElementById('viewImg'),vCap=document.getElementById('viewCap'),vCnt=document.getElementById('vCnt'),vPrev=document.getElementById('vPrev'),vNext=document.getElementById('vNext');
 function showOne(src,cap){gal=null;vImg.src=src;vCap.innerHTML=cap||'';vCnt.textContent='';vPrev.hidden=vNext.hidden=true}
 function showGal(){const [src,cap]=GAL[gal][gi];vImg.src=src;vCap.innerHTML=cap;vCnt.textContent=(gi+1)+' из '+GAL[gal].length;vPrev.hidden=vNext.hidden=false}
