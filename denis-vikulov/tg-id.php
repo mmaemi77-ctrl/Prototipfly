@@ -1,16 +1,43 @@
 <?php
-// Служебная страница: показывает номер Telegram-группы, куда добавлен бот.
-// Порядок: вписать токен в config.php, написать в группе любое сообщение с упоминанием бота, открыть эту страницу.
-// Номер вписать в config.php как TG_CHAT_ID, а ЭТОТ ФАЙЛ СРАЗУ УДАЛИТЬ с хостинга.
+// Служебная страница: проверяет ключ бота и связь с Telegram, показывает номер группы.
+// Ключ бота на странице не выводится. После настройки файл можно удалить.
+ini_set('display_errors', '1'); error_reporting(E_ALL);
 header('Content-Type: text/html; charset=utf-8');
-require __DIR__ . '/config.php';
-$res = @file_get_contents('https://api.telegram.org/bot' . trim(TG_TOKEN) . '/getUpdates');
-$j = $res ? json_decode($res, true) : null;
-echo '<meta name="viewport" content="width=device-width,initial-scale=1"><body style="font:18px/1.5 system-ui;padding:20px">';
-if (!$j || empty($j['ok'])) { echo '<p>Не получилось связаться с Telegram. Проверьте токен в config.php.</p>'; exit; }
+echo '<meta name="viewport" content="width=device-width,initial-scale=1"><body style="font:18px/1.5 system-ui,sans-serif;padding:20px;max-width:640px">';
+function ok($t){ echo '<p style="color:#0a7d32">✔ '.$t.'</p>'; }
+function bad($t){ echo '<p style="color:#b00020">✘ '.$t.'</p></body>'; exit; }
+
+if (!is_file(__DIR__.'/config.php')) bad('Нет файла config.php в этой папке.');
+try { require __DIR__.'/config.php'; } catch (Throwable $e) { bad('В config.php ошибка в записи (кавычки или скобки): '.htmlspecialchars($e->getMessage())); }
+if (!defined('TG_TOKEN')) bad('В config.php нет строки с TG_TOKEN.');
+$t = trim(TG_TOKEN);
+if (strpos($t, 'ВСТАВИТЬ') !== false) bad('Ключ бота ещё не вписан в config.php.');
+if (!preg_match('/^\d+:[A-Za-z0-9_-]{30,}$/', $t)) bad('Ключ выглядит неправильно: внутри кавычек должен быть только ключ, без пробелов и переносов.');
+ok('config.php читается, ключ записан.');
+
+function tg($method, $t) {
+  $url = 'https://api.telegram.org/bot'.$t.'/'.$method;
+  if (function_exists('curl_init')) {
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER=>1, CURLOPT_TIMEOUT=>12, CURLOPT_CONNECTTIMEOUT=>6]);
+    $body = curl_exec($ch); $err = curl_error($ch); curl_close($ch);
+    return [$body, $err];
+  }
+  $body = @file_get_contents($url, false, stream_context_create(['http'=>['timeout'=>12]]));
+  return [$body, $body === false ? 'нет ответа' : ''];
+}
+list($b, $e) = tg('getMe', $t);
+if ($b === false || $b === '') bad('Сервер хостинга не достучался до Telegram ('.htmlspecialchars($e).'). Напишите в поддержку SpaceWeb: «нужен исходящий доступ к api.telegram.org по https».');
+$me = json_decode($b, true);
+if (empty($me['ok'])) bad('Telegram не принял ключ. Проверьте, что ключ скопирован целиком.');
+ok('Связь с Telegram есть, бот @'.htmlspecialchars($me['result']['username']).' на месте.');
+
+list($b, $e) = tg('getUpdates', $t);
+$j = json_decode((string)$b, true);
 $chats = [];
-foreach ($j['result'] as $u) { foreach (['message','my_chat_member','channel_post'] as $k) { if (!empty($u[$k]['chat'])) { $c = $u[$k]['chat']; if ($c['type'] !== 'private') $chats[$c['id']] = $c['title'] ?? ''; } } }
-if (!$chats) { echo '<p>Групп пока не видно. Напишите в группе сообщение с упоминанием бота (например, @имя_бота привет) и обновите страницу.</p>'; exit; }
-echo '<p>Номер группы для config.php:</p>';
-foreach ($chats as $id => $t) echo '<p><b>' . htmlspecialchars((string)$id) . '</b> — ' . htmlspecialchars($t) . '</p>';
-echo '<p style="color:#b00">После этого удалите файл tg-id.php с хостинга.</p>';
+if (!empty($j['result'])) foreach ($j['result'] as $u) foreach (['message','my_chat_member','channel_post'] as $k)
+  if (!empty($u[$k]['chat']) && $u[$k]['chat']['type'] !== 'private') $chats[$u[$k]['chat']['id']] = isset($u[$k]['chat']['title']) ? $u[$k]['chat']['title'] : '';
+if (!$chats) bad('Бот пока не видит группу. В группе напишите сообщение, начиная с @ и адреса бота, и обновите страницу.');
+echo '<p>Номер группы для config.php (вместе с минусом):</p>';
+foreach ($chats as $id => $title) echo '<p style="font-size:22px"><b>'.htmlspecialchars((string)$id).'</b> — '.htmlspecialchars($title).'</p>';
+echo '</body>';
