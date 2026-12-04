@@ -1,44 +1,53 @@
 <?php
-// Приём заявок с сайта: пишет копию на сервер (data/leads.csv) и отправляет в Telegram-группу.
-// Токен бота и ID группы лежат в config.php на хостинге, в код страницы они не попадают.
+// Приём заявок с сайта.
+// 1) Копия каждой заявки сохраняется на сервере: data/leads.csv (не теряется никогда).
+// 2) Письмо на рабочую почту (MAIL_TO в config.php, можно несколько адресов через запятую).
+// 3) Telegram, если с хостинга есть доступ к api.telegram.org (с российских серверов в 2026 часто нет).
 header('Content-Type: application/json; charset=utf-8');
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); echo '{"ok":false}'; exit; }
-if (!empty($_POST['site'])) { echo '{"ok":true}'; exit; } // ловушка для ботов: настоящий человек это поле не видит
+if (!empty($_POST['site'])) { echo '{"ok":true}'; exit; } // ловушка для ботов
 
 $cfg = __DIR__ . '/config.php';
-if (!is_file($cfg)) { http_response_code(500); echo '{"ok":false,"err":"config"}'; exit; }
-require $cfg;
+if (is_file($cfg)) require $cfg;
 
 function clean($v, $max) { $v = trim(strip_tags((string)$v)); $v = preg_replace('/\s+/u', ' ', $v); return mb_substr($v, 0, $max); }
-$name  = clean($_POST['name'] ?? '', 80);
-$phone = clean($_POST['phone'] ?? '', 40);
-$text  = trim(strip_tags((string)($_POST['text'] ?? '')));
-$text  = mb_substr($text, 0, 1500);
+$name  = clean(isset($_POST['name']) ? $_POST['name'] : '', 80);
+$phone = clean(isset($_POST['phone']) ? $_POST['phone'] : '', 40);
+$text  = mb_substr(trim(strip_tags((string)(isset($_POST['text']) ? $_POST['text'] : ''))), 0, 1500);
 if (strlen(preg_replace('/\D/', '', $phone)) < 10 || $text === '') { http_response_code(400); echo '{"ok":false,"err":"data"}'; exit; }
 
 // не чаще одной заявки в 20 секунд с одного адреса
 $dir = __DIR__ . '/data'; if (!is_dir($dir)) @mkdir($dir, 0750);
-$ip = $_SERVER['REMOTE_ADDR'] ?? '';
-$lock = $dir . '/ip_' . md5($ip);
+$lock = $dir . '/ip_' . md5(isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '');
 if (is_file($lock) && time() - filemtime($lock) < 20) { http_response_code(429); echo '{"ok":false,"err":"often"}'; exit; }
 @touch($lock);
 
-// копия заявки на сервере в России
-$row = [date('Y-m-d H:i:s'), $name, $phone, str_replace(["\r","\n"], ' | ', $text)];
+// 1. копия на сервере
+$row = [date('Y-m-d H:i:s'), $name, $phone, str_replace(["\r", "\n"], ' | ', $text)];
 $f = @fopen($dir . '/leads.csv', 'a'); if ($f) { fputcsv($f, $row, ';'); fclose($f); }
 
-// отправка в Telegram
-$msg = "Заявка с сайта Дениса Викулова\n" . $text . "\n" . date('d.m.Y H:i');
-$url = 'https://api.telegram.org/bot' . trim(TG_TOKEN) . '/sendMessage';
-$post = http_build_query(['chat_id' => trim(TG_CHAT_ID), 'text' => $msg, 'disable_web_page_preview' => 1]);
-$ok = false;
-if (function_exists('curl_init')) {
-  $ch = curl_init($url);
-  curl_setopt_array($ch, [CURLOPT_POST => 1, CURLOPT_POSTFIELDS => $post, CURLOPT_RETURNTRANSFER => 1, CURLOPT_TIMEOUT => 10]);
-  $res = curl_exec($ch); $ok = $res !== false && curl_getinfo($ch, CURLINFO_HTTP_CODE) === 200; curl_close($ch);
-} else {
-  $res = @file_get_contents($url, false, stream_context_create(['http' => ['method' => 'POST', 'header' => "Content-Type: application/x-www-form-urlencoded\r\n", 'content' => $post, 'timeout' => 10]]));
-  $ok = $res !== false;
+$msg = "Заявка с сайта Дениса Викулова\n\n" . $text . "\n\n" . date('d.m.Y H:i');
+$sent = [];
+
+// 2. почта
+if (defined('MAIL_TO') && strpos(MAIL_TO, '@') !== false) {
+  $from = defined('MAIL_FROM') ? MAIL_FROM : 'noreply@vikulov-dom.ru';
+  $kind = strtok($text, "\n");
+  $subj = '=?UTF-8?B?' . base64_encode('Заявка с сайта: ' . trim(str_replace('•', '', $kind)) . ', ' . $name) . '?=';
+  $headers = "From: =?UTF-8?B?" . base64_encode('Сайт Дениса Викулова') . "?= <$from>\r\n"
+           . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: 8bit\r\n";
+  foreach (array_filter(array_map('trim', explode(',', MAIL_TO))) as $to) {
+    if (@mail($to, $subj, $msg, $headers, '-f' . $from)) $sent[] = 'mail';
+  }
 }
-// заявка уже сохранена на сервере, поэтому человеку отвечаем «принято», даже если Telegram не ответил
-echo json_encode(['ok' => true, 'tg' => $ok]);
+
+// 3. Telegram (необязательно)
+if (defined('TG_TOKEN') && defined('TG_CHAT_ID') && strpos(TG_TOKEN, 'ВСТАВИТЬ') === false && strpos(TG_CHAT_ID, 'ВСТАВИТЬ') === false && function_exists('curl_init')) {
+  $ch = curl_init('https://api.telegram.org/bot' . trim(TG_TOKEN) . '/sendMessage');
+  curl_setopt_array($ch, [CURLOPT_POST => 1, CURLOPT_POSTFIELDS => http_build_query(['chat_id' => trim(TG_CHAT_ID), 'text' => $msg, 'disable_web_page_preview' => 1]),
+    CURLOPT_RETURNTRANSFER => 1, CURLOPT_TIMEOUT => 5, CURLOPT_CONNECTTIMEOUT => 3]);
+  $res = curl_exec($ch); if ($res !== false && curl_getinfo($ch, CURLINFO_HTTP_CODE) === 200) $sent[] = 'tg'; curl_close($ch);
+}
+
+// заявка уже сохранена на сервере, поэтому человеку отвечаем «принято»
+echo json_encode(['ok' => true, 'sent' => $sent]);

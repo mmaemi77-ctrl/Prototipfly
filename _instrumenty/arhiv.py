@@ -29,6 +29,6 @@ missing = []
 os.makedirs(os.path.dirname(out), exist_ok=True)
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
     for f in sorted(files): z.write(os.path.join(src, f), f)
-    z.writestr('config.php', "<?php\n// Вписать токен бота от @BotFather и номер группы (покажет tg-id.php).\ndefine('TG_TOKEN', 'ВСТАВИТЬ_ТОКЕН');\ndefine('TG_CHAT_ID', 'ВСТАВИТЬ_НОМЕР_ГРУППЫ');\n")
+    z.writestr('config.php', "<?php\n// Куда слать заявки: почта (можно несколько через запятую) и, если хостинг достаёт до Telegram, бот.\ndefine('MAIL_TO', 'ВСТАВИТЬ_ПОЧТУ');\ndefine('TG_TOKEN', 'ВСТАВИТЬ_ТОКЕН');\ndefine('TG_CHAT_ID', 'ВСТАВИТЬ_НОМЕР_ГРУППЫ');\n")
 size = os.path.getsize(out) // 1024
 print(f'{len(files) + 1} файлов, {size} КБ: {out}')
