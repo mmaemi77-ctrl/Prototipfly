@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /send.php
+Disallow: /tg-id.php
+Disallow: /data/
+Allow: /
+
+Sitemap: https://vikulov-dom.ru/sitemap.xml
