@@ -29,8 +29,8 @@ $f = @fopen($dir . '/leads.csv', 'a'); if ($f) { fputcsv($f, $row, ';'); fclose(
 
 // отправка в Telegram
 $msg = "Заявка с сайта Дениса Викулова\n" . $text . "\n" . date('d.m.Y H:i');
-$url = 'https://api.telegram.org/bot' . TG_TOKEN . '/sendMessage';
-$post = http_build_query(['chat_id' => TG_CHAT_ID, 'text' => $msg, 'disable_web_page_preview' => 1]);
+$url = 'https://api.telegram.org/bot' . trim(TG_TOKEN) . '/sendMessage';
+$post = http_build_query(['chat_id' => trim(TG_CHAT_ID), 'text' => $msg, 'disable_web_page_preview' => 1]);
 $ok = false;
 if (function_exists('curl_init')) {
   $ch = curl_init($url);

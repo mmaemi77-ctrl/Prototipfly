@@ -4,7 +4,7 @@
 // Номер вписать в config.php как TG_CHAT_ID, а ЭТОТ ФАЙЛ СРАЗУ УДАЛИТЬ с хостинга.
 header('Content-Type: text/html; charset=utf-8');
 require __DIR__ . '/config.php';
-$res = @file_get_contents('https://api.telegram.org/bot' . TG_TOKEN . '/getUpdates');
+$res = @file_get_contents('https://api.telegram.org/bot' . trim(TG_TOKEN) . '/getUpdates');
 $j = $res ? json_decode($res, true) : null;
 echo '<meta name="viewport" content="width=device-width,initial-scale=1"><body style="font:18px/1.5 system-ui;padding:20px">';
 if (!$j || empty($j['ok'])) { echo '<p>Не получилось связаться с Telegram. Проверьте токен в config.php.</p>'; exit; }
