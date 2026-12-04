@@ -1,20 +1,32 @@
 Options -Indexes
 DirectoryIndex index.html
 AddDefaultCharset utf-8
-<IfModule mod_rewrite.c>
-RewriteEngine On
-RewriteCond %{HTTPS} off
-RewriteCond %{HTTP:X-Forwarded-Proto} !https
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-</IfModule>
-<IfModule mod_authz_core.c>
+
+# Перенаправление на https включить, когда у vikulov-dom.ru заработает SSL-сертификат
+# (или включить «Перенаправление на HTTPS» в панели SpaceWeb). Пока закомментировано,
+# иначе сайт не откроется, пока нет сертификата.
+#<IfModule mod_rewrite.c>
+#RewriteEngine On
+#RewriteCond %{HTTPS} off
+#RewriteCond %{HTTP:X-Forwarded-Proto} !https
+#RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+#</IfModule>
+
+# закрыть служебные файлы (Apache 2.4 и 2.2)
 <FilesMatch "^(config\.php|config\.example\.php)$">
+<IfModule mod_authz_core.c>
 Require all denied
-</FilesMatch>
 </IfModule>
+<IfModule !mod_authz_core.c>
+Order allow,deny
+Deny from all
+</IfModule>
+</FilesMatch>
+
 <IfModule mod_expires.c>
 ExpiresActive On
 ExpiresByType image/jpeg "access plus 30 days"
 ExpiresByType image/png "access plus 30 days"
+ExpiresByType application/font-woff2 "access plus 1 year"
 ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
