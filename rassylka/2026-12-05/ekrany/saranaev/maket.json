@@ -1,0 +1,22 @@
+{
+  "page": "index.html",
+  "eyebrow": "Ренарт Саранаев · главный экран",
+  "title": "Кафе в&nbsp;горах первым кадром, <em>заявка сразу с&nbsp;площадью</em>",
+  "chips": ["Лучший проект первым кадром", "Расчёт по типу и площади", "Кафе и дома"],
+  "bg": "#16110C",
+  "ink": "#F5EFE6",
+  "label": "#E7C495",
+  "accent": "#A3653A",
+  "accentText": "#E8B98A",
+  "emGradient": "linear-gradient(95deg,#F4DDBD 0%,#E2AE78 55%,#C98A5B 100%)",
+  "photo": "",
+  "backdrop": "radial-gradient(60% 40% at 85% 62%,rgb(163 101 58 / .5),transparent 70%),radial-gradient(45% 32% at 8% 72%,rgb(205 189 166 / .22),transparent 70%),radial-gradient(50% 30% at 70% 0%,rgb(200 138 90 / .3),transparent 70%),#16110C",
+  "logo": "img/avatar.png",
+  "fontsUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@600;700&display=swap",
+  "titleFont": "Unbounded,sans-serif",
+  "titleWeight": 500,
+  "titleSize": 23,
+  "titleTracking": "-.02em",
+  "emStyle": "normal",
+  "uiFont": "\"Inter Tight\",sans-serif"
+}
