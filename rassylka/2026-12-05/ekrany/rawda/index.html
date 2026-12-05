@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAWDA · кофейня на Красной, 154</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --cream:#F4ECE1; --cream-2:#EADFD0; --line:#DCCDB9; --ink:#2A1A12; --muted:#76665A;
+  --brown:#713C20; --brown-2:#A45C33; --gold:#D8B074; --night:#1F130C;
+  --h:"Unbounded",sans-serif; --t:"Inter Tight",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--t);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* шапка */
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 64px;height:88px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{width:48px;height:48px;border-radius:50%}
+.logo b{display:block;font-family:var(--h);font-weight:500;font-size:18px;letter-spacing:.12em}
+.logo span{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+nav{display:flex;gap:30px;font-size:15px;font-weight:500}
+.hbtn{display:flex;gap:10px;align-items:center}
+.call{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.call svg{width:16px;height:16px}
+.book{font-size:14.5px;font-weight:700;padding:12px 18px;border-radius:999px;background:var(--brown);color:#fff}
+
+/* первый экран */
+.hero{position:relative;display:grid;grid-template-columns:1fr 560px;gap:56px;padding:18px 64px 0;height:calc(100vh - 88px);min-height:780px}
+.eb{display:flex;gap:10px;align-items:center;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brown-2)}
+.eb i{width:7px;height:7px;border-radius:50%;background:#3FA163;box-shadow:0 0 0 4px rgb(63 161 99 / .18)}
+h1{font-family:var(--h);font-weight:500;font-size:50px;line-height:1.07;letter-spacing:-.03em;margin:18px 0 18px}
+h1 em{font-style:normal;background:linear-gradient(95deg,#6E331A 0%,#A45C33 55%,#C98A4E 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;line-height:1.5;color:#4B3C31;max-width:560px;margin:0 0 26px}
+
+/* бронь */
+.bron{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px;box-shadow:0 24px 50px -30px rgb(80 40 15 / .45);max-width:700px}
+.f{display:grid;gap:3px;padding:9px 14px;border-radius:13px;background:var(--cream)}
+.f small{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.f b{font-size:16px;font-weight:700}
+.go{font:inherit;font-size:15.5px;font-weight:700;color:#fff;background:linear-gradient(95deg,var(--brown) 0%,var(--brown-2) 100%);border:0;border-radius:13px;padding:0 24px;cursor:pointer;display:flex;align-items:center;gap:9px}
+.go svg{width:18px;height:18px}
+.note{margin:10px 4px 0;font-size:13.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+
+/* меню */
+.menu{margin-top:30px}
+.mh{display:flex;justify-content:space-between;align-items:baseline;max-width:700px;margin-bottom:12px}
+.mh h2{margin:0;font-family:var(--h);font-weight:500;font-size:17px;letter-spacing:-.01em}
+.mh a{font-size:14px;font-weight:600;color:var(--brown-2)}
+.dishes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:700px}
+.d{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 6px 10px}
+.d img{display:block;width:100%;aspect-ratio:1/0.8;object-fit:cover;border-radius:11px}
+.d small{display:block;margin:9px 6px 2px;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brown-2)}
+.d b{display:block;margin:0 6px;font-size:14px;font-weight:600;line-height:1.25}
+
+/* арка с залом */
+.arch{position:relative;align-self:start;height:740px}
+.arch .ph{position:absolute;inset:0;border-radius:280px 280px 28px 28px;overflow:hidden;box-shadow:0 40px 80px -40px rgb(80 40 15 / .6)}
+.arch .ph img{width:100%;height:100%;object-fit:cover;object-position:38% 50%}
+.arch .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(31 19 12 / .55) 0%,transparent 34%)}
+.halal{position:absolute;left:-30px;top:120px;width:104px;height:104px;border-radius:50%;background:var(--brown);color:var(--gold);display:grid;place-items:center;text-align:center;font-family:var(--h);font-weight:500;font-size:15px;line-height:1.1;border:5px solid var(--cream);box-shadow:0 14px 30px -12px rgb(80 40 15 / .6)}
+.halal small{display:block;font-family:var(--t);font-size:10.5px;font-weight:600;letter-spacing:.08em;color:#F3DDB8;margin-top:3px}
+.open{position:absolute;left:22px;right:22px;bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;background:rgb(31 19 12 / .55);backdrop-filter:blur(12px);border:1px solid rgb(255 255 255 / .22);border-radius:18px;padding:14px 18px}
+.open b{display:block;font-family:var(--h);font-weight:500;font-size:16px}
+.open span{font-size:13.5px;opacity:.85}
+.open a{flex:none;font-size:13.5px;font-weight:700;padding:10px 14px;border-radius:999px;background:#fff;color:var(--ink)}
+
+/* телефон */
+@media (max-width:700px){
+  header{padding:14px 16px;height:72px}
+  nav,.call span{display:none}
+  .logo img{width:40px;height:40px}
+  .logo b{font-size:16px}
+  .logo span{display:none}
+  .call{padding:10px;border-radius:50%}
+  .book{font-size:13.5px;padding:11px 14px}
+  .hero{display:flex;flex-direction:column-reverse;gap:0;padding:0 16px 24px;height:auto;min-height:0}
+  .arch{width:100%;align-self:stretch;height:270px;margin:0 0 18px}
+  .arch .ph{border-radius:140px 140px 22px 22px}
+  .arch .ph img{object-position:30% 55%}
+  .halal{left:auto;right:-6px;top:14px;width:76px;height:76px;font-size:12px;border-width:4px}
+  .halal small{font-size:9px}
+  .open{left:12px;right:12px;bottom:12px;padding:10px 12px;border-radius:14px}
+  .open b{font-size:13.5px}
+  .open span{font-size:12px}
+  .open a{display:none}
+  .eb{font-size:10.5px;letter-spacing:.1em}
+  h1{font-size:29px;margin:12px 0 10px}
+  .lead{font-size:15px;margin-bottom:16px}
+  .bron{grid-template-columns:1fr 1fr 1fr;padding:6px;gap:6px;border-radius:18px}
+  .f{padding:8px 10px}
+  .f b{font-size:15px}
+  .go{grid-column:1/-1;justify-content:center;padding:14px}
+  .note{font-size:12.5px}
+  .menu{margin-top:22px}
+  .mh h2{font-size:15px}
+  .dishes{display:flex;overflow:hidden;gap:10px}
+  .d{flex:0 0 140px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#"><img src="img/logo.png" alt="RAWDA"><div><b>RAWDA</b><span>Кофейня · Краснодар</span></div></a>
+  <nav><a href="#">Меню</a><a href="#">Завтраки</a><a href="#">Зал</a><a href="#">Как добраться</a></nav>
+  <div class="hbtn">
+    <a class="call" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg><span>Позвонить</span></a>
+    <a class="book" href="#">Забронировать</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="in">
+    <div class="eb"><i></i>Открыто · Красная, 154 · 8:00–0:00</div>
+    <h1>Маленькое путешествие <em>в&nbsp;сердце Краснодара</em></h1>
+    <p class="lead">Кофе и&nbsp;кухня с&nbsp;характером. Завтраки с&nbsp;8&nbsp;утра, ужин до&nbsp;полуночи, всё Halal.</p>
+
+    <form class="bron" onsubmit="return false">
+      <label class="f"><small>Дата</small><b>Сегодня</b></label>
+      <label class="f"><small>Время</small><b>19:30</b></label>
+      <label class="f"><small>Гостей</small><b>2</b></label>
+      <button class="go">Забронировать стол <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+    <p class="note">Подтверждение придёт в&nbsp;<b>WhatsApp</b>, звонить не&nbsp;нужно</p>
+
+    <div class="menu">
+      <div class="mh"><h2>Из меню</h2><a href="#">Всё меню →</a></div>
+      <div class="dishes">
+        <a class="d" href="#"><img src="img/tray.jpg" alt=""><small>Завтраки</small><b>Сет с&nbsp;шакшукой</b></a>
+        <a class="d" href="#"><img src="img/hummus.jpg" alt=""><small>Кухня</small><b>Хумус с&nbsp;лепёшкой</b></a>
+        <a class="d" href="#"><img src="img/egg.jpg" alt=""><small>Кухня</small><b>Рёсти с&nbsp;яйцом пашот</b></a>
+        <a class="d" href="#"><img src="img/latte.jpg" alt=""><small>Кофе</small><b>Капучино</b></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="arch">
+    <div class="ph"><img src="img/oliva.jpg" alt="Зал RAWDA с оливой и водяной аркой"></div>
+    <div class="halal"><div>Halal<small>вся кухня</small></div></div>
+    <div class="open"><div><b>Олива, арки и&nbsp;живая вода</b><span>Зал на&nbsp;Красной, 154</span></div><a href="#">Смотреть зал</a></div>
+  </div>
+</section>
+</body>
+</html>

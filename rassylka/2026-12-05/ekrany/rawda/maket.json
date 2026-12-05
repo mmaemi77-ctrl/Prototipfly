@@ -1,0 +1,22 @@
+{
+  "page": "index.html",
+  "eyebrow": "RAWDA · главный экран",
+  "title": "Меню с&nbsp;фото и&nbsp;бронь стола, <em>без&nbsp;поиска по&nbsp;сторис</em>",
+  "chips": ["Меню с фото блюд", "Бронь стола онлайн", "Halal · до полуночи"],
+  "bg": "#1F130C",
+  "ink": "#F6EEE3",
+  "label": "#E3BD84",
+  "accent": "#8A4426",
+  "accentText": "#E8B98A",
+  "emGradient": "linear-gradient(95deg,#F4DDBD 0%,#E2AE78 55%,#C98A5B 100%)",
+  "photo": "",
+  "backdrop": "radial-gradient(60% 40% at 82% 60%,rgb(164 92 51 / .5),transparent 70%),radial-gradient(45% 32% at 10% 75%,rgb(216 176 116 / .2),transparent 70%),radial-gradient(50% 30% at 65% 0%,rgb(113 60 32 / .45),transparent 70%),#1F130C",
+  "logo": "img/logo.png",
+  "fontsUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@600;700&display=swap",
+  "titleFont": "Unbounded,sans-serif",
+  "titleWeight": 500,
+  "titleSize": 23,
+  "titleTracking": "-.02em",
+  "emStyle": "normal",
+  "uiFont": "\"Inter Tight\",sans-serif"
+}
