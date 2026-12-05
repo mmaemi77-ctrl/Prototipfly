@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ренарт Саранаев · архитектор</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --sand:#F3ECE1; --sand-2:#E9DFCF; --stone:#CDBDA6; --ink:#1E1912; --muted:#6E6457;
+  --clay:#A3653A; --clay-2:#C88A5A; --night:#16110C; --gold:#E7C495;
+  --h:"Unbounded",sans-serif; --t:"Inter Tight",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--t);color:var(--ink);background:var(--sand);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* шапка */
+header{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:22px 56px;color:#fff}
+.who{display:flex;align-items:center;gap:12px}
+.who img{width:44px;height:44px;border-radius:50%;border:1.5px solid rgb(255 255 255 / .55)}
+.who b{display:block;font-family:var(--h);font-weight:500;font-size:16px;letter-spacing:.01em}
+.who span{font-size:12.5px;opacity:.8;letter-spacing:.06em;text-transform:uppercase}
+nav{display:flex;gap:30px;font-size:14.5px;font-weight:500}
+nav a{opacity:.88}
+.tg{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:11px 18px;border-radius:999px;background:rgb(255 255 255 / .14);border:1px solid rgb(255 255 255 / .35);backdrop-filter:blur(8px)}
+
+/* первый экран */
+.hero{position:relative;height:100vh;min-height:760px;overflow:hidden;color:#fff;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;z-index:-2;transform:scale(1.02)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgb(22 17 12 / .92) 0%,rgb(22 17 12 / .78) 34%,rgb(22 17 12 / .2) 62%,rgb(22 17 12 / .05) 100%),
+             linear-gradient(0deg,rgb(22 17 12 / .55) 0%,transparent 30%)}
+.in{position:absolute;left:56px;top:128px;width:600px}
+.eb{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:var(--h);font-weight:500;font-size:50px;line-height:1.08;letter-spacing:-.025em;margin:16px 0 18px}
+h1 em{font-style:normal;background:linear-gradient(95deg,#F4DDBD 0%,#E2AE78 55%,#C98A5B 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17.5px;line-height:1.5;color:rgb(255 255 255 / .86);max-width:500px;margin:0 0 28px}
+
+/* расчёт */
+.calc{width:540px;background:rgb(243 236 225 / .97);color:var(--ink);border-radius:20px;padding:20px 22px 22px;box-shadow:0 30px 60px -24px rgb(0 0 0 / .6)}
+.calc h2{margin:0 0 4px;font-family:var(--h);font-weight:500;font-size:17px;letter-spacing:-.01em}
+.calc p{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+.seg{display:flex;gap:6px;margin-bottom:12px}
+.seg label{flex:1;position:relative}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;font-size:14px;font-weight:600;padding:10px 6px;border-radius:12px;border:1px solid var(--stone);background:#fff;cursor:pointer}
+.seg input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--sand)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.f{display:grid;gap:4px;background:#fff;border:1px solid var(--stone);border-radius:12px;padding:8px 12px}
+.f small{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.f input,.f select{font:inherit;font-size:16px;font-weight:600;border:0;padding:0;background:none;color:var(--ink);outline:none;width:100%;appearance:none}
+.go{display:flex;width:100%;justify-content:center;align-items:center;gap:10px;font:inherit;font-size:15.5px;font-weight:700;color:#fff;background:linear-gradient(95deg,var(--clay) 0%,var(--clay-2) 100%);border:0;border-radius:14px;padding:15px;cursor:pointer}
+.go svg{width:18px;height:18px}
+
+/* цифры */
+.nums{display:flex;gap:34px;margin-top:26px}
+.nums div{display:grid;gap:2px}
+.nums b{font-family:var(--h);font-weight:500;font-size:26px;letter-spacing:-.02em}
+.nums span{font-size:13px;color:rgb(255 255 255 / .75)}
+
+/* реализованный объект */
+.case{position:absolute;right:56px;bottom:56px;width:300px;background:rgb(22 17 12 / .72);backdrop-filter:blur(10px);border:1px solid rgb(255 255 255 / .18);border-radius:20px;padding:10px;color:#fff}
+.case img{display:block;width:100%;height:190px;object-fit:cover;object-position:60% 30%;border-radius:13px}
+.case .tag{display:inline-block;margin:12px 6px 6px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--night);background:var(--gold);border-radius:999px;padding:4px 9px}
+.case b{display:block;margin:0 6px;font-family:var(--h);font-weight:500;font-size:17px}
+.case span{display:block;margin:4px 6px 6px;font-size:13px;color:rgb(255 255 255 / .75)}
+
+/* телефон */
+@media (max-width:700px){
+  header{padding:16px 16px}
+  nav,.tg span{display:none}
+  .tg{padding:10px 12px}
+  .who img{width:38px;height:38px}
+  .who b{font-size:14.5px}
+  .who span{font-size:11px}
+  .hero{height:auto;min-height:0;padding:96px 16px 22px}
+  .hero>img{height:470px;object-position:30% 50%}
+  .hero::after{background:linear-gradient(180deg,rgb(22 17 12 / .55) 0%,rgb(22 17 12 / .35) 30%,rgb(22 17 12 / .9) 62%,var(--night) 78%)}
+  .hero{background:var(--night)}
+  .in{position:static;width:auto}
+  .eb{font-size:11px;letter-spacing:.12em}
+  h1{font-size:30px;margin:12px 0 12px}
+  .lead{font-size:15px;margin-bottom:18px}
+  .calc{width:auto;padding:16px 16px 18px}
+  .calc h2{font-size:15.5px}
+  .seg span{font-size:13px;padding:9px 4px}
+  .nums{gap:22px;margin-top:18px}
+  .nums b{font-size:20px}
+  body{background:var(--night)}
+  .case{position:static;width:auto;display:flex;gap:12px;align-items:center;margin-top:18px;padding:8px}
+  .case img{width:116px;height:88px;flex:none;border-radius:11px}
+  .case .tag{margin:0 0 6px;font-size:10px}
+  .case b{margin:0;font-size:15px}
+  .case span{margin:3px 0 0;font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="who"><img src="img/avatar.png" alt="Ренарт Саранаев"><div><b>Ренарт Саранаев</b><span>Архитектор</span></div></div>
+  <nav><a href="#">Реализованные</a><a href="#">Проекты</a><a href="#">Услуги и цены</a><a href="#">Как работаем</a></nav>
+  <a class="tg" href="#"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 12.8 1.8 11.3c-1-.3-1-1 .2-1.5L20.6 2.7c.9-.3 1.6.2 1.3 1.6Z"/></svg><span>Обсудить проект</span></a>
+</header>
+
+<section class="hero">
+  <img src="img/oliva.jpg" alt="Кафе RAWDA в Краснодаре, зал с оливой">
+  <div class="in">
+    <div class="eb">Крым · Краснодар · Махачкала</div>
+    <h1>Кафе и&nbsp;дома, <em>в&nbsp;которые хочется зайти</em></h1>
+    <p class="lead">Проект из камня, дерева и света: от эскиза до открытия. Эко, этно и минимализм.</p>
+
+    <form class="calc" onsubmit="return false">
+      <h2>Рассчитать ваш проект</h2>
+      <p>Тип, площадь и город, ответ придёт в Telegram</p>
+      <div class="seg">
+        <label><input type="radio" name="t" checked><span>Кафе</span></label>
+        <label><input type="radio" name="t"><span>Дом</span></label>
+        <label><input type="radio" name="t"><span>Реконструкция</span></label>
+      </div>
+      <div class="row">
+        <label class="f"><small>Площадь, м²</small><input value="120" inputmode="numeric"></label>
+        <label class="f"><small>Где объект</small><select><option>Краснодар</option><option>Крым</option><option>Махачкала</option></select></label>
+      </div>
+      <button class="go">Получить расчёт <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+
+    <div class="nums">
+      <div><b>30 лет</b><span>в архитектуре</span></div>
+      <div><b>180</b><span>проектов</span></div>
+      <div><b>3 региона</b><span>Крым, Кубань, Дагестан</span></div>
+    </div>
+  </div>
+
+  <a class="case" href="#">
+    <img src="img/arka.jpg" alt="Арка с водяной стеной в кафе RAWDA">
+    <div class="ct"><span class="tag">Построено</span>
+    <b>Кафе RAWDA</b>
+    <span>Краснодар, ул. Красная · ноябрь 2026</span></div>
+  </a>
+</section>
+</body>
+</html>
