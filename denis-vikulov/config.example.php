@@ -3,3 +3,5 @@
 define('MAIL_TO', 'ВСТАВИТЬ_ПОЧТУ');              // куда слать заявки, можно несколько через запятую
 define('TG_TOKEN', 'ВСТАВИТЬ_ТОКЕН');             // Telegram (если хостинг достаёт до api.telegram.org)
 define('TG_CHAT_ID', 'ВСТАВИТЬ_НОМЕР_ГРУППЫ');
+define('MAX_TOKEN', 'ВСТАВИТЬ_ТОКЕН_MAX');           // Max: ключ бота
+define('MAX_CHAT_ID', 'ВСТАВИТЬ_НОМЕР_ЧАТА_MAX');      // покажет max-id.php

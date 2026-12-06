@@ -1,6 +1,7 @@
 User-agent: *
 Disallow: /send.php
 Disallow: /tg-id.php
+Disallow: /max-id.php
 Disallow: /data/
 Allow: /
 
