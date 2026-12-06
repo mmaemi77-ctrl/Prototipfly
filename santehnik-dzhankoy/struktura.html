@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сантехник Джанкой · структура</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<style>
+/* Слайды 540×675 (4:5): синяя вода, медь труб, белые карточки. Unbounded для заголовков, Inter Tight для текста. */
+:root{
+  --blue:#1B5DAE;--blue-d:#123F78;--blue-l:#2E74C7;--ink:#10202F;--muted:#5A6B7C;--card:#FFFFFF;--soft:#EEF3F9;--line:#D5E0EC;
+  --copper:#D9772B;--copper-d:#B65E1A;--copper-l:#FCE9D8;--white:#FFFFFF;--sky:#CFE2F7;
+  --f-h:"Unbounded",system-ui,sans-serif;--f:"Inter Tight",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#000;display:grid;gap:20px;justify-content:center;padding:20px 0;font-family:var(--f);color:var(--ink)}
+.slide{width:540px;height:675px;position:relative;overflow:hidden;background:var(--blue);isolation:isolate;padding:28px 28px 24px;display:flex;flex-direction:column;gap:14px;color:var(--white)}
+.slide::before{content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-220px;top:-240px;border-radius:50%;background:radial-gradient(circle,rgb(255 255 255 / .16),transparent 65%)}
+.slide::after{content:"";position:absolute;z-index:-1;width:420px;height:420px;left:-200px;bottom:-230px;border-radius:50%;background:radial-gradient(circle,rgb(217 119 43 / .28),transparent 65%)}
+.brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--sky)}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--copper);display:inline-block}
+.brand .pg{margin-left:auto;color:rgb(255 255 255 / .6)}
+.ttl{margin:0;font-family:var(--f-h);font-weight:600;font-size:29px;line-height:1.08;letter-spacing:-.01em}
+.sub{margin:-4px 0 0;font-size:15px;line-height:1.35;color:var(--sky)}
+.foot{margin-top:auto;font-size:12px;color:rgb(255 255 255 / .62);display:flex;justify-content:space-between}
+
+/* слайд 1: блоки */
+.blocks{display:grid;gap:7px}
+.bl{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);color:var(--ink);border-radius:12px;padding:8px 12px 8px 9px}
+.bl .n{width:32px;height:32px;border-radius:9px;background:var(--soft);color:var(--blue);font-family:var(--f-h);font-weight:600;font-size:14px;display:grid;place-items:center}
+.bl b{display:block;font-size:14.5px;line-height:1.2}
+.bl span{display:block;font-size:12.2px;color:var(--muted);line-height:1.28}
+.bl.main{background:var(--copper-l);outline:2px solid var(--copper)}
+.bl.main .n{background:var(--copper);color:var(--white)}
+
+/* слайд 2: телефон */
+.two{display:grid;grid-template-columns:238px minmax(0,1fr);gap:16px;align-items:start;flex:1}
+.phone{background:#0B1B2E;border-radius:30px;padding:8px;box-shadow:0 18px 40px rgb(0 0 0 / .35)}
+.scr{background:var(--card);border-radius:23px;overflow:hidden;color:var(--ink);padding-bottom:6px;display:flex;flex-direction:column}
+.pbar{display:flex;justify-content:space-between;align-items:center;padding:9px 12px 6px;font-size:9.5px;font-weight:700;color:var(--muted)}
+.pbar b{color:var(--blue);font-size:10px}
+.hero{background:linear-gradient(160deg,var(--blue-d),var(--blue-l));color:var(--white);padding:12px 12px 13px;display:grid;gap:8px}
+.who{display:flex;gap:8px;align-items:center}
+.ava{width:40px;height:40px;border-radius:50%;border:1.5px dashed rgb(255 255 255 / .7);display:grid;place-items:center;font-size:7.5px;text-align:center;line-height:1.1;color:var(--sky);flex:none}
+.who small{font-size:9px;color:var(--sky);display:block}
+.who b{font-size:10.5px}
+.hero h3{margin:0;font-family:var(--f-h);font-weight:600;font-size:15.5px;line-height:1.12}
+.hero p{margin:0;font-size:9.5px;color:var(--sky);line-height:1.3}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.btn{border-radius:9px;padding:7px 4px;text-align:center;font-size:10px;font-weight:800}
+.btn.c{background:var(--copper);color:var(--white)}
+.btn.o{background:rgb(255 255 255 / .14);color:var(--white);border:1px solid rgb(255 255 255 / .4)}
+.form{padding:10px 12px;display:grid;gap:7px}
+.form .lb{font-size:10.5px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips span{font-size:9px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:3px 7px;color:var(--ink)}
+.chips span.on{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.inp{border:1px solid var(--line);background:var(--soft);border-radius:7px;padding:6px 8px;font-size:9.5px;color:var(--muted)}
+.send{background:var(--blue);color:var(--white);text-align:center;border-radius:9px;padding:7px;font-size:10.5px;font-weight:800}
+.note{font-size:8.5px;color:var(--muted);text-align:center}
+.prices{margin-top:auto;border-top:1px solid var(--line);padding:8px 12px 10px;display:grid;gap:4px}
+.prices div{display:flex;justify-content:space-between;font-size:9.5px}
+.prices div span:last-child{color:var(--copper-d);font-weight:800}
+.calls{display:grid;gap:8px}
+.co{background:var(--card);color:var(--ink);border-radius:12px;padding:10px 11px;display:grid;gap:2px}
+.co b{font-size:13.5px;line-height:1.2}
+.co span{font-size:11.8px;color:var(--muted);line-height:1.3}
+.co.acc{background:var(--copper-l)}
+
+/* слайд 3: откуда заявки */
+.src{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc{background:var(--card);color:var(--ink);border-radius:13px;padding:10px 12px;display:grid;gap:3px;align-content:start}
+.sc b{font-size:14px;line-height:1.2}
+.sc span{font-size:12px;color:var(--muted);line-height:1.3}
+.sc .ic{width:28px;height:28px;border-radius:8px;background:var(--soft);display:grid;place-items:center;margin-bottom:3px}
+.arrow{display:grid;place-items:center;height:30px}
+.site{background:var(--copper);border-radius:16px;padding:13px 15px;display:grid;gap:4px}
+.site b{font-family:var(--f-h);font-weight:600;font-size:18px}
+.site span{font-size:13px;line-height:1.35;color:#FFF3E8}
+.res{background:var(--white);color:var(--ink);border-radius:16px;padding:12px 15px;display:flex;gap:12px;align-items:center}
+.res b{font-size:15px;display:block}
+.res span{font-size:12.5px;color:var(--muted)}
+.res .ic{width:42px;height:42px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
+</style>
+</head>
+<body>
+
+<div class="slide">
+  <div class="brand"><i></i>Сайт сантехника · Джанкой<span class="pg">1 / 3</span></div>
+  <h2 class="ttl">Структура сайта: 8&nbsp;блоков</h2>
+  <p class="sub">Человек видит цены, фото и кто к&nbsp;нему придёт, и&nbsp;сразу звонит</p>
+  <div class="blocks">
+    <div class="bl main"><span class="n">1</span><div><b>Главный экран</b><span>«Приеду сегодня», фото и имя мастера, кнопки «Позвонить» и «Написать», короткая заявка</span></div></div>
+    <div class="bl"><span class="n">2</span><div><b>Услуги и цены «от»</b><span>Засоры и прочистка, унитазы, ванны и душевые кабины, смесители, трубы</span></div></div>
+    <div class="bl"><span class="n">3</span><div><b>Муж на час</b><span>Полки, карнизы, люстры, двери, мелкий ремонт по дому</span></div></div>
+    <div class="bl"><span class="n">4</span><div><b>Как работаю</b><span>Звонок, приезд, цена до начала работы, гарантия</span></div></div>
+    <div class="bl"><span class="n">5</span><div><b>О мастере</b><span>Стаж, оборудование, фото: видно, кто придёт домой</span></div></div>
+    <div class="bl"><span class="n">6</span><div><b>Фото работ</b><span>До и после, готовые ванные в Джанкое</span></div></div>
+    <div class="bl"><span class="n">7</span><div><b>Отзывы</b><span>Благодарности из переписок и отзывы с карт</span></div></div>
+    <div class="bl"><span class="n">8</span><div><b>Вопросы и район выезда</b><span>Сёла района, вечер и выходные, оплата, чьи материалы</span></div></div>
+  </div>
+  <div class="foot"><span>Набросок под ваше направление</span><span>FOR.MI</span></div>
+</div>
+
+<div class="slide">
+  <div class="brand"><i></i>Сайт сантехника · Джанкой<span class="pg">2 / 3</span></div>
+  <h2 class="ttl">Первый экран: звонок в&nbsp;одно касание</h2>
+  <div class="two">
+    <div class="phone"><div class="scr">
+      <div class="pbar"><b>Сантехник · Джанкой</b><span>Цены · Отзывы</span></div>
+      <div class="hero">
+        <div class="who"><span class="ava">фото<br>мастера</span><div><small>Ваш мастер</small><b>Имя, стаж в сантехнике</b></div></div>
+        <h3>Сантехник в&nbsp;Джанкое. Приеду сегодня</h3>
+        <p>Засоры, унитазы, душевые кабины, смесители и мелкий ремонт по дому</p>
+        <div class="btns"><span class="btn c">Позвонить</span><span class="btn o">Написать в Max</span></div>
+      </div>
+      <div class="form">
+        <span class="lb">Что случилось?</span>
+        <div class="chips"><span class="on">Засор</span><span>Течёт</span><span>Установить</span><span>Муж на час</span></div>
+        <span class="inp">Адрес или село</span>
+        <span class="inp">Телефон</span>
+        <span class="send">Жду звонка мастера</span>
+        <span class="note">Перезвоним и назовём цену до приезда</span>
+      </div>
+    </div></div>
+    <div class="calls">
+      <div class="co acc"><b>Видно, кто придёт</b><span>Имя и фото мастера. У служб на сайтах их нет</span></div>
+      <div class="co"><b>Цена до начала работы</b><span>Цены «от» прямо на экране, без «уточняйте по телефону»</span></div>
+      <div class="co"><b>Джанкой и сёла</b><span>Район выезда сразу на первом экране</span></div>
+      <div class="co"><b>Короткая заявка</b><span>Придёт вам ВКонтакте, в&nbsp;Max или на почту. Кнопка «Позвонить» набирает номер</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Набросок: фото, имя и цены поставим ваши</span></div>
+</div>
+
+<div class="slide">
+  <div class="brand"><i></i>Сайт сантехника · Джанкой<span class="pg">3 / 3</span></div>
+  <h2 class="ttl">Откуда придут заявки</h2>
+  <p class="sub">Сайт сам людей не приводит. Мы ведём их туда из&nbsp;четырёх мест</p>
+  <div class="src">
+    <div class="sc"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1B5DAE" stroke-width="1.8"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="5" height="5"/><rect x="2" y="9" width="5" height="5"/><path d="M9 9h2v2M13 9v5h-4"/></svg></span><b>Наклейка с&nbsp;QR</b><span>После каждого своего заказа: под раковину, на бойлер</span></div>
+    <div class="sc"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1B5DAE" stroke-width="1.8"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg></span><b>Яндекс Карты и&nbsp;2ГИС</b><span>Сантехника ищут прямо в картах</span></div>
+    <div class="sc"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1B5DAE" stroke-width="1.8"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M5 7h6M5 10h4"/></svg></span><b>Авито</b><span>Объявление с ценами, фото и ссылкой на сайт</span></div>
+    <div class="sc"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1B5DAE" stroke-width="1.8"><path d="M2 4h12v7H6l-4 3z"/></svg></span><b>Чаты Джанкоя</b><span>Группы ВКонтакте, домовые чаты в&nbsp;Max</span></div>
+  </div>
+  <div class="arrow"><svg width="22" height="26" viewBox="0 0 22 26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v20M3 15l8 8 8-8"/></svg></div>
+  <div class="site"><b>Сайт</b><span>Цены, фото работ, отзывы и кто придёт. Человек звонит уже готовым, без торга и «я ещё подумаю»</span></div>
+  <div class="arrow"><svg width="22" height="26" viewBox="0 0 22 26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v20M3 15l8 8 8-8"/></svg></div>
+  <div class="res"><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2"><path d="M4 3h3l1.5 4-2 1.3a10 10 0 0 0 5.2 5.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 2 5a2 2 0 0 1 2-2z"/></svg></span><div><b>Звонок или заявка вам напрямую</b><span>Без диспетчера и без процента компании</span></div></div>
+</div>
+
+</body>
+</html>
