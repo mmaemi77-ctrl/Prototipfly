@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Созвон: сантехник Джанкой</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Oswald:wght@500;600&display=swap">
+<style>
+/* VOICE: шпаргалка на телефоне во время созвона, коротко и по делу.
+   IDEA: карточка мастера на вызове: таймер, этапы, фразы «говоришь» крупно.
+   PICTURE: сама шпаргалка; калькулятор «сколько забирает компания» с крупным итогом.
+   COLOUR and TYPE: синяя вода и медь труб; Oswald для заголовков, Onest для текста.
+   LAYOUT: одна колонка, липкий таймер и этапы, поля ответов сохраняются. */
+:root{
+  --bg:#E9EDF0; --card:#FFFFFF; --ink:#12161A; --muted:#55606A; --line:#D3DAE0; --soft:#F2F5F7;
+  --blue:#1F5FA8; --blue-ink:#FFFFFF; --say:#E7EFF9; --copper:#A85A23; --copper-soft:#F6E9DE;
+  --ok:#1C7A4B; --ok-soft:#DDF1E6; --warn:#8A520F; --warn-soft:#F8ECDA; --bad:#A3302A; --bad-soft:#F8E3E1;
+  --f:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --f-h:"Oswald","Arial Narrow",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1114; --card:#171B20; --ink:#EEF1F4; --muted:#A2ACB6; --line:#2A3138; --soft:#1F252B;
+  --blue:#7FB0EC; --blue-ink:#0C1015; --say:#16233A; --copper:#E0A06D; --copper-soft:#33241A;
+  --ok:#62C995; --ok-soft:#173327; --warn:#E8B46E; --warn-soft:#33270F; --bad:#F08A80; --bad-soft:#3A1C1A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1114; --card:#171B20; --ink:#EEF1F4; --muted:#A2ACB6; --line:#2A3138; --soft:#1F252B;
+  --blue:#7FB0EC; --blue-ink:#0C1015; --say:#16233A; --copper:#E0A06D; --copper-soft:#33241A;
+  --ok:#62C995; --ok-soft:#173327; --warn:#E8B46E; --warn-soft:#33270F; --bad:#F08A80; --bad-soft:#3A1C1A; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15.5px;line-height:1.5;overflow-x:clip;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 60px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto}
+header.top{padding-block:20px 8px;display:grid;gap:8px}
+.eyebrow{font-size:12px;font-weight:700;color:var(--copper)}
+h1{margin:0;font-family:var(--f-h);font-weight:600;font-size:34px;line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted)}
+.meta b{color:var(--ink)}
+.goal{background:var(--card);border-radius:14px;padding:12px 14px;font-size:14.5px;display:grid;gap:6px}
+.goal p{margin:0}
+.goal b{color:var(--copper)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;display:grid;gap:8px}
+.timer{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:8px 8px 8px 14px}
+.timer output{font-family:var(--f-h);font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;min-width:74px}
+.timer .hint{flex:1;font-size:12.5px;color:var(--muted);line-height:1.3}
+.timer button{border:0;border-radius:10px;padding:11px 14px;font:inherit;font-weight:700;font-size:14px;background:var(--blue);color:var(--blue-ink);cursor:pointer;min-height:44px}
+.timer button.stop{background:var(--soft);color:var(--ink)}
+.timer.late output{color:var(--warn)}
+nav.steps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+nav.steps::-webkit-scrollbar{display:none}
+nav.steps a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+nav.steps a small{color:var(--muted);font-weight:500;margin-left:4px;font-variant-numeric:tabular-nums}
+section{padding-top:20px;scroll-margin-top:120px}
+h2{margin:0 0 4px;font-family:var(--f-h);font-weight:600;font-size:22px;text-transform:uppercase;letter-spacing:.02em;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 small{font-family:var(--f);text-transform:none;letter-spacing:0;font-size:13px;color:var(--muted);font-weight:600}
+.lead{margin:0 0 10px;color:var(--muted);font-size:14px}
+.stack{display:grid;gap:8px}
+.card{background:var(--card);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.say{background:var(--say);border-radius:12px;padding:10px 12px;display:grid;gap:4px}
+.say::before{content:"Говоришь";font-size:11px;font-weight:800;color:var(--blue)}
+.say p{margin:0;font-size:16.5px;line-height:1.42;font-weight:500}
+.why{font-size:13.5px;color:var(--muted);margin:0}
+.why b{color:var(--ink);font-weight:600}
+.pause{background:var(--warn-soft);color:var(--ink);border-radius:12px;padding:9px 12px;font-size:14px;font-weight:600}
+.pause b{color:var(--warn)}
+.tag{display:inline-block;font-size:11px;font-weight:800;color:var(--copper);background:var(--copper-soft);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+textarea,input.num{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1.5px solid var(--line);border-radius:10px;padding:9px 10px}
+textarea{resize:vertical;min-height:44px}
+textarea:focus,input.num:focus{outline:none;border-color:var(--blue)}
+textarea::placeholder,input.num::placeholder{color:var(--muted)}
+.chk{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:15px}
+.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--ok)}
+.chk.done>span{color:var(--muted)}
+.chk.done>span>b:first-child{text-decoration:line-through}
+.chk small{display:block;color:var(--muted);font-size:13.5px}
+.q{display:grid;gap:6px}
+.q .chk{font-weight:700}
+.vars{display:grid;gap:8px}
+.var{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.var b{font-size:15.5px}
+.var p{margin:0;font-size:14px;color:var(--muted);grid-column:1/2}
+.var .price{font-family:var(--f-h);font-size:22px;font-weight:600;grid-row:1/3;grid-column:2;color:var(--copper);font-variant-numeric:tabular-nums;white-space:nowrap}
+.var.hi{border-color:var(--copper)}
+.choice{display:flex;flex-wrap:wrap;gap:6px}
+.choice button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 13px;cursor:pointer;min-height:44px}
+.choice button[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+details.faq{background:var(--card);border-radius:14px}
+details.faq summary{list-style:none;cursor:pointer;padding:13px 40px 13px 14px;font-weight:700;position:relative}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";position:absolute;right:14px;top:10px;font-size:20px;color:var(--muted);font-weight:500}
+details.faq[open] summary::after{content:"−"}
+details.faq .in{padding:0 14px 14px;display:grid;gap:8px}
+.risk{background:var(--card);border-radius:14px;padding:12px 14px;display:grid;gap:6px;border-left:4px solid var(--bad)}
+.risk h3{margin:0;font-size:15.5px}
+.risk p{margin:0;font-size:14.5px}
+.copybox{background:var(--card);border-radius:12px;padding:10px 12px;display:grid;gap:8px}
+.copybox p{margin:0;white-space:pre-wrap;font-size:15px}
+.copy{justify-self:start;font:inherit;font-size:13.5px;font-weight:700;border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:var(--blue-ink);cursor:pointer;min-height:44px}
+.copy.done{background:var(--ok);color:var(--card)}
+ul.plain,ol.plain{margin:0;padding-left:20px;display:grid;gap:5px;font-size:14.5px}
+.comp{background:var(--card);border-radius:14px;padding:12px 14px;display:grid;gap:4px}
+.comp b{font-size:15px}
+.comp p{margin:0;font-size:14px;color:var(--muted)}
+.comp .src{font-size:12.5px}
+.calc{background:var(--card);border-radius:14px;padding:14px;display:grid;gap:12px}
+.calc .ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.calc label{font-size:13px;color:var(--muted);display:grid;gap:4px;font-weight:600}
+.calc .res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.calc .r{background:var(--copper-soft);border-radius:12px;padding:10px 12px}
+.calc .r small{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.calc .r output{font-family:var(--f-h);font-size:clamp(24px,7vw,32px);font-weight:600;color:var(--copper);font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc .r.wide{grid-column:1/-1;background:var(--say)}
+.calc .r.wide output{color:var(--blue)}
+.status{font-size:12.5px;color:var(--muted);margin-top:22px}
+a{color:var(--blue)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (max-width:420px){.calc .ins{grid-template-columns:1fr 1fr}.calc .ins label:last-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:no-preference){.copy,.choice button{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">FOR.MI · созвон с клиентом</div>
+  <h1>Сантехник в Джанкое</h1>
+  <div class="meta"><span><b>Сегодня, 6 декабря, после 21:00</b></span><span>Telegram, Елизавета (ELIZAVE…)</span></div>
+  <div class="goal">
+    <p>Цель: <b>показать структуру, рассказать, откуда брать заявки, назвать цену и договориться о варианте</b>. 20 минут.</p>
+    <p>Елизавета из Джанкоя, вы делали ей ресницы. Мастер — её муж: прочистка канализации, унитазы, душевые кабины, «муж на час». Сейчас работает на компанию за процент, его это не устраивает. Она будет менеджером: заявки, люди, процессы. Хотят своё направление.</p>
+    <p>Обещали в переписке: структуру под их направление, примеры у таких же мастеров, откуда брать первые заявки и цену.</p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="timer" id="timer"><output id="clock">00:00</output><span class="hint" id="hint">Нажмите, когда начнётся звонок</span><button type="button" id="tbtn">Начать</button></div>
+  <nav class="steps" aria-label="Этапы">
+    <a href="#pered">Перед звонком</a><a href="#nachalo">Начало<small>2 мин</small></a><a href="#voprosy">Вопросы<small>7</small></a><a href="#raschet">Расчёт</a><a href="#struktura">Структура<small>4</small></a><a href="#konkurenty">Конкуренты<small>2</small></a><a href="#zayavki">Откуда заявки<small>3</small></a><a href="#cena">Цена<small>3</small></a><a href="#vybor">Если выбрали</a><a href="#faq">Если спросят</a><a href="#riski">Если пойдёт не так</a><a href="#melochi">Мелочи</a><a href="#posle">После</a>
+  </nav>
+</div>
+
+<section id="pered">
+  <h2>Перед звонком</h2>
+  <p class="lead">Решите это до 21:00, тогда на звонке не придётся импровизировать.</p>
+  <div class="card stack">
+    <label class="chk"><input type="checkbox" id="p-ekran"><span><b>Шпаргалка на втором устройстве</b><small>На демонстрации экрана собеседник видит всё, что у вас открыто. Откройте эту страницу на планшете или втором телефоне. Нет второго: вопросы задавайте без демонстрации, на структуру включите показ «Фото», перед ценой выключите.</small></span></label>
+    <label class="chk"><input type="checkbox" id="p-foto"><span><b>Картинки в «Фото» по порядку</b><small>struktura-1, 2, 3, потом razbor-1, 2. Листаете их на демонстрации.</small></span></label>
+    <label class="chk"><input type="checkbox" id="p-demo"><span><b>Демонстрация в Telegram проверена</b><small>В видеозвонке: «Экран» → «Начать трансляцию». Проверьте на ком-нибудь из своих, это минута. Не получилось: шлёте картинки в чат по одной прямо во время разговора.</small></span></label>
+    <label class="chk"><input type="checkbox" id="p-ceny"><span><b>Цены: 15 000 / 20 000 / 30 000 с картами</b><small>Меньше 15 000 за сайт не соглашаемся. Просят дешевле: убираем блоки или начинаем с карточки на картах за 10 000. Ниже 10 000 не опускаемся никогда.</small></span></label>
+    <label class="chk"><input type="checkbox" id="p-hosting"><span><b>Хостинг SpaceWeb, тариф «Взлёт»</b><small>249 ₽ в месяц при оплате за год (около 3 000 ₽ в год), домен в подарок. Помесячно 311 ₽.</small></span></label>
+    <label class="chk"><input type="checkbox" id="p-srok"><span><b>Сроки по договору</b><small>Структура и первый экран 2 рабочих дня, все блоки 5, запуск 1. Около 8 рабочих дней с первой оплаты. Начнём на этой неделе, запустимся до 20 декабря.</small></span></label>
+    <label class="chk"><input type="checkbox" id="p-dogovor"><span><b>Договор под рукой</b><small><a href="https://claude.ai/artifact/GHbUGvViRjaMr9BqugbjDR" target="_blank" rel="noopener">Шаблон договора</a>. Обслуживание после сдачи 3 000 ₽ в месяц, по желанию.</small></span></label>
+    <label class="chk"><input type="checkbox" id="p-tishina"><span><b>Тихое место, наушники, телефон заряжен</b></span></label>
+  </div>
+  <div class="card stack" style="margin-top:8px">
+    <label class="chk"><input type="checkbox" id="p-avito"><span><b>Если есть 5 минут: Авито и Яндекс Карты</b><small>Из облака они не открываются. Откройте Авито → Джанкой → «сантехник», потом «муж на час». Сколько объявлений, какие цены, есть ли фото мастера. То же в Яндекс Картах. Пришлите скриншоты в сессию, добавлю в разбор.</small></span></label>
+    <textarea id="a-avito" rows="1" placeholder="Что увидела на Авито и в картах"></textarea>
+  </div>
+  <div class="copybox" style="margin-top:8px"><span class="why"><b>Если до 21:40 тишина</b>, в Telegram</span>
+    <p id="msg-wait">Елизавета, добрый вечер! Я на связи, как освободитесь, напишите, созвонимся)</p>
+    <button class="copy" type="button" data-src="msg-wait">Скопировать</button>
+  </div>
+</section>
+
+<section id="nachalo">
+  <h2>Начало <small>2 минуты</small></h2>
+  <div class="stack">
+    <div class="say"><p>Елизавета, добрый вечер! Я вас сразу узнала по фото, вы же у меня ресницы делали) Приятно, что написали.</p></div>
+    <div class="card q">
+      <div class="say"><p>Супруг рядом? Как его зовут?</p></div>
+      <textarea id="a-imya" rows="1" placeholder="Имя мужа, рядом ли он"></textarea>
+      <p class="why"><b>Мужа нет:</b> начинайте с ней, но смотрите блок «Если пойдёт не так», первый пункт.</p>
+    </div>
+    <div class="say"><p>Предлагаю так: задам несколько вопросов про работу, потом покажу структуру сайта, что делают другие мастера в Джанкое и откуда брать первые заявки. В конце скажу, сколько стоит. Минут двадцать, хорошо?</p></div>
+    <p class="why"><b>Спрашивает цену сразу:</b> «Скажу в конце, когда покажу структуру, так будет видно, за что цифра. Для такого направления обычно 15–20 тысяч».</p>
+  </div>
+</section>
+
+<section id="voprosy">
+  <h2>Вопросы <small>7 минут</small></h2>
+  <p class="lead">Вопросы по работе задавайте мужу. Один вопрос за раз. После ответа короткий комментарий, а не сразу следующий вопрос. Отмеченные «важно» задайте обязательно.</p>
+  <div class="stack">
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q1"><span>Опыт и работы<span class="tag">важно</span></span></label>
+      <div class="say"><p>Сколько вы уже в сантехнике? Что делаете чаще всего, а что самое выгодное?</p></div>
+      <p class="why"><b>Зачем:</b> выгодные работы ставим первыми, стаж идёт на главный экран: «12 лет в сантехнике» убеждает лучше любых слов.</p>
+      <textarea id="a-q1" rows="1" placeholder="Стаж, частые работы, выгодные работы"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q2"><span>Цифры с компанией<span class="tag">важно</span></span></label>
+      <div class="say"><p>Сколько примерно заказов в месяц приходит через компанию? Какой обычно чек и сколько процентов забирает компания? Можно примерно.</p></div>
+      <p class="why"><b>Зачем:</b> впишите в «Расчёт» ниже. Эту цифру скажете перед ценой. Не хотят называть, не давите: «Хорошо, тогда посчитаем на примере».</p>
+      <textarea id="a-q2" rows="1" placeholder="Заказов в месяц, чек, процент"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q3"><span>Сарафан</span></label>
+      <div class="say"><p>А сколько заказов приходит по знакомству, без компании?</p></div>
+      <p class="why"><b>Комментарий после ответа:</b> «Значит, вас уже советуют. Осталось, чтобы человек, который ищет вас в интернете, находил именно вас».</p>
+      <textarea id="a-q3" rows="1" placeholder="Сколько по сарафану"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q4"><span>Район и время<span class="tag">важно</span></span></label>
+      <div class="say"><p>Работаете только по Джанкою или и по сёлам района? Выезжаете вечером, в выходные, на срочные вызовы?</p></div>
+      <p class="why"><b>Зачем:</b> «приеду сегодня» и район выезда стоят на первом экране. Это первое, что ищет человек, у которого течёт.</p>
+      <textarea id="a-q4" rows="1" placeholder="Сёла, вечер, выходные, срочно"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q5"><span>Оборудование</span></label>
+      <div class="say"><p>Для прочистки у вас своё оборудование? Машина, трос, гидродинамика, камера?</p></div>
+      <p class="why"><b>Зачем:</b> у частников в объявлениях это главный довод: «электрооборудованием», «видеодиагностика». Если есть, ставим на сайт с фото.</p>
+      <textarea id="a-q5" rows="1" placeholder="Что есть"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q6"><span>Муж на час</span></label>
+      <div class="say"><p>Что ещё делаете по дому, кроме сантехники? Полки, карнизы, люстры, двери?</p></div>
+      <p class="why"><b>Зачем:</b> по запросу «муж на час Джанкой» поисковик выдаёт сериал. Конкурентов в интернете почти нет, отдельный блок займёт пустое место.</p>
+      <textarea id="a-q6" rows="1" placeholder="Мелкий ремонт: что делает"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q7"><span>Фото и отзывы</span></label>
+      <div class="say"><p>Фото работ остаются? До и после, готовые ванные? И благодарности в переписках?</p></div>
+      <p class="why"><b>Зачем:</b> попросите прислать после звонка 10–15 фото и скриншоты отзывов.</p>
+      <textarea id="a-q7" rows="1" placeholder="Есть ли фото и отзывы"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q8"><span>Что уже есть</span></label>
+      <div class="say"><p>Есть у вас объявление на Авито, карточка в Яндекс Картах или в 2ГИС, страница ВКонтакте?</p></div>
+      <p class="why"><b>Зачем:</b> нет карточки в картах, значит вариант «сайт плюс карты» им нужнее всего.</p>
+      <textarea id="a-q8" rows="1" placeholder="Авито, карты, ВК"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q9"><span>Компания<span class="tag">важно</span></span></label>
+      <div class="say"><p>Из компании уходите сразу или пока совмещаете? Нет ли с ними договорённости, что своих клиентов брать нельзя?</p></div>
+      <p class="why"><b>Зачем:</b> от этого зависит, ставить ли имя и фото сразу, и сколько новых заказов он потянет. Совмещает: сайт ведёт только его собственных клиентов, заказы компании не трогаем.</p>
+      <textarea id="a-q9" rows="1" placeholder="Уходит или совмещает, ограничения"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q10"><span>Кто принимает заявки и название<span class="tag">важно</span></span></label>
+      <div class="say"><p>Заявки будете принимать вы, Елизавета? Тогда на сайте ваш номер. И потом планируете брать ещё мастеров?</p></div>
+      <p class="why"><b>Зачем:</b> будут ещё мастера, значит название не по имени мужа, а общее, и в структуре потом появится блок «Наши мастера». Один мастер: «Сантехник [имя]», в маленьком городе это работает лучше.</p>
+      <textarea id="a-q10" rows="1" placeholder="Чей номер, название, планы на мастеров"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q11"><span>Срок</span></label>
+      <div class="say"><p>К какому сроку хотите запуститься?</p></div>
+      <textarea id="a-q11" rows="1" placeholder="Срок"></textarea>
+    </div>
+  </div>
+</section>
+
+<section id="raschet">
+  <h2>Расчёт <small>для себя</small></h2>
+  <p class="lead">Впишите цифры из второго вопроса. Итог скажете перед ценой или если замолчат после цены.</p>
+  <div class="calc">
+    <div class="ins">
+      <label>Заказов в месяц<input class="num" id="c-zakazy" type="number" inputmode="numeric" min="0" placeholder="30"></label>
+      <label>Средний чек, ₽<input class="num" id="c-chek" type="number" inputmode="numeric" min="0" placeholder="2500"></label>
+      <label>Процент компании<input class="num" id="c-proc" type="number" inputmode="numeric" min="0" max="100" placeholder="40"></label>
+    </div>
+    <div class="res">
+      <div class="r"><small>Компания забирает в месяц</small><output id="r-mes">—</output></div>
+      <div class="r"><small>За год</small><output id="r-god">—</output></div>
+      <div class="r wide"><small>Сайт за 20 000 ₽ окупается за</small><output id="r-zak">—</output></div>
+    </div>
+    <div class="say"><p id="r-fraza">Сейчас компания забирает около … в месяц. Сайт стоит как … ваших заказов, и платите вы за него один раз.</p></div>
+    <p class="why">Пустые поля считаются по серым примерам, это не их цифры. Вслух называйте только то, что сказали они.</p>
+  </div>
+</section>
+
+<section id="struktura">
+  <h2>Структура <small>4 минуты, демонстрация</small></h2>
+  <div class="stack">
+    <div class="say"><p>Покажу, как может выглядеть сайт. Включаю демонстрацию.</p></div>
+    <div class="card">
+      <ol class="plain">
+        <li><b>Главный экран.</b> «Сантехник в Джанкое, приеду сегодня». Имя, стаж, фото мастера. Две кнопки: позвонить и написать. Ниже короткая заявка: что случилось, адрес, телефон.</li>
+        <li><b>Услуги и цены «от».</b> Засоры и прочистка, унитазы и раковины, ванны и душевые кабины, смесители и течи, трубы.</li>
+        <li><b>Муж на час.</b> Полки, карнизы, люстры, двери, мелкий ремонт по дому.</li>
+        <li><b>Как работаю.</b> Звонок, приезд, цена до начала работы, гарантия.</li>
+        <li><b>О мастере.</b> Фото, имя, стаж, оборудование.</li>
+        <li><b>Фото работ.</b> До и после, готовые ванные.</li>
+        <li><b>Отзывы.</b> Скриншоты благодарностей, отзывы с карт.</li>
+        <li><b>Вопросы и район выезда.</b> Сёла, вечер и выходные, оплата, чьи материалы.</li>
+      </ol>
+    </div>
+    <div class="say"><p>Главная мысль: в маленьком городе человек пускает мастера домой и хочет знать, кто придёт. У служб на сайтах нет ни имени, ни лица. У вас будет.</p></div>
+    <div class="say"><p>Заявка придёт вам ВКонтакте, в Max или на почту, а кнопка «Позвонить» сразу набирает ваш номер.</p></div>
+    <p class="why"><b>Telegram для заявок не обещаем:</b> с российского хостинга заявки туда не уходят.</p>
+    <div class="card q">
+      <div class="say"><p>Что бы вы добавили или убрали? Что поставить первым?</p></div>
+      <textarea id="a-struktura" rows="2" placeholder="Что добавить, что убрать, что первым"></textarea>
+    </div>
+  </div>
+</section>
+
+<section id="konkurenty">
+  <h2>Конкуренты <small>2 минуты</small></h2>
+  <p class="lead">По поисковой выдаче на 6 декабря. Авито и карты из облака не открылись. Тон уважительный: возможно, муж работает как раз на такую службу.</p>
+  <div class="stack">
+    <div class="say"><p>Посмотрела, кто в Джанкое уже есть в интернете.</p></div>
+    <div class="comp"><b>«Сантехник на дом», сайт с отдельной страницей под Джанкой</b>
+      <p>Служба, у которой сайт под каждый город. Обещает выезд без оплаты, мастера примерно за час, гарантию до года, цену до начала работ. Засор от 1 000 ₽, унитаз от 1 500 ₽, раковина от 850 ₽, протечка от 500 ₽. Имени и лица мастера нет.</p>
+      <p class="src">dzhankoy.santehnik911.ru</p></div>
+    <div class="comp"><b>Частники на досках объявлений</b>
+      <p>«Прочистка канализации, чистка труб, устранение засоров электрооборудованием», «Промывка и чистка канализации 24»: круглосуточно, гидродинамика, трос, видеодиагностика труб. Сайтов нет, только объявления.</p>
+      <p class="src">djankoy.reklama-crimea.com</p></div>
+    <div class="comp"><b>Цены в объявлениях</b>
+      <p>Прочистка засора 3 500 ₽, гидродинамическая прочистка от 4 500 ₽.</p>
+      <p class="src">uslugio.org, раздел Джанкоя</p></div>
+    <div class="comp"><b>«Муж на час Джанкой»</b>
+      <p>Поисковик выдаёт сериал. Нашлось одно объявление с ценой «7 руб.».</p></div>
+    <div class="say"><p>Что уже стало нормой: цены «от», выезд в день обращения, гарантия. А чего нет ни у кого: лица мастера, фото работ в Джанкое и мужа на час отдельно. Вот на этом и сыграем: человек видит, кто к нему придёт, и звонит вам напрямую, без диспетчера.</p></div>
+  </div>
+</section>
+
+<section id="zayavki">
+  <h2>Откуда первые заявки <small>3 минуты</small></h2>
+  <p class="lead">Обещали в переписке. Это ваша экспертиза: даёте пользу до цены.</p>
+  <div class="stack">
+    <div class="say"><p>Теперь главное. Сайт сам заявки не приведёт, к нему нужно вести людей. Вот с чего начинают мастера в первый месяц.</p></div>
+    <div class="card">
+      <ol class="plain">
+        <li><b>Сарафан, который уже работает.</b> После каждого своего заказа наклейка с номером и QR на сайт: под раковину, на бойлер, у счётчика. Через полгода снова потечёт, а номер на месте.</li>
+        <li><b>Яндекс Карты и 2ГИС.</b> Карточка с районом выезда, ценами и фото. Сантехника ищут прямо в картах. Первые 10 отзывов просите у тех, кому уже делали по знакомству.</li>
+        <li><b>Авито.</b> Объявление в сантехнике с ценами «от», фото работ и ссылкой на сайт. Отвечать в первые 5–10 минут: человек пишет сразу трём мастерам.</li>
+        <li><b>Группы и чаты Джанкоя.</b> ВКонтакте, домовые и мамские чаты в Max: короткий пост с фото «местный мастер, приеду сегодня».</li>
+        <li><b>Сайт собирает всё вместе.</b> Ссылка из Авито, карт, наклейки и статуса в мессенджере. Человек видит цены и фото, и звонит уже готовым.</li>
+        <li><b>Потом реклама.</b> Когда пойдут свои заказы, реклама в Яндексе по «сантехник Джанкой».</li>
+      </ol>
+    </div>
+    <p class="why"><b>Важно:</b> наклейки и свой номер только на своих заказах, не на заказах компании. Скажите это сами, это честно и снимает их страх.</p>
+  </div>
+</section>
+
+<section id="cena">
+  <h2>Цена <small>3 минуты, демонстрацию выключить</small></h2>
+  <div class="stack">
+    <div class="say"><p>Теперь по цене. Считаю по блокам: блок это одна часть страницы, например главный экран или услуги с ценами.</p></div>
+    <div class="vars">
+      <div class="var"><b>Старт: 5 блоков</b><span class="price">15 000 ₽</span><p>Главный экран со звонком и заявкой, услуги с ценами вместе с мужем на час, о мастере с фото работ, как работаю и отзывы, вопросы и район выезда.</p></div>
+      <div class="var hi"><b>Полный: 8 блоков</b><span class="price">20 000 ₽</span><p>Всё как в структуре: муж на час и отзывы отдельными блоками, к заявке можно приложить фото поломки.</p></div>
+      <div class="var"><b>Полный и карты</b><span class="price">30 000 ₽</span><p>Сайт 20 000 и карточка в Яндекс Картах и 2ГИС 10 000: оформлю, заполню услуги, цены и фото, чтобы вас находили в картах.</p></div>
+    </div>
+    <div class="say"><p>Хостинг и домен оформим на вас, они оплачиваются отдельно: хостинг 249 рублей в месяц, если платить сразу за год, и тогда домен идёт в подарок.</p></div>
+    <div class="pause"><b>Пауза 3–5 секунд.</b> Молчите. Не объясняйте и не оправдывайтесь, пусть подумают.</div>
+    <div class="say"><p>Какой вариант вам ближе?</p></div>
+    <p class="why"><b>Если молчат долго:</b> фраза из «Расчёта». Нет цифр: «Сайт окупается, если приносит несколько своих заказов. Каждый такой заказ целиком ваш, без процента».</p>
+    <div class="card q">
+      <span class="why"><b>Что выбрали</b></span>
+      <div class="choice" id="variant">
+        <button type="button" data-v="start" aria-pressed="false">Старт, 15 000</button>
+        <button type="button" data-v="polnyi" aria-pressed="false">Полный, 20 000</button>
+        <button type="button" data-v="karty" aria-pressed="false">Полный и карты, 30 000</button>
+        <button type="button" data-v="tolko-karty" aria-pressed="false">Только карты, 10 000</button>
+        <button type="button" data-v="dumayut" aria-pressed="false">Думают</button>
+      </div>
+      <textarea id="a-cena" rows="1" placeholder="Что сказали про цену"></textarea>
+    </div>
+  </div>
+</section>
+
+<section id="vybor">
+  <h2>Если выбрали</h2>
+  <div class="stack">
+    <div class="say"><p>Отлично. Оплату вам удобнее в две части или в три?</p></div>
+    <p class="why">Две части: 50% и 50%. Три: 30%, 40%, 30%. Про оплату только сейчас, после выбора.</p>
+    <div class="card q">
+      <div class="choice" id="chasti">
+        <button type="button" data-v="2" aria-pressed="false">Две части</button>
+        <button type="button" data-v="3" aria-pressed="false">Три части</button>
+      </div>
+    </div>
+    <div class="say"><p>Сегодня в течение часа пришлю договор и реквизиты. Как придёт первая часть, начинаю: структуру и первый экран покажу через 2 рабочих дня, весь сайт будет готов примерно за 8 рабочих дней.</p></div>
+    <div class="say"><p>От вас понадобится немного: фото мужа за работой, 10–15 фото работ, услуги с ценами «от», отзывы скриншотами и номер для заявок. Список пришлю текстом.</p></div>
+    <div class="card q">
+      <div class="say"><p>И как назовём сайт? Например, santehnik-dzhankoy.</p></div>
+      <textarea id="a-domen" rows="1" placeholder="Домен"></textarea>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Если спросят</h2>
+  <p class="lead">Нажмите на вопрос, чтобы увидеть ответ.</p>
+  <div class="stack">
+    <details class="faq"><summary>«А по знакомству подешевле?»</summary><div class="in">
+      <div class="say"><p>Для своих могу так: минус 10%, если оплатите сразу целиком. Или начнём со «Старта» за 15 000, а блоки добавим потом.</p></div>
+      <p class="why">Скидка только в обмен на уступку: полная оплата, меньше блоков или рекомендация.</p>
+    </div></details>
+    <details class="faq"><summary>«Дорого» или «мы только начинаем»</summary><div class="in">
+      <div class="say"><p>Понимаю, на старте каждый рубль на счету. Тогда начнём с карточки в Яндекс Картах и 2ГИС за 10 000: для сантехника это самый быстрый источник звонков. А сайт сделаем следующим шагом, когда пойдут свои заказы.</p></div>
+      <p class="why">Цену сайта не режем. Не купят за 20, не купят и за 17: дело в ценности, а не в трёх тысячах.</p>
+    </div></details>
+    <details class="faq"><summary>«А сколько будет заявок?»</summary><div class="in">
+      <div class="say"><p>Точное число обещать не буду: оно зависит от того, сколько мест ведёт на сайт. Сайт делает так, что из каждого просмотра выходит больше звонков. Человек сразу видит цены, фото и кто придёт. А людей приводят карты, Авито и наклейки.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Может, нам Авито хватит?»</summary><div class="in">
+      <div class="say"><p>Авито точно нужно, многие с него начинают. Но там рядом с вами в ленте десяток мастеров, и человек пишет всем сразу. На сайте вы одни, поэтому ссылку с Авито, карт и наклейки ведём туда.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Яндекс сам даёт сайт» или «сделаем на конструкторе»</summary><div class="in">
+      <div class="say"><p>Можно, для начала это лучше, чем ничего. Разница в том, что я делаю всё за вас: тексты, цены, фото, заявки и подключение к поиску. Вам остаётся принимать заказы.</p></div>
+    </div></details>
+    <details class="faq"><summary>«А заявки в Telegram можно?»</summary><div class="in">
+      <div class="say"><p>С российского хостинга Telegram заявки не принимает, это ограничение. Поэтому заявки придут ВКонтакте, в Max или на почту, а кнопка «Позвонить» сразу набирает номер. Сантехнику, кстати, чаще звонят, чем пишут.</p></div>
+    </div></details>
+    <details class="faq"><summary>«А с компанией проблем не будет?»</summary><div class="in">
+      <div class="say"><p>Сайт ваш и показывает только ваши услуги. Одно правило, пока совмещаете: на заказах компании свои наклейки и номер не оставляйте. Так честно, и претензий не будет.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Мы ещё не оформлены»</summary><div class="in">
+      <div class="say"><p>Начать это не мешает. Для политики конфиденциальности на сайте нужно ФИО. А самозанятость оформляется за 10 минут в приложении «Мой налог», тогда клиенту можно выдать чек.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Можно без фото мужа?»</summary><div class="in">
+      <div class="say"><p>Можно, но в маленьком городе лицо работает лучше любых слов: человек пускает мастера домой. Хватит одного нормального фото за работой, подскажу, как снять на телефон.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Сколько по времени?»</summary><div class="in">
+      <div class="say"><p>Около восьми рабочих дней. Первые два дня структура и главный экран, потом пять дней все блоки и день на запуск. Начнём на этой неделе, до Нового года сайт уже будет работать.</p></div>
+      <p class="why">Срок идёт со следующего рабочего дня после первой оплаты и материалов. Задержка фото сдвигает срок.</p>
+    </div></details>
+    <details class="faq"><summary>«Сайт будет наш? Сколько платить потом?»</summary><div class="in">
+      <div class="say"><p>Да, домен и хостинг оформляю на вас. Хостинг SpaceWeb: 249 рублей в месяц при оплате за год, это около трёх тысяч в год, и домен в подарок. Помесячно 311 рублей.</p></div>
+      <div class="say"><p>Если захотите, чтобы цены и фото меняла я, это обслуживание 3 000 в месяц. Можно и без него.</p></div>
+    </div></details>
+    <details class="faq"><summary>«А гарантии?»</summary><div class="in">
+      <div class="say"><p>Работаем по договору, оплата частями, последнюю часть платите после запуска. В каждый этап входят два круга правок, а ошибки в первые 30 дней после запуска исправляю без доплаты.</p></div>
+    </div></details>
+    <details class="faq"><summary>«А рекламу вы делаете?»</summary><div class="in">
+      <div class="say"><p>Начнём с карт и сайта: рекламе нужно, куда вести людей. Когда пойдут свои заказы, посчитаю рекламу в Яндексе отдельно.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Вы делаете с помощью ИИ?»</summary><div class="in">
+      <div class="say"><p>Да, он помогает писать быстрее. Но что будет на сайте, проверку и правки под вас делаю я сама.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Нам надо подумать» или «обсудим вдвоём»</summary><div class="in">
+      <div class="say"><p>Конечно. Если хотите, чтобы я оставила за вами время на этой неделе, можно внести бронь 3 000, она входит в стоимость. Или скажите, когда мне вернуться с вопросом?</p></div>
+      <textarea id="a-dumayut" rows="1" placeholder="Когда вернуться"></textarea>
+    </div></details>
+    <details class="faq"><summary>«Сделайте сначала, оплатим потом»</summary><div class="in">
+      <div class="say"><p>Структуру вы уже видите до оплаты. Дальше работаю по договору с оплатой частями, последняя часть после запуска.</p></div>
+    </div></details>
+  </div>
+</section>
+
+<section id="riski">
+  <h2>Если пойдёт не так</h2>
+  <p class="lead">Что может сорвать созвон и что делать.</p>
+  <div class="stack">
+    <div class="risk"><h3>Мужа нет на звонке</h3>
+      <p>Вопросы задайте ей, структуру покажите. Перед ценой: «Давайте я завтра днём за 10 минут покажу всё мужу и отвечу на его вопросы. Во сколько ему удобно?» Не соглашайтесь на «я ему перескажу»: перескажет как сможет, и вы получите «он подумает».</p></div>
+    <div class="risk"><h3>Разговор уходит в личное</h3>
+      <p>Вы знакомы, вспомнить ресницы минуту это плюс. Дальше: «Давайте к делу, чтобы не задерживать вас вечером». Таймер на 20 минутах подскажет.</p></div>
+    <div class="risk"><h3>Цена шокирует: «мы думали тысяч пять»</h3>
+      <p>Не спорьте и не оправдывайтесь. Вход через карточку в картах за 10 000, сайт следующим шагом. Ниже 10 000 нет.</p></div>
+    <div class="risk"><h3>Муж: «сайты не работают, у меня сарафан»</h3>
+      <p>Согласитесь: сарафан лучший канал. «Вас советуют, человек ищет вас в интернете и находит службу с сайтом. Сайт и наклейка делают сарафан сильнее».</p></div>
+    <div class="risk"><h3>«Мы просто узнать»</h3>
+      <p>Не дожимайте. Договоритесь о следующем шаге: «Пришлю картинки структуры и разбор, посмотрите вдвоём. Когда вернуться с вопросом?»</p></div>
+    <div class="risk"><h3>Боятся компании</h3>
+      <p>Их решение. Предложите начать с общего названия без имени, фото и имя добавить, когда уйдёт из компании.</p></div>
+    <div class="risk"><h3>Демонстрация не работает или плохая связь</h3>
+      <p>Картинки в чат по одной прямо во время разговора. Связь рвётся: перезвоните обычным звонком.</p></div>
+    <div class="risk"><h3>Поздно, все устали, прошло 25 минут</h3>
+      <p>Сократите: структура и цена, мелочи текстом завтра.</p></div>
+  </div>
+</section>
+
+<section id="melochi">
+  <h2>Мелочи для сайта</h2>
+  <p class="lead">Если звонок идёт хорошо, уточните пару пунктов. Остальное: «Чтобы не занимать вечер, мелочи пришлю списком».</p>
+  <div class="card stack">
+    <label class="chk"><input type="checkbox" id="m1"><span>Услуги и цены «от» на 5–7 главных работ</span></label>
+    <label class="chk"><input type="checkbox" id="m2"><span>График и срочные вызовы: есть ли доплата вечером</span></label>
+    <label class="chk"><input type="checkbox" id="m3"><span>Сёла района и цена выезда туда</span></label>
+    <label class="chk"><input type="checkbox" id="m4"><span>Гарантия на работы: сколько месяцев</span></label>
+    <label class="chk"><input type="checkbox" id="m5"><span>Материалы: свои или клиента, может ли купить сам</span></label>
+    <label class="chk"><input type="checkbox" id="m6"><span>Оплата: наличные, перевод</span></label>
+    <label class="chk"><input type="checkbox" id="m7"><span>Платный ли осмотр, если клиент отказался</span></label>
+    <label class="chk"><input type="checkbox" id="m8"><span>Номер для звонков и куда слать заявки: ВКонтакте, Max или почта</span></label>
+    <label class="chk"><input type="checkbox" id="m9"><span>ФИО или самозанятость для политики конфиденциальности</span></label>
+    <textarea id="a-melochi" rows="2" placeholder="Что узнали"></textarea>
+  </div>
+</section>
+
+<section id="posle">
+  <h2>После звонка</h2>
+  <div class="stack">
+    <div class="card">
+      <ul class="plain">
+        <li>Выбрали: в течение часа договор и реквизиты. <a href="https://claude.ai/artifact/GHbUGvViRjaMr9BqugbjDR" target="_blank" rel="noopener">Шаблон договора</a></li>
+        <li>Напишите в сессию «созвонились»: я прочитаю ответы с этой страницы, заполню договор и список материалов.</li>
+      </ul>
+    </div>
+    <div class="copybox"><span class="why"><b>Договорились</b></span>
+      <p id="msg-da">Елизавета, спасибо за разговор! Как договорились: вариант «Полный» за 20 000 ₽, оплата в две части. Ниже договор и реквизиты. Как придёт первая часть, начинаю)</p>
+      <button class="copy" type="button" data-src="msg-da">Скопировать</button>
+      <p class="why">Поменяйте вариант, сумму и число частей, если выбрали другое.</p>
+    </div>
+    <div class="copybox"><span class="why"><b>Думают</b></span>
+      <p id="msg-dumayut">Елизавета, спасибо за разговор! Присылаю структуру и разбор, чтобы посмотреть спокойно вдвоём. Вернусь к вам завтра вечером, хорошо?</p>
+      <button class="copy" type="button" data-src="msg-dumayut">Скопировать</button>
+    </div>
+    <div class="copybox"><span class="why"><b>Материалы</b>, после оплаты</span>
+      <p id="msg-mat">Чтобы начать, пришлите, пожалуйста:
+1. Фото мужа за работой, можно на телефон, при дневном свете
+2. 10–15 фото работ: до и после, готовые ванные
+3. Услуги и цены «от», хотя бы на главные работы
+4. Отзывы: скриншоты благодарностей из переписок
+5. Номер для звонков и куда присылать заявки: ВКонтакте, Max или почта
+6. ФИО для политики конфиденциальности
+Если чего-то нет, не страшно, начну с того, что есть)</p>
+      <button class="copy" type="button" data-src="msg-mat">Скопировать</button>
+    </div>
+    <div class="card q">
+      <span class="why"><b>Итог звонка</b></span>
+      <textarea id="a-itog" rows="3" placeholder="О чём договорились, что дальше"></textarea>
+    </div>
+  </div>
+</section>
+
+<p class="status" id="status">Ответы сохраняются на этом телефоне.</p>
+</div>
+
+<script>
+{
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  const LS="zvonok-santehnik-dzhankoy";
+  let local={};try{local=JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){}
+  let db=null;const timers={};
+  const rub=n=>Math.round(n).toLocaleString("ru-RU")+" ₽";
+
+  function calc(){
+    const v=(id,def)=>{const x=parseFloat($("#"+id).value);return isFinite(x)&&x>=0?x:def};
+    const z=v("c-zakazy",30),c=v("c-chek",2500),p=Math.min(v("c-proc",40),100);
+    const mes=z*c*p/100,god=mes*12,n=c>0?Math.ceil(20000/c):0;
+    $("#r-mes").textContent=rub(mes);
+    $("#r-god").textContent=rub(god);
+    $("#r-zak").textContent=n?n+" "+(n%10===1&&n%100!==11?"заказ":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"заказа":"заказов"):"—";
+    $("#r-fraza").textContent="Сейчас компания забирает около "+rub(mes).replace(" ₽"," рублей")+" в месяц. Сайт стоит как "+(n||"несколько")+" ваших заказов, и платите вы за него один раз.";
+  }
+
+  function apply(k,v){
+    const el=document.getElementById(k);
+    if(!el)return;
+    if(el.type==="checkbox"){el.checked=!!v;el.closest(".chk")?.classList.toggle("done",!!v);return}
+    if(el.tagName==="TEXTAREA"||el.tagName==="INPUT"){if(document.activeElement!==el)el.value=v||"";if(el.classList.contains("num"))calc();return}
+    if(el.classList.contains("choice"))[...el.children].forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)));
+  }
+  function save(k,v,delay){
+    local[k]=v;try{localStorage.setItem(LS,JSON.stringify(local))}catch(e){}
+    if(!db)return;
+    clearTimeout(timers[k]);
+    timers[k]=setTimeout(()=>{db.doc("otvety/"+k).set({v:v,t:Date.now()}).catch(()=>{$("#status").textContent="Не сохранилось в общем хранилище, ответ есть только на этом телефоне."})},delay||0);
+  }
+  Object.entries(local).forEach(([k,v])=>apply(k,v));
+  calc();
+
+  $$("input[type=checkbox]").forEach(c=>c.addEventListener("change",()=>{c.closest(".chk")?.classList.toggle("done",c.checked);save(c.id,c.checked)}));
+  $$("textarea").forEach(t=>{
+    const fit=()=>{t.style.height="auto";t.style.height=Math.min(t.scrollHeight+2,260)+"px"};
+    t.addEventListener("input",()=>{fit();save(t.id,t.value,700)});setTimeout(fit,0);
+  });
+  $$("input.num").forEach(i=>i.addEventListener("input",()=>{calc();save(i.id,i.value,700)}));
+  $$(".choice").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+    const on=b.getAttribute("aria-pressed")!=="true";[...g.children].forEach(x=>x.setAttribute("aria-pressed",String(on&&x===b)));save(g.id,on?b.dataset.v:"")}));
+
+  function copyText(text,btn){
+    const ok=()=>{const o=btn.textContent;btn.textContent="Скопировано";btn.classList.add("done");setTimeout(()=>{btn.textContent=o;btn.classList.remove("done")},1400)};
+    const fb=()=>{const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){}ta.remove()};
+    try{navigator.clipboard.writeText(text).then(ok,fb)}catch(e){fb()}
+  }
+  $$(".copy").forEach(b=>b.addEventListener("click",()=>copyText(b.dataset.text||document.getElementById(b.dataset.src).textContent,b)));
+
+  let start=0,iv=null;
+  const tick=()=>{const s=Math.floor((Date.now()-start)/1000),m=Math.floor(s/60);
+    $("#clock").textContent=String(m).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+    $("#timer").classList.toggle("late",m>=20);
+    $("#hint").textContent=m<2?"Начало: узнала, кто на звонке, план разговора":m<9?"Вопросы: опыт, цифры, район, компания":m<13?"Структура и конкуренты, демонстрация":m<16?"Откуда первые заявки":m<20?"Цена: выключите демонстрацию":"20 минут прошло, переходите к выбору варианта"};
+  $("#tbtn").addEventListener("click",()=>{
+    if(iv){clearInterval(iv);iv=null;$("#tbtn").textContent="Заново";$("#tbtn").classList.remove("stop");return}
+    start=Date.now();iv=setInterval(tick,1000);tick();$("#tbtn").textContent="Стоп";$("#tbtn").classList.add("stop");
+    try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{})}catch(e){}
+  });
+
+  if(window.claude&&window.claude.use){
+    claude.use("db").then(d=>{
+      if(!d)return;db=d;
+      d.collection("otvety").onSnapshot(snap=>{
+        snap.docs.forEach(doc=>{const x=doc.data();if(x){local[doc.id]=x.v;apply(doc.id,x.v)}});
+        try{localStorage.setItem(LS,JSON.stringify(local))}catch(e){}
+        $("#status").textContent="Ответы сохраняются, я прочитаю их после звонка.";
+      },()=>{});
+    }).catch(()=>{});
+  }
+}
+</script>
+</body>
+</html>
