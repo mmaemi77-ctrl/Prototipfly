@@ -320,9 +320,19 @@ dialog p{color:var(--muted);font-size:14.5px;margin-bottom:8px}
 /* обо мне */
 .about{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(20px,4vw,52px);align-items:start}
 .about .t{display:grid;gap:18px}
+.about .vid{justify-self:start}
 .quote{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(21px,2.1vw,27px);line-height:1.4;color:#EDE7DA;border-left:3px solid var(--gold);padding-left:18px}
 .feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.feats div{padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.feats a{position:relative;display:block;padding:14px 16px 34px;border-radius:16px;background:var(--surface);border:1px solid var(--line);text-decoration:none;transition:border-color .15s,background .15s}
+.feats a:hover{border-color:var(--gold-line);background:var(--surface2)}
+.feats .play{position:absolute;left:16px;bottom:11px;display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--gold-hi)}
+.feats .play::before{content:"";width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+dialog.vbox{width:min(960px,calc(100vw - 24px));padding:12px;background:#0E141D}
+dialog.vbox .fr{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+dialog.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+dialog.vbox .cap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 4px 2px;flex-wrap:wrap}
+dialog.vbox .cap b{font-size:16px}
+dialog.vbox .cap a{color:var(--muted);font-size:14px}
 .feats b{display:block;font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.1;color:var(--gold-hi)}
 .feats span{display:block;font-size:13.5px;color:var(--muted);line-height:1.45;margin-top:4px}
 .gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:118px;gap:10px}
@@ -644,12 +654,13 @@ dialog.view .cap button{flex:none}
         <blockquote class="quote">Днём разгружаю брус с&nbsp;бригадами и&nbsp;принимаю бетон, утром в&nbsp;рубашке с&nbsp;галстуком лечу на&nbsp;сделку, а&nbsp;в&nbsp;выходные еду на&nbsp;Байкал и&nbsp;в&nbsp;горы.</blockquote>
         <p class="sub">Мне 49. Юрист по&nbsp;образованию, в&nbsp;недвижимости с&nbsp;2007 года. Горы и&nbsp;долгие маршруты для меня то&nbsp;же, что и&nbsp;сделки: если начал, дойду до&nbsp;конца.</p>
         <div class="feats">
-          <div><b>Эльбрус</b><span>пешком со&nbsp;сноубордом наверх и&nbsp;на&nbsp;доске вниз</span></div>
-          <div><b>200&nbsp;км</b><span>по&nbsp;льду Байкала за&nbsp;2&nbsp;дня пешком</span></div>
-          <div><b>Ольхон</b><span>на&nbsp;велосипедах с&nbsp;друзьями</span></div>
-          <div><b>Кайт</b><span>новое увлечение: доска и&nbsp;парус</span></div>
+          <a href="https://rutube.ru/video/b68098b93c16ca0744a3e8d4fbfa278b/" target="_blank" rel="noopener" data-video="b68098b93c16ca0744a3e8d4fbfa278b" data-title="Эльбрус"><b>Эльбрус</b><span>пешком со&nbsp;сноубордом наверх и&nbsp;на&nbsp;доске вниз</span><i class="play">смотреть</i></a>
+          <a href="https://rutube.ru/video/18a03835204268bc9a9cedb879889580/" target="_blank" rel="noopener" data-video="18a03835204268bc9a9cedb879889580" data-title="200 км по льду Байкала"><b>200&nbsp;км</b><span>по&nbsp;льду Байкала за&nbsp;2&nbsp;дня пешком</span><i class="play">смотреть</i></a>
+          <a href="https://rutube.ru/video/9532815e07326f999d7de16ac0956c8f/" target="_blank" rel="noopener" data-video="9532815e07326f999d7de16ac0956c8f" data-title="Ольхон"><b>Ольхон</b><span>на&nbsp;велосипедах с&nbsp;друзьями</span><i class="play">смотреть</i></a>
+          <a href="https://rutube.ru/video/8c2a1c2312bc2ad37abea7d5b306e2e4/" target="_blank" rel="noopener" data-video="8c2a1c2312bc2ad37abea7d5b306e2e4" data-title="Кайт"><b>Кайт</b><span>новое увлечение: доска и&nbsp;парус</span><i class="play">смотреть</i></a>
         </div>
-        <div class="btns"><a class="btn ghost sm" href="https://rutube.ru/plst/638279/" target="_blank" rel="noopener">Путешествия на&nbsp;Rutube</a><a class="btn ghost sm" href="https://vkvideo.ru/playlist/-212232018_2/season_0" target="_blank" rel="noopener">Путешествия в&nbsp;VK&nbsp;Видео</a></div>
+        <a class="vid" href="https://rutube.ru/video/69715052912e2e0b19639534db939c4e/" target="_blank" rel="noopener" data-video="69715052912e2e0b19639534db939c4e" data-title="Фильм о путешествии"><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span><b>Фильм о&nbsp;путешествии</b><small>Смотреть прямо здесь, на&nbsp;сайте</small></span></a>
+        <div class="btns"><a class="btn ghost sm" href="https://rutube.ru/plst/638279/" target="_blank" rel="noopener">Все путешествия на&nbsp;Rutube</a><a class="btn ghost sm" href="https://vkvideo.ru/playlist/-212232018_2/season_0" target="_blank" rel="noopener">Путешествия в&nbsp;VK&nbsp;Видео</a></div>
       </div>
       <div class="gal">
         <button class="big" type="button" style="background-image:url(img/vershina.jpg);background-position:50% 40%" data-img="img/vershina.jpg" data-cap="На&nbsp;вершине" aria-label="Фото на вершине"></button>
@@ -715,6 +726,11 @@ dialog.view .cap button{flex:none}
   <form method="dialog"><button class="btn gold" style="width:100%">Понятно</button></form>
 </dialog>
 
+<dialog id="vbox" class="vbox">
+  <div class="fr" id="vFrame"></div>
+  <div class="cap"><b id="vTitle"></b><a id="vLink" href="#" target="_blank" rel="noopener">Открыть на&nbsp;Rutube</a><form method="dialog"><button class="btn ghost sm">Закрыть</button></form></div>
+</dialog>
+
 <dialog id="view" class="view">
   <div class="imgwrap"><img id="viewImg" alt=""><button class="nav prev" type="button" id="vPrev" aria-label="Предыдущее фото">‹</button><button class="nav next" type="button" id="vNext" aria-label="Следующее фото">›</button></div>
   <div class="cap"><p id="viewCap"></p><span class="cnt" id="vCnt"></span><form method="dialog"><button class="btn ghost sm">Закрыть</button></form></div>
@@ -730,6 +746,14 @@ const GAL={
   dolina:[['img/zelenaya-dolina/kostrovaya-zona-vecher.jpg','«Зелёная долина»: участок вечером, костровая зона'],['img/zelenaya-dolina/dom-naves.jpg','«Зелёная долина»: дом с&nbsp;навесом и&nbsp;террасой'],['img/zelenaya-dolina/dom-terrasa.jpg','«Зелёная долина»: терраса'],['img/zelenaya-dolina/dom-ugol.jpg','«Зелёная долина»: дом сбоку'],['img/zelenaya-dolina/gostinaya-kuhnya.jpg','«Зелёная долина»: кухня-гостиная 20,8&nbsp;м²'],['img/zelenaya-dolina/stolovaya.jpg','«Зелёная долина»: столовая'],['img/zelenaya-dolina/spalnya.jpg','«Зелёная долина»: спальня'],['img/zelenaya-dolina/detskaya.jpg','«Зелёная долина»: детская'],['img/zelenaya-dolina/plan.jpg','«Зелёная долина»: планировка дома']]
 };
 let gal=null,gi=0;
+/* видео с Rutube открываются в окне на сайте */
+(function(){const box=document.getElementById('vbox'),fr=document.getElementById('vFrame');
+  document.querySelectorAll('[data-video]').forEach(a=>a.addEventListener('click',e=>{
+    if(!box.showModal)return;e.preventDefault();const id=a.dataset.video;
+    fr.innerHTML='<iframe src="https://rutube.ru/play/embed/'+id+'" allow="clipboard-write; autoplay; fullscreen; picture-in-picture" allowfullscreen title="'+(a.dataset.title||'Видео')+'"></iframe>';
+    document.getElementById('vTitle').textContent=a.dataset.title||'';document.getElementById('vLink').href=a.href;box.showModal()}));
+  box.addEventListener('close',()=>{fr.innerHTML=''});
+  box.addEventListener('click',e=>{if(e.target===box)box.close()});})();
 /* карточки посёлков: фото плавно сменяются раз в 6 секунд, только когда карточка на экране */
 (function(){
   const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
