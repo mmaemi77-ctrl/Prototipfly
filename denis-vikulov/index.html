@@ -219,6 +219,9 @@ section{padding-block:clamp(48px,7vw,88px)}
 
 footer{border-top:1px solid var(--line);padding-block:26px 34px;color:var(--dim);font-size:13.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+footer .flinks{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer .flinks a{color:var(--muted)}
+footer .nooffer{flex-basis:100%;font-size:12.5px;color:var(--dim);line-height:1.5}
 footer button{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;text-underline-offset:2px;font-size:inherit}
 
 /* окна */
@@ -708,7 +711,8 @@ dialog.view .cap button{flex:none}
 <footer>
   <div class="wrap">
     <span>© 2026 Денис Викулов · Агентство недвижимости «Гарант», Шелехов</span>
-    <a href="politika.html" style="color:var(--muted)">Политика конфиденциальности</a>
+    <span class="flinks"><a href="politika.html">Политика конфиденциальности</a><a href="soglasie.html">Согласие на&nbsp;обработку данных</a></span>
+    <small class="nooffer">ИП Викулов Д.&nbsp;С., ОГРНИП 307384833900032. Информация на&nbsp;сайте, включая цены «от», не&nbsp;является публичной офертой (ст.&nbsp;437 ГК&nbsp;РФ).</small>
   </div>
 </footer>
 
@@ -849,7 +853,7 @@ function contacts(){cur='c';way='Звонок';setProg(total()-1);
   <div><span class="lbl">Где удобнее ответить</span><div class="opts ways">${['Звонок','Telegram','Max','Почта'].map((w,k)=>`<label><input type="radio" name="way" value="${w}" ${k===0?'checked':''}><span>${w}</span></label>`).join('')}</div></div>
   <label class="inp" id="mailWrap" hidden>Рабочая почта<input name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@mail.ru"></label>
   <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-  <label class="agree"><input type="checkbox" id="ok"><span>Согласен на&nbsp;обработку персональных данных по&nbsp;<a href="politika.html" target="_blank" style="color:var(--gold-hi)">политике конфиденциальности</a></span></label>
+  <label class="agree"><input type="checkbox" id="ok"><span>Даю <a href="soglasie.html" target="_blank" style="color:var(--gold-hi)">согласие на&nbsp;обработку персональных данных</a> и&nbsp;ознакомлен с&nbsp;<a href="politika.html" target="_blank" style="color:var(--gold-hi)">политикой конфиденциальности</a></span></label>
   <span class="hint" id="okHint" hidden>Отметьте согласие на&nbsp;обработку данных</span>
   <button class="btn gold" id="send" type="submit">Отправить</button></div>`;
   const ok=document.getElementById('ok');
