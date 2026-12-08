@@ -46,21 +46,21 @@ K = {
  "start": dict(
   title="Старт Мебель · мебель на заказ, Самара", logo="img/logo.png", name="Старт Мебель", sub="Мебель на заказ · Самара",
   nav=["Кухни", "Гардеробные", "Квартиры под ключ", "Цены", "Как найти"], cta="Позвонить",
-  eb="Самара · ТЦ «Кубатура», 2 этаж, офис 205",
-  h1="Честно. Просто. <em>Кухня мечты от&nbsp;150&nbsp;000&nbsp;₽</em>",
-  lead="Кухни, гардеробные и&nbsp;мебель для всей квартиры. Замер, проект, доставка и&nbsp;подарок без доплат.",
+  eb="Мебель на заказ в Самаре",
+  h1="Кухня мечты <em>от&nbsp;150&nbsp;000&nbsp;₽</em>",
+  lead="Кухни, гардеробные и&nbsp;мебель для всей квартиры. Замер, проект и&nbsp;доставка без доплат.",
   form="Рассчитать кухню", formp="Тип, длина и&nbsp;район, ответим с&nbsp;ценой",
   seg=["Кухня", "Шкаф", "Вся квартира"], f1=("Длина, м", "3,6"), f2=("Где", ["Самара", "Новокуйбышевск", "Тольятти"]),
   btn="Получить расчёт",
   nums=[("1 335", "фото работ"), ("от 70 000 ₽", "мебель на заказ"), ("4,7", "по 12 отзывам")],
-  photo="img/kuhnya.jpg", pos="40% 50%", mpos="45% 50%",
+  photo="img/kuhnya.jpg", pos="60% 45%", mpos="62% 40%", cover=True,
   case=dict(img="img/spalnya.jpg", ipos="50% 40%", tag="Каталог", b="Спальня под ключ", s="Мебель на&nbsp;заказ от&nbsp;70&nbsp;000&nbsp;₽"),
-  c=dict(bg="#121212", sand="#F1EFEA", stone="#D6D1C6", ink="#18181A", muted="#65625C", a1="#B5262A", a2="#D94A3E", gold="#E2C25A",
+  c=dict(bg="#121212", sand="#F1EFEA", stone="#D6D1C6", ink="#18181A", muted="#65625C", a1="#B5262A", a2="#D94A3E", gold="#E2C25A", gold2="#F1DC8E",
          em="linear-gradient(95deg,#F6E7A8 0%,#E2C25A 55%,#C99A2E 100%)"),
   maket=dict(eyebrow="Старт Мебель · главный экран",
-   title="1&nbsp;335 фото работ <em>в&nbsp;одном каталоге с&nbsp;ценами</em>",
-   chips=["Цены от 70 000 ₽", "Расчёт кухни", "Как найти в «Кубатуре»"],
-   glow="rgb(201 154 46 / .38)", glow2="rgb(217 74 62 / .2)")),
+   title="Цена кухни видна <em>с&nbsp;первого&nbsp;экрана</em>",
+   chips=["Цены от 70 000 ₽", "Расчёт кухни", "Как найти в «Кубатуре»"], accent="#A8841F",
+   glow="rgb(201 154 46 / .38)", glow2="rgb(226 194 90 / .12)")),
  "zakonauto": dict(
   title="Закон Авто · автосалон, Набережные Челны", logo="img/logo.png", name="Закон Авто", sub="Автосалон · Набережные Челны",
   nav=["В наличии", "Под заказ", "Трейд-ин", "Кредит", "Выкуп"], cta="Позвонить",
@@ -169,10 +169,44 @@ h1 em{font-style:normal;background:%(em)s;-webkit-background-clip:text;backgroun
 }
 """
 
+COVER = """
+.hero{display:flex;align-items:center;padding:112px 56px 56px;gap:0}
+.hero::before{display:none}
+.in{width:600px;align-self:center}
+h1{font-size:60px;line-height:1.04;margin:16px 0 18px}
+.lead{font-size:18px;max-width:500px}
+.pic{position:absolute;inset:0;z-index:-1;border-radius:0}
+.pic>img{border-radius:0;box-shadow:none;filter:brightness(1.15) saturate(1.08)}
+.pic::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgb(14 13 12 / .94) 0%,rgb(14 13 12 / .8) 30%,rgb(14 13 12 / .25) 58%,rgb(14 13 12 / .05) 100%),
+  linear-gradient(0deg,rgb(14 13 12 / .6) 0%,transparent 32%),linear-gradient(180deg,rgb(14 13 12 / .55) 0%,transparent 20%)}
+.case{display:none}
+.calc{max-width:540px;background:rgb(18 17 16 / .5);backdrop-filter:blur(16px);border:1px solid rgb(255 255 255 / .16);color:#fff}
+.calc p{color:rgb(255 255 255 / .66)}
+.seg span{background:rgb(255 255 255 / .07);border-color:rgb(255 255 255 / .18);color:#fff}
+.seg input:checked+span{background:var(--gold);border-color:var(--gold);color:#17150F}
+.f{background:rgb(255 255 255 / .07);border-color:rgb(255 255 255 / .18)}
+.f small{color:rgb(255 255 255 / .6)}
+.f input,.f select{color:#fff}
+.go{background:linear-gradient(95deg,var(--gold2) 0%,var(--gold) 100%);color:#17150F}
+@media (max-width:700px){
+ .hero{display:block;padding:0 16px 22px}
+ .pic{position:absolute;inset:0 0 auto 0;height:540px;margin:0}
+ .pic::after{background:linear-gradient(180deg,rgb(14 13 12 / .5) 0%,transparent 22%,rgb(14 13 12 / .55) 55%,var(--bg) 96%)}
+ .case{display:none}
+ .in{width:auto;padding-top:262px;margin-top:0}
+ h1{font-size:36px;margin:10px 0 10px}
+ .lead{font-size:15px}
+}
+"""
+
 
 def page(k, d):
     c = dict(d["c"]); c.update(glow=d["maket"]["glow"], glow2=d["maket"]["glow2"], pos=d["pos"], mpos=d["mpos"], ipos=d["case"].get("ipos", "50% 50%"))
     css = CSS % c
+    if d.get("cover"):
+        # фото на весь первый экран, текст и расчёт поверх (решение Анастасии 08.12)
+        css += COVER.replace("var(--gold2)", d["c"].get("gold2", "var(--gold)"))
     if d.get("wide"):
         # горизонтальное фото целиком (машина, кухня с ёлкой): широкая рамка по центру высоты
         css += ".hero{grid-template-columns:1fr 640px}.pic{align-self:center;height:auto}.pic>img{height:400px}" \
@@ -231,7 +265,7 @@ def maket(d):
     m = d["maket"]; c = d["c"]
     return {
         "page": "index.html", "eyebrow": m["eyebrow"], "title": m["title"], "chips": m["chips"],
-        "bg": c["bg"], "ink": "#F6F1EA", "label": c["gold"], "accent": c["a1"], "accentText": c["gold"],
+        "bg": c["bg"], "ink": "#F6F1EA", "label": c["gold"], "accent": m.get("accent", c["a1"]), "accentText": c["gold"],
         "emGradient": c["em"], "photo": "",
         "backdrop": f"radial-gradient(60% 40% at 82% 60%,{m['glow']},transparent 70%),radial-gradient(45% 32% at 10% 75%,{m['glow2']},transparent 70%),{c['bg']}",
         "logo": d["logo"], "fontsUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@600;700&display=swap",

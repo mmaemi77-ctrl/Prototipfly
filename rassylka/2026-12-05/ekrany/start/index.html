@@ -19,7 +19,7 @@ header{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:cente
 nav{display:flex;gap:28px;font-size:14.5px;font-weight:500}nav a{opacity:.85}
 .tg{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:11px 18px;border-radius:999px;background:rgb(255 255 255 / .1);border:1px solid rgb(255 255 255 / .3)}
 .hero{position:relative;height:100vh;min-height:760px;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:1fr 560px;gap:48px;padding:108px 56px 44px}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 60% at 78% 55%,rgb(201 154 46 / .38),transparent 70%),radial-gradient(40% 40% at 5% 100%,rgb(217 74 62 / .2),transparent 70%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 60% at 78% 55%,rgb(201 154 46 / .38),transparent 70%),radial-gradient(40% 40% at 5% 100%,rgb(226 194 90 / .12),transparent 70%)}
 .in{align-self:center}
 .eb{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 h1{font-family:var(--h);font-weight:500;font-size:44px;line-height:1.1;letter-spacing:-.025em;margin:14px 0 16px}
@@ -42,7 +42,7 @@ h1 em{font-style:normal;background:linear-gradient(95deg,#F6E7A8 0%,#E2C25A 55%,
 .nums b{font-family:var(--h);font-weight:500;font-size:24px;letter-spacing:-.02em}
 .nums span{font-size:13px;color:rgb(255 255 255 / .7)}
 .pic{position:relative;border-radius:28px;overflow:visible}
-.pic>img{display:block;width:100%;height:100%;object-fit:cover;object-position:40% 50%;border-radius:28px;box-shadow:0 40px 80px -30px rgb(0 0 0 / .8)}
+.pic>img{display:block;width:100%;height:100%;object-fit:cover;object-position:60% 45%;border-radius:28px;box-shadow:0 40px 80px -30px rgb(0 0 0 / .8)}
 .case{position:absolute;left:-44px;bottom:28px;width:300px;background:rgb(0 0 0 / .62);backdrop-filter:blur(12px);border:1px solid rgb(255 255 255 / .18);border-radius:20px;padding:10px;display:flex;gap:12px;align-items:center}
 .case img{width:96px;height:96px;flex:none;object-fit:cover;object-position:50% 40%;border-radius:13px}
 .case .ct{padding:4px 4px 4px 2px}
@@ -57,7 +57,7 @@ h1 em{font-style:normal;background:linear-gradient(95deg,#F6E7A8 0%,#E2C25A 55%,
  .hero{display:flex;flex-direction:column;height:auto;min-height:0;padding:0 16px 22px;gap:0}
  .hero::before{background:radial-gradient(80% 30% at 70% 30%,rgb(201 154 46 / .38),transparent 70%)}
  .pic{order:-1;margin:0 -16px;height:330px;border-radius:0}
- .pic>img{border-radius:0;object-position:45% 50%;box-shadow:none}
+ .pic>img{border-radius:0;object-position:62% 40%;box-shadow:none}
  .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0 / .35) 0%,transparent 30%,transparent 62%,var(--bg) 100%)}
  .case{left:16px;right:16px;bottom:-6px;width:auto;z-index:2;padding:8px}
  .case img{width:64px;height:64px}
@@ -70,6 +70,35 @@ h1 em{font-style:normal;background:linear-gradient(95deg,#F6E7A8 0%,#E2C25A 55%,
  .seg span{font-size:13px;padding:9px 4px}
  .nums{gap:16px;margin-top:18px}.nums b{font-size:16px;white-space:nowrap}
 }
+
+.hero{display:flex;align-items:center;padding:112px 56px 56px;gap:0}
+.hero::before{display:none}
+.in{width:600px;align-self:center}
+h1{font-size:60px;line-height:1.04;margin:16px 0 18px}
+.lead{font-size:18px;max-width:500px}
+.pic{position:absolute;inset:0;z-index:-1;border-radius:0}
+.pic>img{border-radius:0;box-shadow:none;filter:brightness(1.15) saturate(1.08)}
+.pic::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgb(14 13 12 / .94) 0%,rgb(14 13 12 / .8) 30%,rgb(14 13 12 / .25) 58%,rgb(14 13 12 / .05) 100%),
+  linear-gradient(0deg,rgb(14 13 12 / .6) 0%,transparent 32%),linear-gradient(180deg,rgb(14 13 12 / .55) 0%,transparent 20%)}
+.case{display:none}
+.calc{max-width:540px;background:rgb(18 17 16 / .5);backdrop-filter:blur(16px);border:1px solid rgb(255 255 255 / .16);color:#fff}
+.calc p{color:rgb(255 255 255 / .66)}
+.seg span{background:rgb(255 255 255 / .07);border-color:rgb(255 255 255 / .18);color:#fff}
+.seg input:checked+span{background:var(--gold);border-color:var(--gold);color:#17150F}
+.f{background:rgb(255 255 255 / .07);border-color:rgb(255 255 255 / .18)}
+.f small{color:rgb(255 255 255 / .6)}
+.f input,.f select{color:#fff}
+.go{background:linear-gradient(95deg,#F1DC8E 0%,var(--gold) 100%);color:#17150F}
+@media (max-width:700px){
+ .hero{display:block;padding:0 16px 22px}
+ .pic{position:absolute;inset:0 0 auto 0;height:540px;margin:0}
+ .pic::after{background:linear-gradient(180deg,rgb(14 13 12 / .5) 0%,transparent 22%,rgb(14 13 12 / .55) 55%,var(--bg) 96%)}
+ .case{display:none}
+ .in{width:auto;padding-top:262px;margin-top:0}
+ h1{font-size:36px;margin:10px 0 10px}
+ .lead{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -80,9 +109,9 @@ h1 em{font-style:normal;background:linear-gradient(95deg,#F6E7A8 0%,#E2C25A 55%,
 </header>
 <section class="hero">
   <div class="in">
-    <div class="eb">Самара · ТЦ «Кубатура», 2 этаж, офис 205</div>
-    <h1>Честно. Просто. <em>Кухня мечты от&nbsp;150&nbsp;000&nbsp;₽</em></h1>
-    <p class="lead">Кухни, гардеробные и&nbsp;мебель для всей квартиры. Замер, проект, доставка и&nbsp;подарок без доплат.</p>
+    <div class="eb">Мебель на заказ в Самаре</div>
+    <h1>Кухня мечты <em>от&nbsp;150&nbsp;000&nbsp;₽</em></h1>
+    <p class="lead">Кухни, гардеробные и&nbsp;мебель для всей квартиры. Замер, проект и&nbsp;доставка без доплат.</p>
     <form class="calc" onsubmit="return false">
       <h2>Рассчитать кухню</h2>
       <p>Тип, длина и&nbsp;район, ответим с&nbsp;ценой</p>
