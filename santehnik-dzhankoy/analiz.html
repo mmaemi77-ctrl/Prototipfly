@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сантехник в Джанкое: разбор и план</title>
+<meta name="description" content="Кто уже есть в интернете в Джанкое, чего нет ни у кого, структура сайта и откуда брать первые заявки">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Сантехник в Джанкое: разбор конкурентов и план">
+<meta property="og:description" content="Кто уже есть в интернете, чего нет ни у кого, структура сайта и откуда брать первые заявки">
+<meta property="og:image" content="https://mmaemi77-ctrl.github.io/santehnik-dzhankoy/og-analiz.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: разбор для мастера и его жены, спокойно и по делу, без терминов.
+   IDEA: бланк вызова мастера: что случилось, кто рядом, что делаем.
+   PICTURE: сравнение «служба без лица / местный мастер с именем».
+   COLOUR and TYPE: синяя вода, медь труб, белые листы; Unbounded и Inter Tight.
+   LAYOUT: синяя шапка во всю ширину, дальше белые разделы в одну колонку до 860px. */
+:root{color-scheme:light;
+  --blue:#1B5DAE;--blue-d:#123F78;--ink:#10202F;--muted:#55687A;--bg:#F4F7FB;--card:#FFFFFF;--soft:#EAF1F9;--line:#D5E0EC;
+  --copper:#D9772B;--copper-d:#A9561A;--copper-l:#FCEBDD;--sky:#CFE2F7;--ok:#1C7A4B;--ok-l:#DDF1E6;--no:#B3402F;--no-l:#F8E3E1;
+  --f-h:"Unbounded",system-ui,sans-serif;--f:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f);overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(5vw,18px)}
+.top{background:linear-gradient(150deg,var(--blue-d),var(--blue) 60%,#2E74C7);color:#fff;padding:clamp(36px,7vw,72px) 0 clamp(32px,6vw,60px);position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;width:480px;height:480px;right:-160px;bottom:-260px;border-radius:50%;background:radial-gradient(circle,rgb(217 119 43 / .35),transparent 65%)}
+.top .wrap{position:relative;z-index:1;display:grid;gap:16px}
+.kick{font-size:14px;font-weight:700;color:var(--sky)}
+h1{margin:0;font-family:var(--f-h);font-weight:600;font-size:clamp(30px,5.4vw,48px);line-height:1.08;text-wrap:balance;letter-spacing:-.01em}
+.top p{margin:0;font-size:18px;color:var(--sky);max-width:620px}
+.top .meta{font-size:14px;color:rgb(255 255 255 / .7)}
+section{padding:clamp(30px,5vw,48px) 0 0}
+h2{margin:0 0 14px;font-family:var(--f-h);font-weight:600;font-size:clamp(22px,3.4vw,28px);line-height:1.15;text-wrap:balance}
+.lead{margin:-4px 0 16px;color:var(--muted)}
+.card{background:var(--card);border-radius:16px;padding:18px 20px;box-shadow:0 1px 0 var(--line)}
+.five{counter-reset:n;display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.five li{counter-increment:n;background:var(--card);border-radius:14px;padding:14px 16px 14px 58px;position:relative}
+.five li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;background:var(--copper-l);color:var(--copper-d);font:600 15px/30px var(--f-h);text-align:center}
+.five b{display:block}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cmp{background:var(--card);border-radius:16px;padding:16px 18px;display:grid;gap:8px;align-content:start}
+.cmp .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.cmp b{font-size:18px}
+.k{font-size:12px;font-weight:800;color:var(--blue);background:var(--soft);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.cmp p{margin:0;color:var(--muted);font-size:15.5px}
+.cmp p.q{color:var(--ink);font-style:italic}
+.pr{display:flex;flex-wrap:wrap;gap:6px}
+.pr span{font-size:13.5px;font-weight:700;background:var(--copper-l);color:var(--copper-d);border-radius:7px;padding:3px 9px;white-space:nowrap}
+.src{font-size:13px;color:var(--muted)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vs .col{background:var(--card);border-radius:16px;padding:16px 18px}
+.vs h3{margin:0 0 10px;font-size:17px}
+.vs ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.vs li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;font-size:16px;line-height:1.35}
+.vs li::before{content:"";width:20px;height:20px;border-radius:50%;margin-top:1px}
+.ok h3{color:var(--ok)}
+.ok li::before{background:var(--ok-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.3l2.8 2.8 5.4-5.6' fill='none' stroke='%231C7A4B' stroke-width='2.2'/%3E%3C/svg%3E") center/20px no-repeat}
+.no h3{color:var(--no)}
+.no li::before{background:var(--no-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 7l6 6M13 7l-6 6' fill='none' stroke='%23B3402F' stroke-width='2.2'/%3E%3C/svg%3E") center/20px no-repeat}
+.place{background:var(--copper);color:#fff;border-radius:18px;padding:20px 22px;margin-top:12px;display:grid;gap:6px}
+.place b{font-family:var(--f-h);font-weight:600;font-size:clamp(18px,2.6vw,22px);line-height:1.2}
+.place span{color:#FFF3E8}
+.search{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;background:var(--bg);margin-bottom:8px}
+.blocks{display:grid;gap:8px;margin:0;padding:0;list-style:none;counter-reset:b}
+.blocks li{counter-increment:b;background:var(--card);border-radius:14px;padding:12px 16px 12px 60px;position:relative}
+.blocks li::before{content:counter(b);position:absolute;left:14px;top:11px;width:32px;height:32px;border-radius:9px;background:var(--soft);color:var(--blue);font:600 15px/32px var(--f-h);text-align:center}
+.blocks li.main{background:var(--copper-l);outline:2px solid var(--copper)}
+.blocks li.main::before{background:var(--copper);color:#fff}
+.blocks b{display:block}
+.blocks span{color:var(--muted);font-size:15.5px}
+.slides{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-top:14px}
+.slides img{flex:none;width:min(300px,78vw);height:auto;border-radius:14px;scroll-snap-align:start;display:block}
+.flow{display:grid;gap:10px}
+.step{background:var(--card);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.step .ic{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center}
+.step b{display:block}
+.step span{color:var(--muted);font-size:15.5px}
+.step.site{background:var(--blue);color:#fff}
+.step.site span{color:var(--sky)}
+.step.site .ic{background:rgb(255 255 255 / .15)}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ba .col{border-radius:16px;padding:16px 18px}
+.ba .was{background:var(--card);border:1.5px dashed var(--line)}
+.ba .now{background:var(--ok-l)}
+.ba h3{margin:0 0 8px;font-size:17px}
+.ba p{margin:0 0 8px;font-size:16px}
+.ba p:last-child{margin:0}
+.qs{margin:0;padding-left:22px;display:grid;gap:8px}
+.note{font-size:14px;color:var(--muted);margin-top:10px}
+footer{margin-top:clamp(40px,6vw,64px);padding:22px 0 30px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center}
+footer .sign{display:flex;align-items:center;gap:10px}
+footer .rnd{width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--blue)}
+footer .rnd svg{width:17px;height:17px}
+a{color:var(--blue)}
+@media(max-width:640px){.grid2,.vs,.ba{grid-template-columns:1fr}body{font-size:16px}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <span class="kick">Разбор для вашего направления · Джанкой</span>
+  <h1>Сантехник в Джанкое: свои заявки без&nbsp;процента компании</h1>
+  <p>Кто уже есть в интернете, чего нет ни у кого, как устроить сайт и откуда брать заявки в первый месяц.</p>
+  <span class="meta">6 декабря 2026 · по открытым данным и поисковой выдаче</span>
+</div></header>
+
+<main class="wrap">
+
+<section>
+  <h2>Главное в&nbsp;пяти пунктах</h2>
+  <ol class="five">
+    <li><b>Заявки уже есть, но часть денег уходит компании.</b>Мастер работает, сарафан работает. Не хватает своего места, куда человек звонит напрямую.</li>
+    <li><b>В интернете Джанкоя мастеров без лица.</b>Служба с сайтом под каждый город и частники с объявлениями. Имени и фото мастера нет ни у кого.</li>
+    <li><b>«Муж на час» в Джанкое никто не продвигает.</b>По этому запросу поисковик показывает сериал. Это свободное место.</li>
+    <li><b>Сайт работает в связке.</b>Людей на него приводят Яндекс Карты, 2ГИС, Авито, местные чаты и наклейка с номером после каждого заказа.</li>
+    <li><b>Сайт отвечает до звонка.</b>Человек видит цены «от», фото работ и кто придёт, поэтому звонит уже готовым.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Кто уже есть в&nbsp;интернете в&nbsp;Джанкое</h2>
+  <p class="lead">По поисковой выдаче на 6 декабря. Авито и карты посмотрим отдельно.</p>
+  <div class="grid2">
+    <div class="cmp">
+      <div class="hd"><b>«Сантехник на дом»</b><span class="k">служба</span></div>
+      <p>Сайт со страницей под каждый город. Обещает выезд без оплаты, мастера примерно за час, гарантию до года, цену до начала работ. Диагностика 500 ₽, если отказаться от работы.</p>
+      <div class="pr"><span>засор от 1 000 ₽</span><span>унитаз от 1 500 ₽</span><span>раковина от 850 ₽</span><span>протечка от 500 ₽</span></div>
+      <p>Имени и лица мастера нет.</p>
+      <span class="src">dzhankoy.santehnik911.ru</span>
+    </div>
+    <div class="cmp">
+      <div class="hd"><b>Частники на досках объявлений</b><span class="k">объявления</span></div>
+      <p class="q">«Прочистка канализации, чистка труб, устранение засоров электрооборудованием»</p>
+      <p>«Промывка и чистка канализации 24»: круглосуточно, гидродинамика, трос с насадками, видеодиагностика труб. Своих сайтов нет.</p>
+      <span class="src">djankoy.reklama-crimea.com</span>
+    </div>
+    <div class="cmp">
+      <div class="hd"><b>Цены в объявлениях</b><span class="k">прайсы</span></div>
+      <div class="pr"><span>прочистка засора 3 500 ₽</span><span>сложный засор 3 500 ₽</span><span>гидродинамика от 4 500 ₽</span></div>
+      <p>Цены у служб «от» и ниже, у частников выше, но за конкретную работу.</p>
+      <span class="src">uslugio.org, раздел Джанкоя</span>
+    </div>
+    <div class="cmp">
+      <div class="hd"><b>«Муж на час»</b><span class="k">пусто</span></div>
+      <div class="search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#55687A" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>муж на час Джанкой</div>
+      <p>Поисковик выдаёт сериал «Муж на час». Из местных нашлось одно объявление с ценой «7 руб.».</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Что стало нормой и&nbsp;чего нет ни&nbsp;у&nbsp;кого</h2>
+  <div class="vs">
+    <div class="col ok"><h3>Уже норма: без этого звонить не будут</h3><ul>
+      <li>Цены «от» на главные работы</li>
+      <li>Выезд в день обращения</li>
+      <li>Цена до начала работы</li>
+      <li>Гарантия на работу</li>
+      <li>Срочные вызовы на засоры</li>
+    </ul></div>
+    <div class="col no"><h3>Не встретила ни у кого</h3><ul>
+      <li>Имени и фото мастера</li>
+      <li>Фото работ в Джанкое</li>
+      <li>«Мужа на час» отдельной услугой</li>
+      <li>Отзывов с именами</li>
+      <li>Заявки с фото поломки</li>
+    </ul></div>
+  </div>
+  <div class="place"><b>Ваше место: местный мастер с&nbsp;именем</b><span>В маленьком городе человек пускает мастера домой и хочет знать, кто придёт. Служба показывает диспетчера, вы показываете себя, свои цены и свои работы.</span></div>
+</section>
+
+<section>
+  <h2>Структура сайта: 8&nbsp;блоков</h2>
+  <ol class="blocks">
+    <li class="main"><b>Главный экран</b><span>«Сантехник в Джанкое, приеду сегодня». Имя, стаж, фото мастера. Кнопки «Позвонить» и «Написать», короткая заявка: что случилось, адрес, телефон.</span></li>
+    <li><b>Услуги и цены «от»</b><span>Засоры и прочистка, унитазы и раковины, ванны и душевые кабины, смесители и течи, трубы.</span></li>
+    <li><b>Муж на час</b><span>Полки, карнизы, люстры, двери, мелкий ремонт по дому.</span></li>
+    <li><b>Как работаю</b><span>Звонок, приезд, цена до начала работы, гарантия.</span></li>
+    <li><b>О мастере</b><span>Стаж, оборудование, фото: видно, кто придёт домой.</span></li>
+    <li><b>Фото работ</b><span>До и после, готовые ванные в Джанкое.</span></li>
+    <li><b>Отзывы</b><span>Благодарности из переписок и отзывы с карт.</span></li>
+    <li><b>Вопросы и район выезда</b><span>Сёла района, вечер и выходные, оплата, чьи материалы.</span></li>
+  </ol>
+  <p class="note">Заявка с сайта придёт вам ВКонтакте, в Max или на почту, а кнопка «Позвонить» сразу набирает ваш номер.</p>
+  <div class="slides" aria-label="Слайды структуры">
+    <img src="struktura-1.png" alt="Структура сайта: 8 блоков" width="1080" height="1350" loading="lazy">
+    <img src="struktura-2.png" alt="Первый экран: звонок в одно касание" width="1080" height="1350" loading="lazy">
+    <img src="struktura-3.png" alt="Откуда придут заявки" width="1080" height="1350" loading="lazy">
+  </div>
+</section>
+
+<section>
+  <h2>Откуда брать заявки в&nbsp;первый месяц</h2>
+  <p class="lead">Сайт сам людей не приводит. Их ведут туда из пяти мест.</p>
+  <div class="flow">
+    <div class="step"><span class="ic"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="#1B5DAE" stroke-width="1.6"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="5" height="5"/><rect x="2" y="9" width="5" height="5"/><path d="M9 9h2v2M13 9v5h-4"/></svg></span><div><b>Наклейка с номером и QR</b><span>После каждого своего заказа: под раковину, на бойлер, у счётчика. Через полгода снова потечёт, а номер на месте.</span></div></div>
+    <div class="step"><span class="ic"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="#1B5DAE" stroke-width="1.6"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg></span><div><b>Яндекс Карты и 2ГИС</b><span>Карточка с районом выезда, ценами и фото. Сантехника ищут прямо в картах. Первые 10 отзывов можно попросить у тех, кому уже делали по знакомству.</span></div></div>
+    <div class="step"><span class="ic"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="#1B5DAE" stroke-width="1.6"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M5 7h6M5 10h4"/></svg></span><div><b>Авито</b><span>Объявление с ценами «от», фото работ и ссылкой на сайт. Отвечать в первые 5–10 минут: человек пишет сразу трём мастерам.</span></div></div>
+    <div class="step"><span class="ic"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="#1B5DAE" stroke-width="1.6"><path d="M2 4h12v7H6l-4 3z"/></svg></span><div><b>Группы и чаты Джанкоя</b><span>ВКонтакте, домовые и мамские чаты в Max: короткий пост с фото «местный мастер, приеду сегодня».</span></div></div>
+    <div class="step site"><span class="ic"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 3h3l1.5 4-2 1.3a10 10 0 0 0 5.2 5.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 2 5a2 2 0 0 1 2-2z"/></svg></span><div><b>Сайт собирает всё вместе</b><span>Ссылка из Авито, карт, наклейки и статуса в мессенджере. Человек видит цены, фото и кто придёт, и звонит вам напрямую.</span></div></div>
+  </div>
+  <p class="note">Когда пойдут свои заказы, следующий шаг: реклама в Яндексе по запросу «сантехник Джанкой».</p>
+</section>
+
+<section>
+  <h2>Было и&nbsp;стало</h2>
+  <div class="ba">
+    <div class="col was"><h3>Было</h3>
+      <p>Заявка приходит через компанию, часть оплаты остаётся у неё.</p>
+      <p>Соседка советует мастера, человек ищет его в интернете и находит службу с сайтом.</p>
+      <p>Каждому новому клиенту по телефону заново: что делаете, сколько стоит, когда приедете.</p></div>
+    <div class="col now"><h3>Стало</h3>
+      <p>Человек находит мастера по имени в картах, на Авито или по наклейке и звонит напрямую.</p>
+      <p>До звонка уже видел цены «от», фото работ и отзывы соседей.</p>
+      <p>Заявка приходит сразу с адресом и тем, что случилось. Вся оплата ваша.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Что нужно от&nbsp;вас</h2>
+  <div class="card">
+    <ol class="qs">
+      <li>Фото мастера за работой, можно на телефон, при дневном свете.</li>
+      <li>10–15 фото работ: до и после, готовые ванные.</li>
+      <li>Главные работы с ценами «от».</li>
+      <li>Район выезда: какие сёла, вечер и выходные, срочные вызовы.</li>
+      <li>Отзывы: скриншоты благодарностей из переписок.</li>
+      <li>Номер для звонков и куда присылать заявки: ВКонтакте, Max или почта.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Подготовила Анастасия Абдуллаева</span>
+    <span class="sign"><span><b>FOR.MI</b> designed &amp; developed by ABN</span><a class="rnd" href="https://t.me/abanev_dev" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 4.3 2.9 11.5c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.5c.2.6.4.8.9.8s.6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L22.8 5.8c.3-1.3-.4-1.9-1.4-1.5zM8.6 14.1l9.6-6c.5-.3.9-.1.5.2l-7.8 7.1-.3 3.3-2-4.6z"/></svg></a></span>
+  </div>
+</footer>
+
+</body>
+</html>
