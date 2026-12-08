@@ -167,7 +167,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
     if(sel) nv.scrollLeft=sel.offsetLeft-nv.offsetLeft-(nv.clientWidth-sel.offsetWidth)/2;
   }
 
-  function chan(c){const w=(c.where||"").toLowerCase();return /^(телеграм|telegram)/.test(w)?"Телеграм":/^max/.test(w)?"Max":/^whatsapp/.test(w)?"WhatsApp":/^телефон/.test(w)?"телефон":(c.links||[]).some(l=>l.t==="WhatsApp")?"WhatsApp":"директ"}
+  function chan(c){const w=(c.where||"").toLowerCase();return /^(телеграм|telegram)/.test(w)?"Телеграм":/^max/.test(w)?"Max":/^whatsapp/.test(w)?"WhatsApp":/^телефон/.test(w)?"телефон":/^(вконтакте|vk)/.test(w)?"ВКонтакте":(c.links||[]).some(l=>l.t==="WhatsApp")?"WhatsApp":"директ"}
   function dotClass(id){const s=ST[id]||{};return s.replied?"replied":s.sent?"sent":""}
   function dotMark(id){const s=ST[id]||{};return s.replied?"✓":s.sent?"·":""}
 
