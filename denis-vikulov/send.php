@@ -9,7 +9,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); echo '{"ok
 if (!empty($_POST['site'])) { echo '{"ok":true}'; exit; } // ловушка для ботов
 
 $cfg = __DIR__ . '/config.php';
-if (is_file($cfg)) require $cfg;
+// если в config.php опечатка, заявка всё равно сохранится в data/leads.csv, а форма не сломается
+if (is_file($cfg)) { try { require $cfg; } catch (Throwable $e) { @file_put_contents(__DIR__ . '/data/config-error.txt', date('c') . ' ' . $e->getMessage() . "\n", FILE_APPEND); } }
 
 function clean($v, $max) { $v = trim(strip_tags((string)$v)); $v = preg_replace('/\s+/u', ' ', $v); return mb_substr($v, 0, $max); }
 $name  = clean(isset($_POST['name']) ? $_POST['name'] : '', 80);
