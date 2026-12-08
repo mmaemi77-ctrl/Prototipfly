@@ -45,7 +45,8 @@ if ($mailTo) {
 }
 
 // 3. Telegram (необязательно)
-if (defined('TG_TOKEN') && defined('TG_CHAT_ID') && strpos(TG_TOKEN, 'ВСТАВИТЬ') === false && strpos(TG_CHAT_ID, 'ВСТАВИТЬ') === false && function_exists('curl_init')) {
+// Telegram с этого хостинга недоступен (08.12.2026), поэтому включается только строкой define('TG_ON', true); в config.php
+if (defined('TG_ON') && TG_ON && defined('TG_TOKEN') && defined('TG_CHAT_ID') && strpos(TG_TOKEN, 'ВСТАВИТЬ') === false && strpos(TG_CHAT_ID, 'ВСТАВИТЬ') === false && function_exists('curl_init')) {
   $ch = curl_init('https://api.telegram.org/bot' . trim(TG_TOKEN) . '/sendMessage');
   curl_setopt_array($ch, [CURLOPT_POST => 1, CURLOPT_POSTFIELDS => http_build_query(['chat_id' => trim(TG_CHAT_ID), 'text' => $msg, 'disable_web_page_preview' => 1]),
     CURLOPT_RETURNTRANSFER => 1, CURLOPT_TIMEOUT => 5, CURLOPT_CONNECTTIMEOUT => 3]);
