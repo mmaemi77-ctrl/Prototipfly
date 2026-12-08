@@ -8,8 +8,8 @@ function ok($t){ echo '<p style="color:#0a7d32">✔ '.$t.'</p>'; }
 function bad($t){ echo '<p style="color:#b00020">✘ '.$t.'</p></body>'; exit; }
 
 if (!is_file(__DIR__.'/config.php')) bad('Нет файла config.php в этой папке.');
-try { require __DIR__.'/config.php'; } catch (Throwable $e) { bad('В config.php ошибка в записи (кавычки или скобки): '.htmlspecialchars($e->getMessage())); }
-if (!defined('TG_TOKEN')) bad('В config.php нет строки с TG_TOKEN.');
+ob_start(); try { require __DIR__.'/config.php'; ob_end_clean(); } catch (Throwable $e) { ob_end_clean(); bad('В config.php ошибка в записи (кавычки или скобки): '.htmlspecialchars($e->getMessage())); }
+if (!defined('TG_TOKEN')) bad('В config.php нет строки с TG_TOKEN, или в первой строке нет &lt;?php.');
 $t = trim(TG_TOKEN);
 if (strpos($t, 'ВСТАВИТЬ') !== false) bad('Ключ бота ещё не вписан в config.php.');
 if (!preg_match('/^\d+:[A-Za-z0-9_-]{30,}$/', $t)) bad('Ключ выглядит неправильно: внутри кавычек должен быть только ключ, без пробелов и переносов.');

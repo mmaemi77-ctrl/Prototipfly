@@ -10,7 +10,7 @@ if (!empty($_POST['site'])) { echo '{"ok":true}'; exit; } // ловушка дл
 
 $cfg = __DIR__ . '/config.php';
 // если в config.php опечатка, заявка всё равно сохранится в data/leads.csv, а форма не сломается
-if (is_file($cfg)) { try { require $cfg; } catch (Throwable $e) { @file_put_contents(__DIR__ . '/data/config-error.txt', date('c') . ' ' . $e->getMessage() . "\n", FILE_APPEND); } }
+if (is_file($cfg)) { ob_start(); try { require $cfg; } catch (Throwable $e) { @file_put_contents(__DIR__ . '/data/config-error.txt', date('c') . ' ' . $e->getMessage() . "\n", FILE_APPEND); } ob_end_clean(); }
 
 function clean($v, $max) { $v = trim(strip_tags((string)$v)); $v = preg_replace('/\s+/u', ' ', $v); return mb_substr($v, 0, $max); }
 $name  = clean(isset($_POST['name']) ? $_POST['name'] : '', 80);
@@ -32,13 +32,14 @@ $msg = "Заявка с сайта Дениса Викулова\n\n" . $text . 
 $sent = [];
 
 // 2. почта
-if (defined('MAIL_TO') && strpos(MAIL_TO, '@') !== false) {
+$mailTo = (defined('MAIL_TO') && strpos(MAIL_TO, '@') !== false) ? MAIL_TO : 'Dvikulov77@mail.ru'; // почта Дениса по умолчанию
+if ($mailTo) {
   $from = defined('MAIL_FROM') ? MAIL_FROM : 'noreply@vikulov-dom.ru';
   $kind = strtok($text, "\n");
   $subj = '=?UTF-8?B?' . base64_encode('Заявка с сайта: ' . trim(str_replace('•', '', $kind)) . ', ' . $name) . '?=';
   $headers = "From: =?UTF-8?B?" . base64_encode('Сайт Дениса Викулова') . "?= <$from>\r\n"
            . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: 8bit\r\n";
-  foreach (array_filter(array_map('trim', explode(',', MAIL_TO))) as $to) {
+  foreach (array_filter(array_map('trim', explode(',', $mailTo))) as $to) {
     if (@mail($to, $subj, $msg, $headers, '-f' . $from)) $sent[] = 'mail';
   }
 }
