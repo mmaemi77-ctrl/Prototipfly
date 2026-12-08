@@ -42,7 +42,7 @@ h1 em{font-style:normal;background:linear-gradient(95deg,#E3F2E8 0%,#A9D8BC 55%,
 .nums b{font-family:var(--h);font-weight:500;font-size:24px;letter-spacing:-.02em}
 .nums span{font-size:13px;color:rgb(255 255 255 / .7)}
 .pic{position:relative;border-radius:28px;overflow:visible}
-.pic>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%;border-radius:28px;box-shadow:0 40px 80px -30px rgb(0 0 0 / .8)}
+.pic>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:28px;box-shadow:0 40px 80px -30px rgb(0 0 0 / .8)}
 .case{position:absolute;left:-44px;bottom:28px;width:300px;background:rgb(0 0 0 / .62);backdrop-filter:blur(12px);border:1px solid rgb(255 255 255 / .18);border-radius:20px;padding:10px;display:flex;gap:12px;align-items:center}
 .case img{width:96px;height:96px;flex:none;object-fit:cover;object-position:50% 40%;border-radius:13px}
 .case .ct{padding:4px 4px 4px 2px}
@@ -57,7 +57,7 @@ h1 em{font-style:normal;background:linear-gradient(95deg,#E3F2E8 0%,#A9D8BC 55%,
  .hero{display:flex;flex-direction:column;height:auto;min-height:0;padding:0 16px 22px;gap:0}
  .hero::before{background:radial-gradient(80% 30% at 70% 30%,rgb(127 191 156 / .32),transparent 70%)}
  .pic{order:-1;margin:0 -16px;height:330px;border-radius:0}
- .pic>img{border-radius:0;object-position:50% 40%;box-shadow:none}
+ .pic>img{border-radius:0;object-position:58% 30%;box-shadow:none}
  .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0 / .35) 0%,transparent 30%,transparent 62%,var(--bg) 100%)}
  .case{left:16px;right:16px;bottom:-6px;width:auto;z-index:2;padding:8px}
  .case img{width:64px;height:64px}
@@ -70,7 +70,42 @@ h1 em{font-style:normal;background:linear-gradient(95deg,#E3F2E8 0%,#A9D8BC 55%,
  .seg span{font-size:13px;padding:9px 4px}
  .nums{gap:16px;margin-top:18px}.nums b{font-size:16px;white-space:nowrap}
 }
-</style>
+
+.hero{display:flex;align-items:center;padding:112px 56px 56px;gap:0}
+.hero::before{display:none}
+.in{width:600px;align-self:center}
+h1{font-size:60px;line-height:1.04;margin:16px 0 18px}
+.lead{font-size:18px;max-width:500px}
+.pic{position:absolute;inset:0;z-index:-1;border-radius:0}
+.pic>img{border-radius:0;box-shadow:none;filter:brightness(1.15) saturate(1.08)}
+.pic::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgb(15 23 20 / .94) 0%,rgb(15 23 20 / .8) 30%,rgb(15 23 20 / .25) 58%,rgb(15 23 20 / .05) 100%),
+  linear-gradient(0deg,rgb(15 23 20 / .6) 0%,transparent 32%),linear-gradient(180deg,rgb(15 23 20 / .55) 0%,transparent 20%)}
+.case{display:none}
+.calc{max-width:540px;background:rgb(18 17 16 / .5);backdrop-filter:blur(16px);border:1px solid rgb(255 255 255 / .16);color:#fff}
+.calc p{color:rgb(255 255 255 / .66)}
+.seg span{background:rgb(255 255 255 / .07);border-color:rgb(255 255 255 / .18);color:#fff}
+.seg input:checked+span{background:var(--gold);border-color:var(--gold);color:#17150F}
+.f{background:rgb(255 255 255 / .07);border-color:rgb(255 255 255 / .18)}
+.f small{color:rgb(255 255 255 / .6)}
+.f input,.f select{color:#fff}
+.go{background:linear-gradient(95deg,#D3EEDD 0%,var(--gold) 100%);color:#17150F}
+@media (max-width:700px){
+ .hero{display:block;padding:0 16px 22px}
+ .pic{position:absolute;inset:0 0 auto 0;height:540px;margin:0}
+ .pic::after{background:linear-gradient(180deg,rgb(15 23 20 / .5) 0%,transparent 22%,rgb(15 23 20 / .55) 55%,var(--bg) 96%)}
+ .case{display:none}
+ .in{width:auto;padding-top:262px;margin-top:0}
+ h1{font-size:36px;margin:10px 0 10px}
+ .lead{font-size:15px}
+}
+
+.pic{left:auto;width:62%}
+.pic::after{background:linear-gradient(90deg,rgb(15 23 20) 0%,rgb(15 23 20 / .7) 14%,rgb(15 23 20 / .15) 40%,transparent 60%),
+  linear-gradient(0deg,rgb(15 23 20 / .85) 0%,transparent 26%),linear-gradient(180deg,rgb(15 23 20 / .6) 0%,transparent 22%)}
+@media (max-width:700px){.pic{left:0;width:auto}
+ .pic::after{background:linear-gradient(180deg,rgb(15 23 20 / .5) 0%,transparent 22%,rgb(15 23 20 / .55) 55%,rgb(15 23 20) 96%)}}
+.case{display:flex;left:3%;right:auto;bottom:52px;z-index:2;width:310px;background:rgb(0 0 0 / .45);backdrop-filter:blur(14px)}@media (max-width:700px){.case{display:none}}</style>
 </head>
 <body>
 <header>
@@ -80,9 +115,9 @@ h1 em{font-style:normal;background:linear-gradient(95deg,#E3F2E8 0%,#A9D8BC 55%,
 </header>
 <section class="hero">
   <div class="in">
-    <div class="eb">Питкяранта · Привокзальная, 1 · новый магазин</div>
-    <h1>Магазин АРТМЕБЕЛЬ открыт, <em>а&nbsp;на&nbsp;заказ сделаем под&nbsp;ваш размер</em></h1>
-    <p class="lead">Корпусная мебель своего производства, перетяжка мягкой мебели, резка стекла и&nbsp;зеркал. Замер и&nbsp;проект по&nbsp;городу в&nbsp;подарок.</p>
+    <div class="eb">Новый магазин в&nbsp;Питкяранте</div>
+    <h1>Магазин АРТМЕБЕЛЬ <em>уже открыт</em></h1>
+    <p class="lead">Мебель своего производства и&nbsp;на&nbsp;заказ под&nbsp;ваш размер, перетяжка мягкой мебели, резка стекла и&nbsp;зеркал. Замер и&nbsp;проект по&nbsp;городу в&nbsp;подарок.</p>
     <form class="calc" onsubmit="return false">
       <h2>Рассчитать мебель на&nbsp;заказ</h2>
       <p>Что нужно и&nbsp;какой размер, перезвоним с&nbsp;ценой</p>
@@ -93,7 +128,7 @@ h1 em{font-style:normal;background:linear-gradient(95deg,#E3F2E8 0%,#A9D8BC 55%,
       </div>
       <button class="go">Узнать цену <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </form>
-    <div class="nums"><div><b>5,0</b><span>оценка клиентов</span></div><div><b>с 23.11</b><span>открыт магазин</span></div><div><b>3 цеха</b><span>мебель, ткань, стекло</span></div></div>
+    <div class="nums"><div><b>5,0</b><span>оценка клиентов</span></div><div><b>с 23 ноября</b><span>открыт магазин</span></div><div><b>3 цеха</b><span>мебель, ткань, стекло</span></div></div>
   </div>
   <div class="pic">
     <img src="img/magazin.jpg" alt="">

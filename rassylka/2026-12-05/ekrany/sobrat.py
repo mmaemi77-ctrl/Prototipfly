@@ -10,16 +10,16 @@ K = {
  "soldatov": dict(
   title="Солдатов · мебель на заказ", logo="img/logo.png", name="Солдатов", sub="Мебель на заказ",
   nav=["Работы", "Кухни", "Шкафы", "Отзывы", "Контакты"], cta="Позвать на замер",
-  eb="Муром · Нижний Новгород · своё производство",
-  h1="Кухни и&nbsp;шкафы братьев Солдатовых, <em>с&nbsp;ценой до&nbsp;замера</em>",
-  lead="Своё производство в&nbsp;Муроме. Замер и&nbsp;3D-проект в&nbsp;подарок, сроки и&nbsp;гарантия по&nbsp;договору.",
+  eb="Своё производство в Муроме",
+  h1="Кухни братьев Солдатовых <em>с&nbsp;ценой до&nbsp;замера</em>",
+  lead="Кухни и&nbsp;шкафы для Мурома и&nbsp;Нижнего Новгорода. Замер и&nbsp;3D-проект в&nbsp;подарок, сроки и&nbsp;гарантия по&nbsp;договору.",
   form="Узнать цену кухни за&nbsp;минуту", formp="Тип, длина и&nbsp;город, расчёт пришлём сразу",
   seg=["Кухня", "Шкаф", "Гардеробная"], f1=("Длина, м", "3,2"), f2=("Город", ["Муром", "Нижний Новгород"]),
   btn="Получить расчёт",
   nums=[("5,0", "по 11 отзывам"), ("3D-проект", "в подарок"), ("2 города", "Муром и Н.&nbsp;Новгород")],
-  photo="img/bratya.jpg", pos="50% 30%", mpos="50% 22%",
+  photo="img/bratya.jpg", pos="50% 26%", mpos="50% 18%", mode="half", casecss=".case{display:flex;left:3%;right:auto;bottom:52px;z-index:2;width:310px;background:rgb(0 0 0 / .45);backdrop-filter:blur(14px)}@media (max-width:700px){.case{display:none}}",
   case=dict(img="img/zakazchiki.jpg", ipos="50% 35%", tag="Сдали кухню", b="Наши заказчики на&nbsp;своих кухнях", s="Фото со&nbsp;сдачи, а&nbsp;не&nbsp;из&nbsp;каталога"),
-  c=dict(bg="#141312", sand="#F2EEE8", stone="#D5CCC0", ink="#1B1917", muted="#6B645B", a1="#8C6A43", a2="#C29A62", gold="#E4C79C",
+  c=dict(bg="#141312", sand="#F2EEE8", stone="#D5CCC0", ink="#1B1917", muted="#6B645B", a1="#8C6A43", a2="#C29A62", gold="#E4C79C", gold2="#F3E2C3",
          em="linear-gradient(95deg,#F6E3C4 0%,#E2B985 55%,#C2935E 100%)"),
   maket=dict(eyebrow="Солдатов · главный экран",
    title="Ваши заказчики первым кадром, <em>цена кухни за&nbsp;минуту</em>",
@@ -28,16 +28,16 @@ K = {
  "artmebel": dict(
   title="АРТМЕБЕЛЬ · Мебельный цех, Питкяранта", logo="img/logo.png", name="АРТМЕБЕЛЬ", sub="Мебельный цех · Питкяранта",
   nav=["Каталог", "На заказ", "Перетяжка", "Стекло и зеркала", "Как нас найти"], cta="Позвонить",
-  eb="Питкяранта · Привокзальная, 1 · новый магазин",
-  h1="Магазин АРТМЕБЕЛЬ открыт, <em>а&nbsp;на&nbsp;заказ сделаем под&nbsp;ваш размер</em>",
-  lead="Корпусная мебель своего производства, перетяжка мягкой мебели, резка стекла и&nbsp;зеркал. Замер и&nbsp;проект по&nbsp;городу в&nbsp;подарок.",
+  eb="Новый магазин в&nbsp;Питкяранте",
+  h1="Магазин АРТМЕБЕЛЬ <em>уже открыт</em>",
+  lead="Мебель своего производства и&nbsp;на&nbsp;заказ под&nbsp;ваш размер, перетяжка мягкой мебели, резка стекла и&nbsp;зеркал. Замер и&nbsp;проект по&nbsp;городу в&nbsp;подарок.",
   form="Рассчитать мебель на&nbsp;заказ", formp="Что нужно и&nbsp;какой размер, перезвоним с&nbsp;ценой",
   seg=["Шкаф", "Кухня", "Перетяжка"], f1=("Ширина, м", "2,4"), f2=("Где", ["Питкяранта", "Сортавала", "Салми"]),
   btn="Узнать цену",
-  nums=[("5,0", "оценка клиентов"), ("с 23.11", "открыт магазин"), ("3 цеха", "мебель, ткань, стекло")],
-  photo="img/magazin.jpg", pos="50% 45%", mpos="50% 40%",
+  nums=[("5,0", "оценка клиентов"), ("с 23 ноября", "открыт магазин"), ("3 цеха", "мебель, ткань, стекло")],
+  photo="img/magazin.jpg", pos="50% 30%", mpos="58% 30%", mode="half", casecss=".case{display:flex;left:3%;right:auto;bottom:52px;z-index:2;width:310px;background:rgb(0 0 0 / .45);backdrop-filter:blur(14px)}@media (max-width:700px){.case{display:none}}",
   case=dict(img="img/shkaf.jpg", ipos="50% 40%", tag="Свежая работа", b="Шкаф над рабочим столом", s="Под потолок, под размер ниши"),
-  c=dict(bg="#0F1714", sand="#EEF1EC", stone="#C9D1C8", ink="#151B18", muted="#5F6A63", a1="#B23A2E", a2="#D8634F", gold="#9FD0B5",
+  c=dict(bg="#0F1714", sand="#EEF1EC", stone="#C9D1C8", ink="#151B18", muted="#5F6A63", a1="#B23A2E", a2="#D8634F", gold="#9FD0B5", gold2="#D3EEDD",
          em="linear-gradient(95deg,#E3F2E8 0%,#A9D8BC 55%,#7FBF9C 100%)"),
   maket=dict(eyebrow="АРТМЕБЕЛЬ · главный экран",
    title="Новый магазин находят в&nbsp;поиске, <em>а&nbsp;не&nbsp;только в&nbsp;ленте&nbsp;VK</em>",
@@ -64,16 +64,16 @@ K = {
  "zakonauto": dict(
   title="Закон Авто · автосалон, Набережные Челны", logo="img/logo.png", name="Закон Авто", sub="Автосалон · Набережные Челны",
   nav=["В наличии", "Под заказ", "Трейд-ин", "Кредит", "Выкуп"], cta="Позвонить",
-  eb="Набережные Челны · Шамиля Усманова, 3Д",
+  eb="Автосалон в&nbsp;Набережных Челнах",
   h1="Авто в&nbsp;наличии <em>с&nbsp;ценой и&nbsp;пробегом</em>",
   lead="Продажа, привоз из&nbsp;Китая и&nbsp;Кореи, трейд-ин, комиссия, выкуп и&nbsp;чистый кредит.",
   form="Подобрать авто", formp="Бюджет и&nbsp;кузов, покажем, что есть сейчас",
   seg=["В наличии", "Под заказ", "Выкуп"], f1=("Бюджет до, ₽", "1 000 000"), f2=("Кузов", ["Седан", "Кроссовер", "Любой"]),
   btn="Показать машины",
-  nums=[("28 тыс.", "следят за наличием"), ("Китай · Корея", "привоз под заказ"), ("Трейд-ин", "и чистый кредит")],
-  photo="img/audi.jpg", pos="50% 62%", mpos="50% 62%", wide=True,
+  nums=[("28 тыс.", "следят за наличием"), ("Китай и Корея", "привоз под заказ"), ("Трейд-ин", "и чистый кредит")],
+  photo="img/audi-cut.png", pos="50% 50%", mpos="50% 50%", mode="product", casecss=".case{display:flex;left:60px;right:auto;top:-128px;bottom:auto;width:auto;padding:12px 16px;background:rgb(20 12 13 / .5);backdrop-filter:blur(14px)}@media (max-width:700px){.case{display:none}}",
   case=dict(img="", tag="В наличии", b="Audi A4, 2010", s="930&nbsp;000&nbsp;₽ · 188&nbsp;000&nbsp;км · вариатор"),
-  c=dict(bg="#140C0D", sand="#F3EEEA", stone="#D7CBC4", ink="#1D1416", muted="#6C5F5C", a1="#6E1F26", a2="#A33A3B", gold="#E0BE7A",
+  c=dict(bg="#140C0D", sand="#F3EEEA", stone="#D7CBC4", ink="#1D1416", muted="#6C5F5C", a1="#6E1F26", a2="#A33A3B", gold="#E0BE7A", gold2="#F2DDAE",
          em="linear-gradient(95deg,#F5E2B8 0%,#E0BE7A 55%,#C49A4F 100%)"),
   maket=dict(eyebrow="Закон Авто · главный экран",
    title="Всё наличие на&nbsp;одной странице, <em>с&nbsp;ценой и&nbsp;пробегом</em>",
@@ -82,16 +82,16 @@ K = {
  "evadiya": dict(
   title="Евадия · мебель на заказ, Великий Новгород", logo="img/logo.png", name="Евадия", sub="Мебель на заказ с 2007 года",
   nav=["Кухни", "Шкафы-купе", "Детские", "Цены", "Отзывы"], cta="Записаться",
-  eb="Великий Новгород · Петербург · Луга · Тверь",
-  h1="Мебель на&nbsp;заказ с&nbsp;2007 года, <em>смета без&nbsp;пунктов под&nbsp;звёздочкой</em>",
-  lead="Приедем на&nbsp;замер с&nbsp;чемоданом образцов, поможем с&nbsp;планировкой и&nbsp;посчитаем точно, до&nbsp;рубля.",
+  eb="Новгород, Петербург, Луга и&nbsp;Тверь",
+  h1="Смета без&nbsp;пунктов <em>под&nbsp;звёздочкой</em>",
+  lead="Мебель на&nbsp;заказ с&nbsp;2007 года. Приедем с&nbsp;чемоданом образцов, поможем с&nbsp;планировкой и&nbsp;посчитаем точно, до&nbsp;рубля.",
   form="Получить точную смету", formp="Что нужно, длина и&nbsp;город",
   seg=["Кухня", "Шкаф-купе", "Детская"], f1=("Длина, м", "3,0"), f2=("Город", ["Великий Новгород", "Петербург", "Луга", "Тверь"]),
   btn="Получить смету",
   nums=[("5,0", "по 9 отзывам"), ("с 2007", "года"), ("4 города", "и вся область")],
-  photo="img/kuhnya.jpg", pos="0% 50%", mpos="0% 50%", wide=True,
+  photo="img/kuhnya.jpg", pos="0% 50%", mpos="11% 50%", mode="half", casecss=".pic::after{background:linear-gradient(90deg,rgb(16 23 18) 0%,rgb(16 23 18 / .45) 9%,transparent 24%),linear-gradient(0deg,rgb(16 23 18 / .8) 0%,transparent 24%),linear-gradient(180deg,rgb(16 23 18 / .6) 0%,transparent 22%)}@media (max-width:700px){.pic::after{background:linear-gradient(180deg,rgb(16 23 18 / .5) 0%,transparent 22%,rgb(16 23 18 / .55) 55%,rgb(16 23 18) 96%)}}.case{display:flex;left:auto;right:56px;top:112px;bottom:auto;z-index:2;width:310px;background:rgb(0 0 0 / .45);backdrop-filter:blur(14px)}@media (max-width:700px){.case{display:none}}",
   case=dict(img="img/kupe.jpg", ipos="50% 50%", tag="Сейчас", b="Шкаф-купе", s="150&nbsp;000&nbsp;₽ вместо 200&nbsp;000&nbsp;₽"),
-  c=dict(bg="#101712", sand="#F3EFE6", stone="#D8D0C0", ink="#18201A", muted="#646A60", a1="#3F6B4A", a2="#5F8F67", gold="#E3CFA0",
+  c=dict(bg="#101712", sand="#F3EFE6", stone="#D8D0C0", ink="#18201A", muted="#646A60", a1="#3F6B4A", a2="#5F8F67", gold="#E3CFA0", gold2="#F4E7C8",
          em="linear-gradient(95deg,#F4E9CC 0%,#E3CFA0 55%,#C9AE72 100%)"),
   maket=dict(eyebrow="Евадия · главный экран",
    title="Точная смета для&nbsp;Новгорода, <em>Петербурга и&nbsp;Твери</em>",
@@ -200,13 +200,48 @@ h1{font-size:60px;line-height:1.04;margin:16px 0 18px}
 }
 """
 
+# фото справа до края экрана, слева растворяется в фоне (вертикальные фото: люди, ёлка)
+HALF = """
+.pic{left:auto;width:62%}
+.pic::after{background:linear-gradient(90deg,rgb(14 13 12) 0%,rgb(14 13 12 / .7) 14%,rgb(14 13 12 / .15) 40%,transparent 60%),
+  linear-gradient(0deg,rgb(14 13 12 / .85) 0%,transparent 26%),linear-gradient(180deg,rgb(14 13 12 / .6) 0%,transparent 22%)}
+@media (max-width:700px){.pic{left:0;width:auto}
+ .pic::after{background:linear-gradient(180deg,rgb(14 13 12 / .5) 0%,transparent 22%,rgb(14 13 12 / .55) 55%,rgb(14 13 12) 96%)}}
+"""
+
+# вырезанный товар крупно справа, за ним свечение (машина)
+PRODUCT = """
+.hero::before{display:block;background:radial-gradient(42% 50% at 70% 58%,GLOW,transparent 70%),radial-gradient(34% 14% at 68% 86%,GLOW2,transparent 70%)}
+.pic{inset:auto -30px 84px auto;width:860px;height:auto;z-index:0}
+.pic>img{height:auto;object-fit:contain;filter:drop-shadow(0 30px 30px rgb(0 0 0 / .55))}
+.pic::after{inset:auto 6% -22px 4%;height:64px;background:radial-gradient(50% 50% at 50% 50%,rgb(0 0 0 / .75),transparent 72%);z-index:-1}
+.in{position:relative;z-index:1;width:560px}
+h1{font-size:54px}
+@media (max-width:700px){
+ .hero::before{background:radial-gradient(80% 22% at 55% 24%,GLOW,transparent 72%)}
+ .hero{display:flex;flex-direction:column}
+ .pic{position:relative;inset:auto;width:auto;height:auto;margin:92px -34px 0 -12px;order:-1}
+ .pic::after{inset:auto 8% -10px 6%;height:34px}
+ .in{padding-top:14px;width:auto}
+ h1{font-size:34px}
+}
+"""
+
 
 def page(k, d):
     c = dict(d["c"]); c.update(glow=d["maket"]["glow"], glow2=d["maket"]["glow2"], pos=d["pos"], mpos=d["mpos"], ipos=d["case"].get("ipos", "50% 50%"))
     css = CSS % c
-    if d.get("cover"):
-        # фото на весь первый экран, текст и расчёт поверх (решение Анастасии 08.12)
-        css += COVER.replace("var(--gold2)", d["c"].get("gold2", "var(--gold)"))
+    mode = d.get("mode") or ("cover" if d.get("cover") else "")
+    if mode:
+        # фото без рамки: на весь экран, справа до края или вырезанный товар (решение Анастасии 08.12)
+        bg = d["c"]["bg"].lstrip("#"); rgb = " ".join(str(int(bg[i:i + 2], 16)) for i in (0, 2, 4))
+        css += COVER.replace("var(--gold2)", d["c"].get("gold2", "var(--gold)")).replace("14 13 12", rgb)
+        if mode == "half":
+            css += HALF.replace("14 13 12", rgb)
+        if mode == "product":
+            css += PRODUCT.replace("GLOW2", d["maket"]["glow2"]).replace("GLOW", d["maket"]["glow"])
+        if d.get("casecss"):
+            css += d["casecss"]
     if d.get("wide"):
         # горизонтальное фото целиком (машина, кухня с ёлкой): широкая рамка по центру высоты
         css += ".hero{grid-template-columns:1fr 640px}.pic{align-self:center;height:auto}.pic>img{height:400px}" \

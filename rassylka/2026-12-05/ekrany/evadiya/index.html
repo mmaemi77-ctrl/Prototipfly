@@ -57,7 +57,7 @@ h1 em{font-style:normal;background:linear-gradient(95deg,#F4E9CC 0%,#E3CFA0 55%,
  .hero{display:flex;flex-direction:column;height:auto;min-height:0;padding:0 16px 22px;gap:0}
  .hero::before{background:radial-gradient(80% 30% at 70% 30%,rgb(95 143 103 / .4),transparent 70%)}
  .pic{order:-1;margin:0 -16px;height:330px;border-radius:0}
- .pic>img{border-radius:0;object-position:0% 50%;box-shadow:none}
+ .pic>img{border-radius:0;object-position:11% 50%;box-shadow:none}
  .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0 / .35) 0%,transparent 30%,transparent 62%,var(--bg) 100%)}
  .case{left:16px;right:16px;bottom:-6px;width:auto;z-index:2;padding:8px}
  .case img{width:64px;height:64px}
@@ -70,7 +70,42 @@ h1 em{font-style:normal;background:linear-gradient(95deg,#F4E9CC 0%,#E3CFA0 55%,
  .seg span{font-size:13px;padding:9px 4px}
  .nums{gap:16px;margin-top:18px}.nums b{font-size:16px;white-space:nowrap}
 }
-.hero{grid-template-columns:1fr 640px}.pic{align-self:center;height:auto}.pic>img{height:400px}.case{position:static;margin-top:14px;width:380px}@media (max-width:700px){.hero{padding-top:70px}.pic{height:auto;margin:0}.pic>img{height:262px;border-radius:20px}.pic::after{display:none}.case{position:static;width:auto;margin-top:10px}.in{margin-top:18px}}</style>
+
+.hero{display:flex;align-items:center;padding:112px 56px 56px;gap:0}
+.hero::before{display:none}
+.in{width:600px;align-self:center}
+h1{font-size:60px;line-height:1.04;margin:16px 0 18px}
+.lead{font-size:18px;max-width:500px}
+.pic{position:absolute;inset:0;z-index:-1;border-radius:0}
+.pic>img{border-radius:0;box-shadow:none;filter:brightness(1.15) saturate(1.08)}
+.pic::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgb(16 23 18 / .94) 0%,rgb(16 23 18 / .8) 30%,rgb(16 23 18 / .25) 58%,rgb(16 23 18 / .05) 100%),
+  linear-gradient(0deg,rgb(16 23 18 / .6) 0%,transparent 32%),linear-gradient(180deg,rgb(16 23 18 / .55) 0%,transparent 20%)}
+.case{display:none}
+.calc{max-width:540px;background:rgb(18 17 16 / .5);backdrop-filter:blur(16px);border:1px solid rgb(255 255 255 / .16);color:#fff}
+.calc p{color:rgb(255 255 255 / .66)}
+.seg span{background:rgb(255 255 255 / .07);border-color:rgb(255 255 255 / .18);color:#fff}
+.seg input:checked+span{background:var(--gold);border-color:var(--gold);color:#17150F}
+.f{background:rgb(255 255 255 / .07);border-color:rgb(255 255 255 / .18)}
+.f small{color:rgb(255 255 255 / .6)}
+.f input,.f select{color:#fff}
+.go{background:linear-gradient(95deg,#F4E7C8 0%,var(--gold) 100%);color:#17150F}
+@media (max-width:700px){
+ .hero{display:block;padding:0 16px 22px}
+ .pic{position:absolute;inset:0 0 auto 0;height:540px;margin:0}
+ .pic::after{background:linear-gradient(180deg,rgb(16 23 18 / .5) 0%,transparent 22%,rgb(16 23 18 / .55) 55%,var(--bg) 96%)}
+ .case{display:none}
+ .in{width:auto;padding-top:262px;margin-top:0}
+ h1{font-size:36px;margin:10px 0 10px}
+ .lead{font-size:15px}
+}
+
+.pic{left:auto;width:62%}
+.pic::after{background:linear-gradient(90deg,rgb(16 23 18) 0%,rgb(16 23 18 / .7) 14%,rgb(16 23 18 / .15) 40%,transparent 60%),
+  linear-gradient(0deg,rgb(16 23 18 / .85) 0%,transparent 26%),linear-gradient(180deg,rgb(16 23 18 / .6) 0%,transparent 22%)}
+@media (max-width:700px){.pic{left:0;width:auto}
+ .pic::after{background:linear-gradient(180deg,rgb(16 23 18 / .5) 0%,transparent 22%,rgb(16 23 18 / .55) 55%,rgb(16 23 18) 96%)}}
+.pic::after{background:linear-gradient(90deg,rgb(16 23 18) 0%,rgb(16 23 18 / .45) 9%,transparent 24%),linear-gradient(0deg,rgb(16 23 18 / .8) 0%,transparent 24%),linear-gradient(180deg,rgb(16 23 18 / .6) 0%,transparent 22%)}@media (max-width:700px){.pic::after{background:linear-gradient(180deg,rgb(16 23 18 / .5) 0%,transparent 22%,rgb(16 23 18 / .55) 55%,rgb(16 23 18) 96%)}}.case{display:flex;left:auto;right:56px;top:112px;bottom:auto;z-index:2;width:310px;background:rgb(0 0 0 / .45);backdrop-filter:blur(14px)}@media (max-width:700px){.case{display:none}}</style>
 </head>
 <body>
 <header>
@@ -80,9 +115,9 @@ h1 em{font-style:normal;background:linear-gradient(95deg,#F4E9CC 0%,#E3CFA0 55%,
 </header>
 <section class="hero">
   <div class="in">
-    <div class="eb">Великий Новгород · Петербург · Луга · Тверь</div>
-    <h1>Мебель на&nbsp;заказ с&nbsp;2007 года, <em>смета без&nbsp;пунктов под&nbsp;звёздочкой</em></h1>
-    <p class="lead">Приедем на&nbsp;замер с&nbsp;чемоданом образцов, поможем с&nbsp;планировкой и&nbsp;посчитаем точно, до&nbsp;рубля.</p>
+    <div class="eb">Новгород, Петербург, Луга и&nbsp;Тверь</div>
+    <h1>Смета без&nbsp;пунктов <em>под&nbsp;звёздочкой</em></h1>
+    <p class="lead">Мебель на&nbsp;заказ с&nbsp;2007 года. Приедем с&nbsp;чемоданом образцов, поможем с&nbsp;планировкой и&nbsp;посчитаем точно, до&nbsp;рубля.</p>
     <form class="calc" onsubmit="return false">
       <h2>Получить точную смету</h2>
       <p>Что нужно, длина и&nbsp;город</p>
