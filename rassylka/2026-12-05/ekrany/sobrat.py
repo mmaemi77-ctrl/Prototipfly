@@ -71,7 +71,7 @@ K = {
   seg=["В наличии", "Под заказ", "Выкуп"], f1=("Бюджет до, ₽", "1 000 000"), f2=("Кузов", ["Седан", "Кроссовер", "Любой"]),
   btn="Показать машины",
   nums=[("28 тыс.", "следят за наличием"), ("Китай и Корея", "привоз под заказ"), ("Трейд-ин", "и чистый кредит")],
-  photo="img/audi-cut.png", pos="50% 50%", mpos="50% 50%", mode="product", casecss=".case{display:flex;left:60px;right:auto;top:-128px;bottom:auto;width:auto;padding:12px 16px;background:rgb(20 12 13 / .5);backdrop-filter:blur(14px)}@media (max-width:700px){.case{display:none}}",
+  photo="img/audi.jpg", pos="0% 62%", mpos="8% 64%", mode="split", casecss=".case{display:flex;left:auto;right:56px;top:112px;bottom:auto;width:auto;padding:12px 16px;background:rgb(20 12 13 / .55);backdrop-filter:blur(14px)}@media (max-width:700px){.case{display:none}}",
   case=dict(img="", tag="В наличии", b="Audi A4, 2010", s="930&nbsp;000&nbsp;₽ · 188&nbsp;000&nbsp;км · вариатор"),
   c=dict(bg="#140C0D", sand="#F3EEEA", stone="#D7CBC4", ink="#1D1416", muted="#6C5F5C", a1="#6E1F26", a2="#A33A3B", gold="#E0BE7A", gold2="#F2DDAE",
          em="linear-gradient(95deg,#F5E2B8 0%,#E0BE7A 55%,#C49A4F 100%)"),
@@ -227,6 +227,21 @@ h1{font-size:54px}
 }
 """
 
+# фото справа до края экрана, целиком без вырезания: машина передом к тексту (решение 08.12 после разбора)
+SPLIT = """
+.pic{left:auto;width:64%}
+.pic>img{filter:none}
+.pic::after{background:linear-gradient(90deg,rgb(14 13 12) 0%,rgb(14 13 12 / .75) 12%,rgb(14 13 12 / .3) 28%,transparent 44%),
+  linear-gradient(180deg,rgb(14 13 12 / .55) 0%,transparent 18%),linear-gradient(0deg,rgb(14 13 12 / .35) 0%,transparent 20%)}
+.in{position:relative;z-index:1;width:560px}
+@media (max-width:700px){
+ .hero{display:flex;flex-direction:column;padding:0 16px 22px}
+ .pic{position:relative;inset:auto;width:auto;height:300px;margin:0 -16px;order:-1}
+ .pic::after{background:linear-gradient(180deg,rgb(14 13 12 / .6) 0%,transparent 28%,transparent 70%,rgb(14 13 12) 100%)}
+ .in{padding-top:6px;width:auto}
+}
+"""
+
 
 def page(k, d):
     c = dict(d["c"]); c.update(glow=d["maket"]["glow"], glow2=d["maket"]["glow2"], pos=d["pos"], mpos=d["mpos"], ipos=d["case"].get("ipos", "50% 50%"))
@@ -238,6 +253,8 @@ def page(k, d):
         css += COVER.replace("var(--gold2)", d["c"].get("gold2", "var(--gold)")).replace("14 13 12", rgb)
         if mode == "half":
             css += HALF.replace("14 13 12", rgb)
+        if mode == "split":
+            css += SPLIT.replace("14 13 12", rgb)
         if mode == "product":
             css += PRODUCT.replace("GLOW2", d["maket"]["glow2"]).replace("GLOW", d["maket"]["glow"])
         if d.get("casecss"):
