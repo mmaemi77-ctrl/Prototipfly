@@ -1,0 +1,35 @@
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset utf-8
+
+# Перенаправление на https включено (SSL-сертификат подключён).
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# с www и технических адресов — на основной адрес
+RewriteCond %{HTTP_HOST} ^www\.vikulov-dom\.ru$ [NC]
+RewriteRule ^ https://vikulov-dom.ru%{REQUEST_URI} [L,R=301]
+# http → https только для основного домена
+RewriteCond %{HTTP_HOST} ^vikulov-dom\.ru$ [NC]
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://vikulov-dom.ru%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# закрыть служебные файлы (Apache 2.4 и 2.2)
+<FilesMatch "^(config\.php|config\.example\.php)$">
+<IfModule mod_authz_core.c>
+Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+Order allow,deny
+Deny from all
+</IfModule>
+</FilesMatch>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/jpeg "access plus 30 days"
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType application/font-woff2 "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
