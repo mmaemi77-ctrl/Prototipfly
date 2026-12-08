@@ -47,37 +47,39 @@ K = {
   title="Старт Мебель · мебель на заказ, Самара", logo="img/logo.png", name="Старт Мебель", sub="Мебель на заказ · Самара",
   nav=["Кухни", "Гардеробные", "Квартиры под ключ", "Цены", "Как найти"], cta="Позвонить",
   eb="Мебель на заказ в Самаре",
-  h1="Кухня мечты <em>от&nbsp;150&nbsp;000&nbsp;₽</em>",
-  lead="Кухни, гардеробные и&nbsp;мебель для всей квартиры. Замер, проект и&nbsp;доставка без доплат.",
+  h1="Вся мебель в&nbsp;квартиру<br><em>от&nbsp;одной команды</em>",
+  lead="Кухня, гардеробная, спальня и&nbsp;прихожая в&nbsp;одном стиле, по&nbsp;размерам вашей квартиры.",
   form="Рассчитать кухню", formp="Тип, длина и&nbsp;район, ответим с&nbsp;ценой",
   seg=["Кухня", "Шкаф", "Вся квартира"], f1=("Длина, м", "3,6"), f2=("Где", ["Самара", "Новокуйбышевск", "Тольятти"]),
-  btn="Получить расчёт",
-  nums=[("1 335", "фото работ"), ("от 70 000 ₽", "мебель на заказ"), ("4,7", "по 12 отзывам")],
+  btn="Получить расчёт", v2=True,
+  nums=[("1 335 фото работ", "целые квартиры: кухни, спальни, прихожие"), ("Цены открыто", "кухня от&nbsp;150&nbsp;000&nbsp;₽, шкаф от&nbsp;100&nbsp;000&nbsp;₽"),
+        ("Без доплат", "замер, проект и&nbsp;доставка"), ("Офис в&nbsp;«Кубатуре»", "Красноармейская, 1, офис 205")],
   photo="img/kuhnya.jpg", pos="60% 45%", mpos="62% 40%", cover=True,
   case=dict(img="img/spalnya.jpg", ipos="50% 40%", tag="Каталог", b="Спальня под ключ", s="Мебель на&nbsp;заказ от&nbsp;70&nbsp;000&nbsp;₽"),
   c=dict(bg="#121212", sand="#F1EFEA", stone="#D6D1C6", ink="#18181A", muted="#65625C", a1="#B5262A", a2="#D94A3E", gold="#E2C25A", gold2="#F1DC8E",
          em="linear-gradient(95deg,#F6E7A8 0%,#E2C25A 55%,#C99A2E 100%)"),
   maket=dict(eyebrow="Старт Мебель · главный экран",
-   title="Цена кухни видна <em>с&nbsp;первого&nbsp;экрана</em>",
-   chips=["Цены от 70 000 ₽", "Расчёт кухни", "Как найти в «Кубатуре»"], accent="#A8841F",
+   title="Сразу видно, что вы делаете <em>всю квартиру, а&nbsp;не&nbsp;одну кухню</em>",
+   chips=["Квартира под ключ", "Цены открыто", "Как найти в «Кубатуре»"], accent="#A8841F",
    glow="rgb(201 154 46 / .38)", glow2="rgb(226 194 90 / .12)")),
  "zakonauto": dict(
   title="Закон Авто · автосалон, Набережные Челны", logo="img/logo.png", name="Закон Авто", sub="Автосалон · Набережные Челны",
   nav=["В наличии", "Под заказ", "Трейд-ин", "Кредит", "Выкуп"], cta="Позвонить",
   eb="Автосалон в&nbsp;Набережных Челнах",
-  h1="Авто в&nbsp;наличии <em>с&nbsp;ценой и&nbsp;пробегом</em>",
-  lead="Продажа, привоз из&nbsp;Китая и&nbsp;Кореи, трейд-ин, комиссия, выкуп и&nbsp;чистый кредит.",
-  form="Подобрать авто", formp="Бюджет и&nbsp;кузов, покажем, что есть сейчас",
-  seg=["В наличии", "Под заказ", "Выкуп"], f1=("Бюджет до, ₽", "1 000 000"), f2=("Кузов", ["Седан", "Кроссовер", "Любой"]),
-  btn="Показать машины",
-  nums=[("28 тыс.", "следят за наличием"), ("Китай и Корея", "привоз под заказ"), ("Трейд-ин", "и чистый кредит")],
-  photo="img/audi.jpg", pos="0% 62%", mpos="8% 64%", mode="split", casecss=".case{display:flex;left:auto;right:56px;top:112px;bottom:auto;width:auto;padding:12px 16px;background:rgb(20 12 13 / .55);backdrop-filter:blur(14px)}@media (max-width:700px){.case{display:none}}",
+  h1="Авто в&nbsp;кредит<br><em>без навязанных услуг</em>",
+  lead="Машины в&nbsp;наличии и&nbsp;под заказ из&nbsp;Китая и&nbsp;Кореи. Кредит оформим быстро и&nbsp;без допуслуг, которые вы не&nbsp;просили.",
+  form="Подобрать авто под&nbsp;бюджет", formp="Бюджет и&nbsp;кузов, покажем, что есть сейчас",
+  seg=["В наличии", "Под заказ", "В кредит"], f1=("Бюджет до, ₽", "1 000 000"), f2=("Кузов", ["Седан", "Кроссовер", "Любой"]),
+  btn="Показать машины", v2=True,
+  nums=[("28 тыс.", "подписчиков следят за&nbsp;наличием"), ("Трейд-ин", "высокая оценка вашего авто"),
+        ("Комиссия и&nbsp;выкуп", "продадим или купим вашу машину"), ("Приезжайте вживую", "Шамиля Усманова, 3Д")],
+  photo="img/audi.jpg", pos="0% 62%", mpos="8% 64%", mode="split", casecss=".case{display:flex;left:auto;right:88px;top:112px;bottom:auto;width:auto;padding:12px 16px;background:rgb(20 12 13 / .55);backdrop-filter:blur(14px)}@media (max-width:700px){.case{display:none}}",
   case=dict(img="", tag="В наличии", b="Audi A4, 2010", s="930&nbsp;000&nbsp;₽ · 188&nbsp;000&nbsp;км · вариатор"),
   c=dict(bg="#140C0D", sand="#F3EEEA", stone="#D7CBC4", ink="#1D1416", muted="#6C5F5C", a1="#6E1F26", a2="#A33A3B", gold="#E0BE7A", gold2="#F2DDAE",
          em="linear-gradient(95deg,#F5E2B8 0%,#E0BE7A 55%,#C49A4F 100%)"),
   maket=dict(eyebrow="Закон Авто · главный экран",
-   title="Всё наличие на&nbsp;одной странице, <em>с&nbsp;ценой и&nbsp;пробегом</em>",
-   chips=["Каталог наличия", "Подбор по бюджету", "Трейд-ин и кредит"],
+   title="Ваш чистый кредит <em>виден с&nbsp;первого экрана</em>",
+   chips=["Кредит без допуслуг", "Подбор по бюджету", "Китай и Корея"],
    glow="rgb(124 62 140 / .42)", glow2="rgb(224 190 122 / .18)")),
  "evadiya": dict(
   title="Евадия · мебель на заказ, Великий Новгород", logo="img/logo.png", name="Евадия", sub="Мебель на заказ с 2007 года",
@@ -242,6 +244,40 @@ SPLIT = """
 }
 """
 
+# ритм по разбору куратора 08.12: заголовок легче, подзаголовок крупнее, кнопка заметнее,
+# отступ от края больше, низ экрана занят аргументами доверия
+V2 = """
+header{padding:24px 88px}
+.hero{padding:112px 88px 156px}
+.in{position:static;width:680px}
+.eb{font-size:13px}
+h1{font-size:44px;line-height:1.16;letter-spacing:-.02em;margin:18px 0 20px}
+.lead{font-size:20px;line-height:1.5;max-width:560px;color:rgb(255 255 255 / .9);margin:0 0 32px}
+.calc{max-width:560px;padding:22px 24px 24px}
+.calc h2{font-size:18px}.calc p{font-size:14.5px}
+.go{font-size:17.5px;padding:19px;border-radius:16px;box-shadow:0 16px 36px -14px var(--gold)}
+.nums{position:absolute;z-index:1;left:88px;right:88px;bottom:36px;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+ border-top:1px solid rgb(255 255 255 / .18);padding-top:20px}
+.nums::before{content:"";position:absolute;left:-88px;right:-88px;top:-70px;bottom:-36px;z-index:-1;background:linear-gradient(0deg,rgb(14 13 12 / .94) 40%,transparent)}
+.nums div{padding-right:24px;align-content:start}
+.nums div+div{padding-left:24px;border-left:1px solid rgb(255 255 255 / .14)}
+.nums b{font-size:19px;line-height:1.25}
+.nums span{font-size:14px;line-height:1.4;color:rgb(255 255 255 / .72)}
+@media (max-width:700px){
+ header{padding:14px 16px}
+ .hero{padding:0 16px 26px}
+ .in{width:auto}
+ h1{font-size:26px;line-height:1.18;margin:12px 0 12px}
+ .lead{font-size:16px;margin-bottom:20px}
+ .go{font-size:16.5px;padding:17px}
+ .nums{position:static;grid-template-columns:1fr 1fr;row-gap:16px;margin-top:22px;padding-top:18px}
+ .nums::before{display:none}
+ .nums div,.nums div+div{padding:0 12px 0 0;border:0}
+ .nums b{font-size:15px;white-space:normal}
+ .nums span{font-size:12.5px}
+}
+"""
+
 
 def page(k, d):
     c = dict(d["c"]); c.update(glow=d["maket"]["glow"], glow2=d["maket"]["glow2"], pos=d["pos"], mpos=d["mpos"], ipos=d["case"].get("ipos", "50% 50%"))
@@ -257,6 +293,8 @@ def page(k, d):
             css += SPLIT.replace("14 13 12", rgb)
         if mode == "product":
             css += PRODUCT.replace("GLOW2", d["maket"]["glow2"]).replace("GLOW", d["maket"]["glow"])
+        if d.get("v2"):
+            css += V2.replace("14 13 12", rgb)
         if d.get("casecss"):
             css += d["casecss"]
     if d.get("wide"):

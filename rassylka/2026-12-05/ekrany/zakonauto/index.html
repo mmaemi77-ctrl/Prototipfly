@@ -111,7 +111,37 @@ h1{font-size:60px;line-height:1.04;margin:16px 0 18px}
  .pic::after{background:linear-gradient(180deg,rgb(20 12 13 / .6) 0%,transparent 28%,transparent 70%,rgb(20 12 13) 100%)}
  .in{padding-top:6px;width:auto}
 }
-.case{display:flex;left:auto;right:56px;top:112px;bottom:auto;width:auto;padding:12px 16px;background:rgb(20 12 13 / .55);backdrop-filter:blur(14px)}@media (max-width:700px){.case{display:none}}</style>
+
+header{padding:24px 88px}
+.hero{padding:112px 88px 156px}
+.in{position:static;width:680px}
+.eb{font-size:13px}
+h1{font-size:44px;line-height:1.16;letter-spacing:-.02em;margin:18px 0 20px}
+.lead{font-size:20px;line-height:1.5;max-width:560px;color:rgb(255 255 255 / .9);margin:0 0 32px}
+.calc{max-width:560px;padding:22px 24px 24px}
+.calc h2{font-size:18px}.calc p{font-size:14.5px}
+.go{font-size:17.5px;padding:19px;border-radius:16px;box-shadow:0 16px 36px -14px var(--gold)}
+.nums{position:absolute;z-index:1;left:88px;right:88px;bottom:36px;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+ border-top:1px solid rgb(255 255 255 / .18);padding-top:20px}
+.nums::before{content:"";position:absolute;left:-88px;right:-88px;top:-70px;bottom:-36px;z-index:-1;background:linear-gradient(0deg,rgb(20 12 13 / .94) 40%,transparent)}
+.nums div{padding-right:24px;align-content:start}
+.nums div+div{padding-left:24px;border-left:1px solid rgb(255 255 255 / .14)}
+.nums b{font-size:19px;line-height:1.25}
+.nums span{font-size:14px;line-height:1.4;color:rgb(255 255 255 / .72)}
+@media (max-width:700px){
+ header{padding:14px 16px}
+ .hero{padding:0 16px 26px}
+ .in{width:auto}
+ h1{font-size:26px;line-height:1.18;margin:12px 0 12px}
+ .lead{font-size:16px;margin-bottom:20px}
+ .go{font-size:16.5px;padding:17px}
+ .nums{position:static;grid-template-columns:1fr 1fr;row-gap:16px;margin-top:22px;padding-top:18px}
+ .nums::before{display:none}
+ .nums div,.nums div+div{padding:0 12px 0 0;border:0}
+ .nums b{font-size:15px;white-space:normal}
+ .nums span{font-size:12.5px}
+}
+.case{display:flex;left:auto;right:88px;top:112px;bottom:auto;width:auto;padding:12px 16px;background:rgb(20 12 13 / .55);backdrop-filter:blur(14px)}@media (max-width:700px){.case{display:none}}</style>
 </head>
 <body>
 <header>
@@ -122,19 +152,19 @@ h1{font-size:60px;line-height:1.04;margin:16px 0 18px}
 <section class="hero">
   <div class="in">
     <div class="eb">Автосалон в&nbsp;Набережных Челнах</div>
-    <h1>Авто в&nbsp;наличии <em>с&nbsp;ценой и&nbsp;пробегом</em></h1>
-    <p class="lead">Продажа, привоз из&nbsp;Китая и&nbsp;Кореи, трейд-ин, комиссия, выкуп и&nbsp;чистый кредит.</p>
+    <h1>Авто в&nbsp;кредит<br><em>без навязанных услуг</em></h1>
+    <p class="lead">Машины в&nbsp;наличии и&nbsp;под заказ из&nbsp;Китая и&nbsp;Кореи. Кредит оформим быстро и&nbsp;без допуслуг, которые вы не&nbsp;просили.</p>
     <form class="calc" onsubmit="return false">
-      <h2>Подобрать авто</h2>
+      <h2>Подобрать авто под&nbsp;бюджет</h2>
       <p>Бюджет и&nbsp;кузов, покажем, что есть сейчас</p>
-      <div class="seg"><label><input type="radio" name="t" checked><span>В наличии</span></label><label><input type="radio" name="t"><span>Под заказ</span></label><label><input type="radio" name="t"><span>Выкуп</span></label></div>
+      <div class="seg"><label><input type="radio" name="t" checked><span>В наличии</span></label><label><input type="radio" name="t"><span>Под заказ</span></label><label><input type="radio" name="t"><span>В кредит</span></label></div>
       <div class="row">
         <label class="f"><small>Бюджет до, ₽</small><input value="1 000 000" inputmode="numeric"></label>
         <label class="f"><small>Кузов</small><select><option>Седан</option><option>Кроссовер</option><option>Любой</option></select></label>
       </div>
       <button class="go">Показать машины <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </form>
-    <div class="nums"><div><b>28 тыс.</b><span>следят за наличием</span></div><div><b>Китай и Корея</b><span>привоз под заказ</span></div><div><b>Трейд-ин</b><span>и чистый кредит</span></div></div>
+    <div class="nums"><div><b>28 тыс.</b><span>подписчиков следят за&nbsp;наличием</span></div><div><b>Трейд-ин</b><span>высокая оценка вашего авто</span></div><div><b>Комиссия и&nbsp;выкуп</b><span>продадим или купим вашу машину</span></div><div><b>Приезжайте вживую</b><span>Шамиля Усманова, 3Д</span></div></div>
   </div>
   <div class="pic">
     <img src="img/audi.jpg" alt="">
