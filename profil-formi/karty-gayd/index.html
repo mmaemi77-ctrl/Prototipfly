@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Карточка в Яндекс Картах</title>
+<meta name="claude:search" content="Пошаговый гайд для владельцев небольшого бизнеса: как за один вечер заполнить карточку компании в Яндекс Картах по правилам Яндекс Бизнеса. Десять шагов с примерами «так нельзя / так можно», шаблонами просьбы об отзыве и ответов, чек-листом с отметками. Кремовая страница с бордовой вышитой каймой, фото автора с корги.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплый наставник: по шагам, с цифрами из справки Яндекса и одной шуткой про корги.
+   IDEA: тетрадь-самобранка: кремовая бумага, вышитая кайма, красный уголок, как в сторис FOR.MI.
+   PICTURE: фото Анастасии с корги в арке-кокошнике и схема карточки «было / стало».
+   COLOUR AND TYPE: крем, бордо, красный акцент; ночью тёмная вишня. Ruslan Display + Jost.
+   LAYOUT: обложка, затем оглавление (на телефоне лентой, на ноутбуке слева) и 10 шагов, чек-лист, бордовый финал. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4e2d3,#1b0d10);--paper:light-dark(#fbf1e7,#29151a);--ink:light-dark(#3a2420,#f3e3d6);
+ --soft:light-dark(#7a5f57,#c8aca2);--bur:light-dark(#6e1020,#f2b8ae);--red:light-dark(#a8142a,#ff6f7d);
+ --line:light-dark(#e3c7b6,#4b2a30);--no:light-dark(#f6dcd8,#3a1a20);--yes:light-dark(#e6efdf,#1d2a1f);--yesInk:light-dark(#2f5a2a,#a9d6a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.rus{font-family:"Ruslan Display",Georgia,serif;font-weight:400;color:var(--bur);line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6.4vw,60px)}h2{font-size:clamp(26px,3.6vw,36px)}
+h3{font:600 17px/1.3 Jost,sans-serif;margin:22px 0 8px;color:var(--bur)}
+p{margin:0 0 12px}a{color:var(--red)}
+.band{height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='62' height='40'%3E%3Cpath d='M31 5l13 15-13 15-13-15z' fill='none' stroke='%23a8142a' stroke-width='3.4'/%3E%3Ccircle cx='31' cy='20' r='4.3' fill='%23a8142a'/%3E%3Cpath d='M0 20h15M47 20h15' stroke='%23a8142a' stroke-width='3.4'/%3E%3Ccircle cx='3' cy='7' r='2.2' fill='%23b8475a'/%3E%3Ccircle cx='3' cy='33' r='2.2' fill='%23b8475a'/%3E%3C/svg%3E") repeat-x center;opacity:.85}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+/* обложка */
+.hero{position:relative;padding-top:22px;padding-bottom:44px;overflow:hidden}
+.orn{position:absolute;top:-18px;right:-30px;width:min(34vw,300px);transform:scaleX(-1);pointer-events:none;opacity:.95}
+.top{font:600 15px/1.3 Jost,sans-serif;color:var(--red);margin-bottom:18px;position:relative}
+.hero h1{max-width:13em;position:relative}
+.hg{display:grid;gap:28px;margin-top:26px}
+.pic{position:relative;max-width:460px;width:100%;justify-self:center}
+.arch{border-radius:48% 48% 22px 22px/34% 34% 22px 22px;overflow:hidden;box-shadow:0 0 0 6px var(--paper),0 0 0 9px var(--red),0 30px 50px -22px #3a0a12aa;aspect-ratio:1/1;background:#d9c7b9}
+.arch img{display:block;width:100%;height:100%;object-fit:cover}
+.pill{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);white-space:nowrap;background:var(--bur);color:var(--bg);font:600 14px/1 Jost,sans-serif;padding:11px 18px;border-radius:99px}
+.lead{font-size:clamp(18px,2.2vw,21px);line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.chip{border:2px solid var(--bur);color:var(--bur);border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px;white-space:nowrap}
+.who{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--soft);border-top:1px dashed var(--line);padding-top:14px}
+.gift{margin-top:18px;background:var(--paper);border:2px dashed color-mix(in srgb,var(--red) 55%,transparent);border-radius:20px;padding:16px 18px}
+.gift .rus{font-size:20px;color:var(--red);margin-bottom:6px}
+/* оглавление и шаги */
+.main{display:grid;gap:10px;padding-bottom:30px}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:10px 0 14px;scrollbar-width:thin}
+.toc a{flex:none;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:15px;min-height:40px;display:flex;align-items:center;gap:8px}
+.toc a b{font-family:"Ruslan Display",serif;font-weight:400;color:var(--red)}
+.toc a.ok{border-color:var(--yesInk)}.toc a.ok b{color:var(--yesInk)}
+.toc a.ok::after{content:"";width:12px;height:7px;border:solid var(--yesInk);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translateY(-2px)}
+.tocp{display:none}
+.sec{background:var(--paper);border-radius:26px;padding:clamp(20px,3.4vw,36px);margin-bottom:18px;box-shadow:0 1px 0 var(--line)}
+.why-q{font-size:19px;line-height:1.5;border-left:4px solid var(--red);padding:2px 0 2px 16px;margin:16px 0;font-style:italic}
+.why-q cite{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-top:6px}
+.sh{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.num{flex:none;width:54px;height:54px;display:grid;place-items:center;background:var(--bur);color:var(--bg);font:400 24px/1 "Ruslan Display",serif;transform:rotate(45deg);border-radius:10px}
+.num span{transform:rotate(-45deg)}
+.lbl{font-size:14px;color:var(--soft);margin:0 0 2px}
+.tg{font-weight:600;color:var(--bur)}
+ul.how{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+ul.how li{position:relative;padding-left:26px}
+ul.how li::before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;background:var(--red);transform:rotate(45deg)}
+.ex{display:grid;gap:10px;margin:18px 0}
+.ex>div{border-radius:16px;padding:12px 16px}
+.no{background:var(--no)}.yes{background:var(--yes)}
+.ex small{display:block;font-weight:600;font-size:13.5px;margin-bottom:4px}
+.no small{color:var(--red)}.yes small{color:var(--yesInk)}
+.ex ul{margin:0;padding-left:18px}
+.err{background:color-mix(in srgb,var(--red) 9%,transparent);border-radius:16px;padding:12px 16px;margin:16px 0 4px}
+.done{display:flex;align-items:center;gap:12px;margin-top:18px;min-height:44px;cursor:pointer;font-weight:600;color:var(--bur)}
+input[type=checkbox]{appearance:none;flex:none;width:28px;height:28px;border:3px solid var(--bur);border-radius:8px;background:var(--bg);display:grid;place-items:center;cursor:pointer;margin:0}
+input[type=checkbox]:checked{background:var(--bur)}
+input[type=checkbox]:checked::after{content:"";width:12px;height:7px;border:solid var(--bg);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.side{float:right;width:min(38%,190px);margin:0 0 10px 16px;text-align:center;font-size:13.5px;color:var(--soft)}
+.side img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 5px var(--paper),0 0 0 8px var(--red);margin-bottom:8px}
+/* шаблоны */
+.tpl{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.tpl small{display:block;font-size:13.5px;color:var(--soft);margin-bottom:4px}
+.tpl p{margin:0 0 10px}
+.ph{background:color-mix(in srgb,var(--red) 16%,transparent);border-radius:5px;padding:0 2px}
+button{font:600 15px/1 Jost,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--bur);background:transparent;color:var(--bur);cursor:pointer}
+button:hover{background:var(--bur);color:var(--bg)}
+/* схема карточки */
+.cmp{display:grid;gap:16px;margin:20px 0 6px;align-items:start}
+.card{position:relative;background:light-dark(#fff,#20161a);color:light-dark(#1f1a1a,#efe6e2);border-radius:18px;padding:16px;box-shadow:0 14px 34px -18px #3a0a1288;font-size:14.5px;line-height:1.4}
+.card .tag{position:absolute;top:-12px;left:16px;font:600 13px/1 Jost,sans-serif;padding:6px 12px;border-radius:99px;background:var(--red);color:#fff}
+.was{filter:grayscale(.85);opacity:.85}.was .tag{background:#7a6f6d}
+.ch{display:flex;gap:10px;align-items:center;margin:6px 0 10px}
+.logo{flex:none;width:42px;height:42px;border-radius:10px;background:#6e1020;color:#fbf1e7;display:grid;place-items:center;font:400 20px "Ruslan Display",serif}
+.logo.g{background:#cfc9c7}
+.ch b{display:flex;align-items:center;gap:6px;font-size:16px}
+.ch small{color:light-dark(#77706e,#b2a7a3)}
+.vk{flex:none;width:17px;height:17px}
+.rt{display:flex;gap:8px;align-items:center;margin-bottom:10px}.rt i{color:#f2a900;font-style:normal;letter-spacing:1px}
+.ph3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.ph3 span{aspect-ratio:4/3;border-radius:8px;display:flex;align-items:flex-end;padding:5px 7px;color:#fff;font-size:12px;font-weight:600}
+.p1{background:linear-gradient(160deg,#8a6a5c,#3b2924)}.p2{background:linear-gradient(160deg,#e9c4b4,#a2675a)}.p3{background:linear-gradient(160deg,#d34a5a,#6e1020)}
+.pr{display:flex;justify-content:space-between;gap:10px;border-top:1px solid light-dark(#eee,#3a2c30);padding:7px 0}
+.pr b{white-space:nowrap}
+.bt{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.bt span{flex:1 1 auto;text-align:center;border-radius:10px;padding:8px 6px;background:light-dark(#f1ecea,#33262a);font-weight:600;font-size:13.5px}
+.bt span:first-child{background:#a8142a;color:#fff}
+.empty{border:2px dashed #cfc9c7;border-radius:10px;padding:18px;text-align:center;color:#8d8583;margin-bottom:10px}
+.miss{margin:0;padding-left:18px;color:#8d8583}
+.cap{font-size:13.5px;color:var(--soft);text-align:center}
+.prep{display:grid;gap:12px;margin-top:14px;padding:0;list-style:none}
+.prep li{background:var(--bg);border-radius:16px;padding:14px 16px 14px 56px;position:relative}
+.prep li::before{content:"";position:absolute;left:18px;top:18px;width:20px;height:20px;border:3px solid var(--red);border-radius:5px;transform:rotate(45deg)}
+/* чек-лист */
+.bar{height:12px;border-radius:99px;background:var(--bg);overflow:hidden;margin:12px 0 16px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--bur));transition:width .4s ease}
+.cl{display:grid;gap:4px}
+.cl label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+.fin{background:var(--yes);color:var(--yesInk);border-radius:16px;padding:12px 16px;margin-top:12px;font-weight:600}
+/* финал */
+.cta{position:relative;overflow:hidden;background:radial-gradient(120% 120% at 20% 10%,#8a1a2e,#6e1020 55%,#45080f);color:#fbf1e7;border-radius:30px;padding:clamp(24px,4vw,44px);margin:26px 0}
+.cta h2{color:#fff}
+.cta .lace{position:absolute;right:-40px;bottom:-40px;width:min(46vw,300px);opacity:.28;pointer-events:none;transform:rotate(180deg)}
+.cg{display:grid;gap:22px;position:relative}
+.cta .kor{width:min(100%,260px);aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 6px #6e1020,0 0 0 10px #fbf1e7;justify-self:center}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;background:#fbf1e7;color:#6e1020;font-weight:700;font-size:17px;text-decoration:none;margin:8px 0 6px}
+.go:hover{background:#fff}
+.hand{font-size:15px;opacity:.85}
+.sec2{margin-top:22px;border-top:1px dashed #fbf1e766;padding-top:18px}
+.sec2 .rus{color:#fff;font-size:22px;margin-bottom:8px}
+footer{font-size:14px;color:var(--soft);padding:10px 0 40px}
+@media(min-width:720px){.ex,.cmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cmp figcaption{grid-column:1/-1}.cg{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}}
+@media(min-width:900px){
+ .hg{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:56px}
+ .main{grid-template-columns:230px minmax(0,1fr);gap:30px;align-items:start}
+ .toc{position:sticky;top:20px;flex-direction:column;overflow:visible;padding:0}
+ .toc a{background:transparent;border:0;border-radius:12px;padding:6px 10px;min-height:38px}
+ .toc a:hover{background:var(--paper)}
+ .tocp{display:block;font-size:14px;color:var(--soft);padding:0 10px 6px}
+ .tocp .bar{margin:6px 0 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="band"></div>
+
+<header class="hero wrap">
+ <img class="orn" src="img/ugolok.webp" alt="">
+ <p class="top">FOR.MI · гайд-подарок за слово ЩУКА</p>
+ <h1>Карточка в Яндекс Картах за один вечер</h1>
+ <div class="hg">
+  <div class="pic">
+   <div class="arch"><img src="img/avtor.jpg" alt="Анастасия в кокошнике и корги в солнечных очках"></div>
+   <span class="pill">Корги проверяет каждый шаг</span>
+  </div>
+  <div>
+   <p class="lead">Десять настроек, после которых карточку чаще показывают в поиске и по ней чаще звонят. Каждое правило я сверила со справкой Яндекс Бизнеса 9 декабря 2026 года.</p>
+   <div class="chips"><span class="chip">10 шагов</span><span class="chip">8 минут на чтение</span><span class="chip">2–3 часа на всё</span></div>
+   <div class="who"><p>Анастасия, FOR.MI. Делаю сайты и карточки на Картах для мастеров, магазинов и сервисов. Корги отвечает за приёмку: без его лапы шаг не засчитан.</p></div>
+   <div class="gift">
+    <p class="rus">Второй подарок</p>
+    <p style="margin:0">Пришлите в директ 3–4 скриншота своей карточки, сайта или профиля. Я отмечу три места, где у вас теряются заявки, и напишу, как это исправить.</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<div class="band"></div>
+
+<div class="wrap" style="padding-top:26px">
+ <section class="sec" id="pochemu">
+  <h2>Звонят тем, у кого карточка полная</h2>
+  <p style="margin-top:14px">Человек набирает «маникюр рядом» и сравнивает три-четыре карточки, не листая дальше. Звонит туда, где есть фото, цены и свежие отзывы. Пустую карточку пропускают, даже если мастер там лучший в районе.</p>
+  <blockquote class="why-q">«В поисковую выдачу Яндекса сначала будут добавлены компании с заполненным профилем и разнообразными фотографиями и видеороликами».<cite>Справка Яндекс Бизнеса, раздел про фото</cite></blockquote>
+  <figure class="cmp" style="margin-inline:0">
+   <div class="card was">
+    <span class="tag">Было</span>
+    <div class="ch"><span class="logo g"></span><div><b>САЛОН КРАСОТЫ "Ромашка" ⭐</b><small>Салон красоты · Маникюр · Брови · Эпиляция</small></div></div>
+    <div class="empty">Фото нет</div>
+    <ul class="miss"><li>Часы не указаны</li><li>Цены «по запросу»</li><li>Три отзыва без ответа</li></ul>
+   </div>
+   <div class="card">
+    <span class="tag">Стало</span>
+    <div class="ch"><span class="logo">Р</span><div><b>Ромашка <svg class="vk" viewBox="0 0 20 20" aria-label="Подтверждено владельцем"><circle cx="10" cy="10" r="10" fill="#2f7cf6"/><path d="M5.5 10.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Салон красоты · открыто до 21:00</small></div></div>
+    <div class="rt"><b>4,9</b><i>★★★★★</i><small>126 оценок</small></div>
+    <div class="ph3"><span class="p1">Вход</span><span class="p2">Внутри</span><span class="p3">Работы</span></div>
+    <div class="pr"><span>Маникюр с покрытием, 90 мин</span><b>1 800 ₽</b></div>
+    <div class="pr"><span>Педикюр, 60 мин</span><b>2 300 ₽</b></div>
+    <div class="bt"><span>Позвонить</span><span>Маршрут</span><span>Сайт</span></div>
+   </div>
+   <figcaption class="cap">Схема карточки. Название и цифры для примера.</figcaption>
+  </figure>
+ </section>
+
+ <section class="sec" id="podgotovka">
+  <h2>Что приготовить до начала</h2>
+  <ul class="prep">
+   <li>Яндекс ID, который останется у вас. Не сотрудника и не бывшего маркетолога.</li>
+   <li>15–20 фото с телефона при дневном свете: вход, помещение, работы, команда.</li>
+   <li>Прайс с точными ценами. Диапазон «от 1 500 до 2 500» Яндекс не примет.</li>
+   <li>Часы работы на каждый день, перерывы и график на праздники.</li>
+  </ul>
+ </section>
+</div>
+
+<div class="wrap main">
+ <nav class="toc" aria-label="Шаги гайда">
+  <div class="tocp">Отмечено <span class="cnt">0</span> из 10<div class="bar"><i></i></div></div>
+  <a href="#shag-1" data-t="k1"><b>1</b>Права</a><a href="#shag-2" data-t="k2"><b>2</b>Название</a><a href="#shag-3" data-t="k3"><b>3</b>Виды деятельности</a><a href="#shag-4" data-t="k4"><b>4</b>Адрес и часы</a><a href="#shag-5" data-t="k5"><b>5</b>Контакты</a><a href="#shag-6" data-t="k6"><b>6</b>Фото</a><a href="#shag-7" data-t="k7"><b>7</b>Прайс</a><a href="#shag-8" data-t="k8"><b>8</b>Галочка</a><a href="#shag-9" data-t="k9"><b>9</b>Отзывы</a><a href="#shag-10" data-t="k10"><b>10</b>Ответы</a><a href="#chek-list"><b>✓</b>Чек-лист</a>
+ </nav>
+
+ <div>
+  <section class="sec" id="shag-1">
+   <div class="sh"><span class="num"><span>1</span></span><div><p class="lbl">Шаг 1 из 10</p><h2>Заберите карточку себе</h2></div></div>
+   <figure class="side"><img src="img/korgi-klyuchi.jpg" alt="Корги держит ключи в зубах">Ключи от карточки у владельца</figure>
+   <p><span class="tg">Зачем.</span> Пока права не подтверждены, вы не поменяете ни часы, ни фото, а синей галочки не будет совсем. Правки в карточку предлагают и посетители, и не всегда верные.</p>
+   <h3>Как сделать</h3>
+   <ul class="how">
+    <li>Откройте <a href="https://yandex.ru/sprav/">yandex.ru/sprav</a> и войдите под своим Яндекс ID.</li>
+    <li>Найдите компанию по адресу или телефону. Если её нет, нажмите «Добавить организацию».</li>
+    <li>Подтвердите права способом, который предложит кабинет.</li>
+   </ul>
+   <p class="err"><span class="tg">Частая ошибка.</span> Карточку завёл администратор на личный Яндекс ID и уволился. Доступ потом возвращают через поддержку, а это долгая переписка.</p>
+   <label class="done"><input type="checkbox" data-k="k1"> Шаг сделан</label>
+  </section>
+
+  <section class="sec" id="shag-2">
+   <div class="sh"><span class="num"><span>2</span></span><div><p class="lbl">Шаг 2 из 10</p><h2>Название без капса и звёздочек</h2></div></div>
+   <p><span class="tg">Зачем.</span> Название с капсом, кавычками и рекламой Яндекс поправит сам. Лучше сразу написать по правилам, чем гадать, во что его превратят.</p>
+   <h3>Правила Яндекса</h3>
+   <ul class="how">
+    <li>Только кириллица или только латиница. «Ромашка Camomile» нельзя.</li>
+    <li>Без капса. Исключение для аббревиатур вроде МГУ.</li>
+    <li>Без кавычек, скобок, @, ™ и эмодзи.</li>
+    <li>Без ООО, АО и других правовых форм.</li>
+    <li>Без рекламы: «официальный», «дилер», список услуг после названия.</li>
+    <li>Есть своё название, пишите только его. Нет своего, пишите специализацию: «Ремонт обуви».</li>
+    <li>До 100 символов.</li>
+   </ul>
+   <div class="ex">
+    <div class="no"><small>Так нельзя</small>САЛОН КРАСОТЫ "Ромашка" ⭐ маникюр недорого<br>Ресторан Алиса</div>
+    <div class="yes"><small>Так можно</small>Ромашка<br>Алиса</div>
+   </div>
+   <p class="err"><span class="tg">Частая ошибка.</span> Вписать в название город и услуги «для поиска». Для поиска есть виды деятельности и прайс, это шаги 3 и 7.</p>
+   <label class="done"><input type="checkbox" data-k="k2"> Шаг сделан</label>
+  </section>
+
+  <section class="sec" id="shag-3">
+   <div class="sh"><span class="num"><span>3</span></span><div><p class="lbl">Шаг 3 из 10</p><h2>Три вида деятельности, не больше</h2></div></div>
+   <p><span class="tg">Зачем.</span> Вид деятельности решает, по каким запросам вас покажут. Больше трёх Яндекс не разрешает, а отдельная услуга видом деятельности не считается.</p>
+   <h3>Как сделать</h3>
+   <ul class="how">
+    <li>Выберите от одного до трёх видов, которые описывают вас целиком.</li>
+    <li>Отдельные услуги отметьте опциями в разделе «Особенности и реквизиты».</li>
+   </ul>
+   <div class="ex">
+    <div class="no"><small>Так нельзя</small>Салон красоты, Маникюр, Брови, Эпиляция</div>
+    <div class="yes"><small>Так можно</small>Салон красоты. Маникюр, брови и эпиляция отмечены в «Особенностях и реквизитах»</div>
+   </div>
+   <p class="err"><span class="tg">Частая ошибка.</span> Кафе добавляет вид «Доставка еды». По правилам доставка тоже опция в «Особенностях», а не отдельная рубрика.</p>
+   <label class="done"><input type="checkbox" data-k="k3"> Шаг сделан</label>
+  </section>
+
+  <section class="sec" id="shag-4">
+   <div class="sh"><span class="num"><span>4</span></span><div><p class="lbl">Шаг 4 из 10</p><h2>Адрес, вход и часы с праздниками</h2></div></div>
+   <p><span class="tg">Зачем.</span> По карточке к вам едут. Кто не нашёл вход или упёрся в закрытую дверь, тот пишет отзыв, и не добрый.</p>
+   <h3>Как сделать</h3>
+   <ul class="how">
+    <li>Проверьте, где стоит метка: на вашем входе или посреди квартала.</li>
+    <li>Заполните «Время работы и праздничные дни», с перерывами.</li>
+    <li>Сфотографируйте вход с улицы: вывеску, дверь, ориентир рядом. Справка Яндекса прямо пишет, что фото входа помогают клиентам быстрее вас найти.</li>
+   </ul>
+   <p class="err"><span class="tg">Частая ошибка.</span> Забыть про новогодний график. 31 декабря люди едут «на авось» чаще обычного, а потом ставят одну звезду закрытой двери.</p>
+   <label class="done"><input type="checkbox" data-k="k4"> Шаг сделан</label>
+  </section>
+
+  <section class="sec" id="shag-5">
+   <div class="sh"><span class="num"><span>5</span></span><div><p class="lbl">Шаг 5 из 10</p><h2>Телефон, сайт и соцсети</h2></div></div>
+   <p><span class="tg">Зачем.</span> Человек открывает карточку ради двух кнопок: «Позвонить» и «Сайт». Не сработала одна, и он уходит к соседу.</p>
+   <h3>Как сделать</h3>
+   <ul class="how">
+    <li>Укажите хотя бы один телефон, открытый для всех. Тот, на который днём точно ответят.</li>
+    <li>Добавьте до трёх сайтов. Первым поставьте тот, что приводит больше клиентов, остальные попадут в выпадающий список.</li>
+    <li>Соцсеть добавляется по логину или номеру телефона, к которому привязан профиль.</li>
+    <li>Почта в кабинете нужна для связи Яндекса с вами.</li>
+   </ul>
+   <p class="err"><span class="tg">Частая ошибка.</span> Ссылка ведёт на сайт, который грузится десять секунд или не открывается вовсе. Проверьте её с телефона на мобильном интернете, а не дома по Wi-Fi.</p>
+   <label class="done"><input type="checkbox" data-k="k5"> Шаг сделан</label>
+  </section>
+
+  <section class="sec" id="shag-6">
+   <div class="sh"><span class="num"><span>6</span></span><div><p class="lbl">Шаг 6 из 10</p><h2>Фото и видео по категориям</h2></div></div>
+   <p><span class="tg">Зачем.</span> Яндекс пишет прямо: чем больше фотографий, тем вероятнее, что клиенты решат зайти к вам. Хорошая подборка отвечает на вопросы до звонка: как найти, что внутри, какой будет результат.</p>
+   <h3>Как сделать</h3>
+   <ul class="how">
+    <li>Логотип один, квадратный, от 200 × 200 пикселей.</li>
+    <li>Фото в JPG или PNG до 10 МБ, от 320 × 240 пикселей. В профиль влезет до 500 штук.</li>
+    <li>Разложите их по категориям: «Вход», «Интерьер» (в Картах он называется «Внутри»), «Экстерьер» («Снаружи»), работы или товары.</li>
+    <li>Видео до одной минуты: мастер за работой, зал, готовый результат.</li>
+   </ul>
+   <div class="ex">
+    <div class="no"><small>Так нельзя</small>30 фото одного маникюра под одним углом</div>
+    <div class="yes"><small>Так можно</small>15 разных: вход, кресло, мастер за работой, витрина и 6–8 работ крупно</div>
+   </div>
+   <p class="err"><span class="tg">Частая ошибка.</span> Загрузить фото и не раздать категории. Тогда человек, который ищет вход, листает ваши работы.</p>
+   <label class="done"><input type="checkbox" data-k="k6"> Шаг сделан</label>
+  </section>
+
+  <section class="sec" id="shag-7">
+   <div class="sh"><span class="num"><span>7</span></span><div><p class="lbl">Шаг 7 из 10</p><h2>Прайс, где у каждой услуги есть цена</h2></div></div>
+   <p><span class="tg">Зачем.</span> В Картах ищут не только «салон», но и «маникюр с покрытием» или «замену масла». Позиции из прайса помогают вас найти. А услуга без цены или с ценой 0 в карточку не попадёт.</p>
+   <h3>Как сделать</h3>
+   <ul class="how">
+    <li>Откройте «О компании» → «Товары и услуги».</li>
+    <li>Добавьте позиции вручную или скачайте шаблон по кнопке «Загрузить XLS/YML». Файл обрабатывается до часа.</li>
+    <li>Цена пишется одной точной цифрой, диапазон не принимается.</li>
+    <li>Укажите количество и единицу: 1 шт., 30 мин, 0,5 л.</li>
+   </ul>
+   <div class="ex">
+    <div class="no"><small>Так нельзя</small>Маникюр от 1 500 до 2 500 ₽<br>Стрижка, цена по запросу</div>
+    <div class="yes"><small>Так можно</small>Маникюр без покрытия, 60 мин: 1 500 ₽<br>Маникюр с покрытием, 90 мин: 1 800 ₽</div>
+   </div>
+   <p class="err"><span class="tg">Частая ошибка.</span> Оставить весь прайс «по запросу». Такой прайс не выйдет на Карты и не засчитается для синей галочки.</p>
+   <label class="done"><input type="checkbox" data-k="k7"> Шаг сделан</label>
+  </section>
+
+  <section class="sec" id="shag-8">
+   <div class="sh"><span class="num"><span>8</span></span><div><p class="lbl">Шаг 8 из 10</p><h2>Синяя галочка владельца</h2></div></div>
+   <p><span class="tg">Зачем.</span> Знак «Информация подтверждена владельцем» стоит рядом с названием. По словам Яндекса, таким компаниям доверяют больше и чаще выбирают их для покупки.</p>
+   <h3>Три условия</h3>
+   <ul class="how">
+    <li>Права подтверждены, это шаг 1.</li>
+    <li>Заполнены обязательные разделы: время работы, сайт или соцсеть, телефон, фото и видео, товары и услуги с ценой хотя бы у одной позиции.</li>
+    <li>Данные обновляются раз в три месяца или чаще.</li>
+   </ul>
+   <p style="margin-top:12px">Насколько заполнен профиль, видно по индикатору в левом верхнем углу кабинета. Знак появляется через 1–2 дня после того, как всё готово.</p>
+   <p class="err"><span class="tg">Частая ошибка.</span> Получить галочку и забыть про кабинет на полгода. Поставьте в календарь напоминание раз в месяц: новое фото, новая цена или новость.</p>
+   <label class="done"><input type="checkbox" data-k="k8"> Шаг сделан</label>
+  </section>
+
+  <section class="sec" id="shag-9">
+   <div class="sh"><span class="num"><span>9</span></span><div><p class="lbl">Шаг 9 из 10</p><h2>Отзывы: просить можно, покупать нельзя</h2></div></div>
+   <figure class="side"><img src="img/korgi-karandash.jpg" alt="Корги с карандашом в зубах">Пишет отзыв сам, без подсказок</figure>
+   <p><span class="tg">Зачем.</span> Рейтинг считается не как среднее арифметическое. Яндекс учитывает оценки за всё время, пересчитывает рейтинг каждый день, а накрученные оценки может удалить.</p>
+   <div class="ex" style="clear:both">
+    <div class="yes"><small>Можно</small><ul><li>прямо попросить клиента оставить отзыв;</li><li>деликатно напомнить через 1–3 дня после визита;</li><li>дать ссылку на карточку или QR-код;</li><li>предложить направление: «оцените меню», а не готовый текст.</li></ul></div>
+    <div class="no"><small>Нельзя</small><ul><li>платить за отзывы;</li><li>просить друзей, которые у вас не были;</li><li>подсказывать, что написать;</li><li>давать скидку за хороший отзыв и просить его показать.</li></ul></div>
+   </div>
+   <div class="tpl"><small>Шаблон просьбы, отправьте через 1–3 дня</small><p id="t1"><span class="ph">Анна</span>, спасибо, что были у нас! Если найдётся минутка, расскажите в Яндекс Картах, как вам результат. Вот ссылка на нашу карточку: <span class="ph">ссылка</span>. Нам важно любое мнение.</p><button data-copy="t1">Скопировать</button></div>
+   <p>В кабинете есть раздел «О компании» → «Промоматериалы». Там лежат макеты визиток, пирамидок и QR-код, который ведёт прямо на форму оценки. Распечатайте его и поставьте у кассы.</p>
+   <p class="err"><span class="tg">Частая ошибка.</span> Просить «пять звёзд, пожалуйста». Подсказывать оценку правила запрещают. Просите мнение, а не похвалу.</p>
+   <label class="done"><input type="checkbox" data-k="k9"> Шаг сделан</label>
+  </section>
+
+  <section class="sec" id="shag-10">
+   <div class="sh"><span class="num"><span>10</span></span><div><p class="lbl">Шаг 10 из 10</p><h2>Ответы на отзывы и свежие новости</h2></div></div>
+   <blockquote class="why-q">«Клиентоориентированный ответ на негативный отзыв может произвести на других пользователей большее впечатление, чем сам отзыв».<cite>Справка Яндекс Бизнеса, раздел про ответы</cite></blockquote>
+   <h3>Как сделать</h3>
+   <ul class="how">
+    <li>Отвечайте на каждый отзыв. Для оценок 4 и 5 Яндекс разрешает готовые ответы, но личный читается теплее.</li>
+    <li>В ответе на плохой отзыв поблагодарите, признайте конкретную проблему и предложите решение.</li>
+    <li>Раз в месяц публикуйте новость: до 3000 знаков и до четырёх картинок. На место в поиске она не влияет, Яндекс говорит об этом прямо. Зато видно, что вы работаете.</li>
+    <li>Истории в карточке проходят модерацию за 2–4 часа: акция, новая услуга, работа недели.</li>
+   </ul>
+   <div class="tpl"><small>Ответ на плохой отзыв</small><p id="t2"><span class="ph">Ирина</span>, спасибо, что написали. Покрытие не должно отходить через неделю, и нам жаль, что так вышло. Позвоните нам по номеру из карточки: переделаем без доплаты в удобное для вас время.</p><button data-copy="t2">Скопировать</button></div>
+   <div class="tpl"><small>Ответ на хороший отзыв</small><p id="t3"><span class="ph">Мария</span>, спасибо! Рады, что цвет попал в настроение. Ждём вас на коррекцию через три недели.</p><button data-copy="t3">Скопировать</button></div>
+   <p class="err"><span class="tg">Частая ошибка.</span> Спорить с автором плохого отзыва. Ответ читают будущие клиенты, а не только он.</p>
+   <label class="done"><input type="checkbox" data-k="k10"> Шаг сделан</label>
+  </section>
+
+  <section class="sec" id="chek-list">
+   <h2>Проверьте себя</h2>
+   <p style="margin-top:10px">Отмечено <b class="cnt">0</b> из 10. Отметки живут только в этом браузере.</p>
+   <div class="bar"><i></i></div>
+   <div class="cl">
+    <label><input type="checkbox" data-k="k1"> Права подтверждены, карточка на моём Яндекс ID</label>
+    <label><input type="checkbox" data-k="k2"> Название по правилам, без капса и рекламы</label>
+    <label><input type="checkbox" data-k="k3"> Не больше трёх видов деятельности, услуги в «Особенностях»</label>
+    <label><input type="checkbox" data-k="k4"> Метка на входе, часы и праздники заполнены</label>
+    <label><input type="checkbox" data-k="k5"> Телефон, сайт и соцсети открываются с телефона</label>
+    <label><input type="checkbox" data-k="k6"> Логотип, 15 и больше фото по категориям, видео</label>
+    <label><input type="checkbox" data-k="k7"> Прайс с точными ценами</label>
+    <label><input type="checkbox" data-k="k8"> Синяя галочка или все разделы для неё</label>
+    <label><input type="checkbox" data-k="k9"> Ссылка или QR для отзывов под рукой</label>
+    <label><input type="checkbox" data-k="k10"> Ответы на все отзывы и новость в этом месяце</label>
+   </div>
+   <p class="fin" id="fin" hidden>Все десять шагов готовы, корги доволен. Пришлите скриншот карточки в директ, посмотрю свежим глазом.</p>
+   <p style="margin:14px 0 0"><button id="reset">Снять все отметки</button></p>
+  </section>
+
+  <section class="sec" id="2gis">
+   <h2>А что с 2ГИС?</h2>
+   <p style="margin-top:12px">Там тот же порядок: название без капса, рубрики, адрес с фото входа, часы, телефон, фото, цены, отзывы и ответы. Кабинет выглядит иначе, логика та же. Заполните обе карточки одинаково, чтобы часы и телефоны не спорили друг с другом.</p>
+  </section>
+
+  <section class="cta" id="karty">
+   <img class="lace" src="img/kruzhevo.webp" alt="">
+   <div class="cg">
+    <div>
+     <h2>Некогда сидеть вечер над карточкой?</h2>
+     <p style="margin-top:14px">Настрою Яндекс Карты и 2ГИС за вас: название по правилам, рубрики, фото по категориям, прайс, синюю галочку и шаблоны ответов на отзывы.</p>
+     <a class="go" href="https://ig.me/m/for.mi_site">Написать «КАРТЫ» в директ</a>
+     <p class="hand">Instagram: @for.mi_site</p>
+     <div class="sec2">
+      <p class="rus">Карточка полная, а звонков мало?</p>
+      <p style="margin:0">Посмотрите, куда ведёт кнопка «Сайт». Напишите «САЙТ», и за 1–2 дня я покажу, как может выглядеть первый экран вашего сайта, и сделаю разбор конкурентов.</p>
+     </div>
+    </div>
+    <img class="kor" src="img/korgi-podarok.jpg" alt="Корги в кокошнике с подарком">
+   </div>
+  </section>
+
+  <footer>
+   <p>Источник: справка Яндекс Бизнеса, <a href="https://yandex.ru/support/business-priority/">yandex.ru/support/business-priority</a>. Проверено 9 декабря 2026. Кнопки в кабинете иногда переименовывают, логика остаётся.</p>
+   <p>FOR.MI, 2026</p>
+  </footer>
+ </div>
+</div>
+
+<script>
+{
+ const K='formi-karty-v1';let st={};
+ try{st=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){st={}}
+ const boxes=[...document.querySelectorAll('input[data-k]')];
+ const paint=()=>{
+  const n=Object.keys(st).filter(k=>st[k]).length;
+  boxes.forEach(b=>{b.checked=!!st[b.dataset.k]});
+  document.querySelectorAll('[data-t]').forEach(a=>a.classList.toggle('ok',!!st[a.dataset.t]));
+  document.querySelectorAll('.cnt').forEach(e=>{e.textContent=n});
+  document.querySelectorAll('.bar i').forEach(e=>{e.style.width=n*10+'%'});
+  document.getElementById('fin').hidden=n<10;
+ };
+ boxes.forEach(b=>b.addEventListener('change',()=>{
+  st[b.dataset.k]=b.checked;
+  try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}
+  paint();
+ }));
+ document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const el=document.getElementById(btn.dataset.copy);
+  try{await navigator.clipboard.writeText(el.innerText);btn.textContent='Скопировано'}
+  catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Текст выделен, скопируйте'}
+  setTimeout(()=>{btn.textContent='Скопировать'},2400);
+ }));
+ document.getElementById('reset').addEventListener('click',()=>{st={};try{localStorage.removeItem(K)}catch(e){}paint()});
+ paint();
+}
+</script>
+</body>
+</html>
