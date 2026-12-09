@@ -81,6 +81,25 @@ body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-fami
 .carve .w.good i{color:#5e0614}
 .bubble{position:absolute;background:#fbf1e7;color:var(--bur);font:600 34px/1.15 Jost,sans-serif;padding:20px 28px;border-radius:28px;border:4px solid var(--bur);max-width:330px;text-align:center}
 .bubble::after{content:"";position:absolute;left:130px;bottom:-26px;width:36px;height:36px;background:#fbf1e7;border-right:4px solid var(--bur);border-bottom:4px solid var(--bur);transform:rotate(45deg)}
+
+/* глава 3 и дальше: шаги, бордовая сторис с кружевом */
+.step{position:absolute;left:80px;top:400px;display:flex;align-items:center;gap:12px;font:600 30px/1 Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.step span{margin-right:10px}
+.step i{width:44px;height:10px;border-radius:5px;background:#a8142a33}
+.step i.on{background:var(--red)}
+.list{position:absolute;left:80px;display:flex;flex-direction:column;gap:16px}
+.list div{display:flex;align-items:center;gap:18px;font:600 38px/1 Jost,sans-serif;color:var(--bur);background:#fbf1e7e6;border-radius:999px;padding:14px 30px 14px 14px;box-shadow:0 10px 24px -14px #6e102088}
+.list b{width:54px;height:54px;border-radius:50%;background:var(--bur);color:#fbf1e7;display:grid;place-items:center;font:600 30px/1 Jost,sans-serif}
+.story.bordo{background:radial-gradient(120% 80% at 50% 45%,#86182b 0,#6e1020 55%,#4e0a16 100%);color:#fbf1e7}
+.story.bordo .chap span{color:#fbf1e7}
+.story.bordo .chap img{box-shadow:0 0 0 4px #6e1020,0 0 0 7px #fbf1e7}
+.story.bordo .title{color:#fbf1e7}
+.lace{position:absolute;pointer-events:none}
+.tiles.dark .tile{background:transparent;border-color:#fbf1e7;color:#fbf1e755}
+.tiles.dark .tile::after{border-color:#fbf1e744}
+.tiles.dark .tile.on{background:#fbf1e7;color:var(--bur)}
+.tiles.dark .tile.on::after{border-color:#6e102044}
+.orn-c{position:absolute;pointer-events:none}
 </style>
 </head>
 <body>
@@ -163,6 +182,83 @@ body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-fami
  <div class="chap"><img src="img/hl/znakomstvo.jpg" alt=""><span>Глава 1 · Знакомство</span></div>
  <div class="title rus" style="top:420px;font-size:92px">Первая буква ваша</div>
  <div class="next" style="top:1530px"><img src="img/hl/raboty.jpg" alt=""><div>Глава 2 ждёт в&nbsp;актуальных<b>«Работы» →</b></div></div>
+</section>
+
+<!-- ГЛАВА 3. КАК ПО МАСЛУ -->
+
+<section class="story ph" id="g3-01" style="--pb:#c5ae9b;--y1:24%;--y2:44%">
+ <img class="photo fadeT" src="img/orig/ya-noutbuk-korgi-svistok-1.jpg" alt="" style="left:20px;top:840px;width:1080px">
+ <div class="band top"></div>
+ <div class="chap"><img src="img/hl/kak-po-maslu.jpg" alt=""><span>Глава 3 · Как по маслу</span></div>
+
+ <div class="title rus" style="top:420px;font-size:96px">Как появляется ваш сайт</div>
+ <div class="sub" style="top:650px;font-size:48px">Четыре шага, и всё <b>как по&nbsp;маслу</b></div>
+ <div class="list" style="top:900px"><div><b>1</b>Рассказ</div><div><b>2</b>Набросок</div><div><b>3</b>Сборка</div><div><b>4</b>Запуск</div></div>
+</section>
+
+<section class="story ph" id="g3-02" style="--pb:#b39883;--y1:24%;--y2:48%">
+ <img class="photo fadeT" src="img/orig/ya-sidit-ochki.png" alt="" style="left:-420px;top:930px;width:1500px">
+ <div class="band top"></div>
+ <div class="chap"><img src="img/hl/kak-po-maslu.jpg" alt=""><span>Глава 3 · Как по маслу</span></div>
+
+ <div class="step"><span>Шаг 1 из 4</span><i class="on"></i><i></i><i></i><i></i></div>
+ <div class="title rus" style="top:470px;font-size:80px">Вы рассказываете о&nbsp;бизнесе</div>
+ <div class="sub" style="top:740px;font-size:46px">Можно голосовыми. <b>Хватит 15&nbsp;минут</b>: что продаёте, кому и&nbsp;где</div>
+</section>
+
+<section class="story ph" id="g3-03" style="--pb:#c4a48f;--y1:26%;--y2:48%">
+ <img class="photo fadeT" src="img/orig/korgi-karandash.jpg" alt="" style="left:0;top:840px;width:1080px">
+ <div class="band top"></div>
+ <div class="chap"><img src="img/hl/kak-po-maslu.jpg" alt=""><span>Глава 3 · Как по маслу</span></div>
+
+ <div class="step"><span>Шаг 2 из 4</span><i class="on"></i><i class="on"></i><i></i><i></i></div>
+ <div class="title rus" style="top:470px;font-size:96px">Набросок за <span style="white-space:nowrap">1–2 дня</span></div>
+ <div class="sub" style="top:700px;font-size:46px">Показываю первый экран вашего сайта и&nbsp;<b>разбор конкурентов</b>: что у&nbsp;них работает, а&nbsp;что нет</div>
+ <div class="bubble" style="left:70px;top:1130px;max-width:360px">Корги уже точит карандаш</div>
+</section>
+
+<section class="story ph" id="g3-04" style="--pb:#cdb09b;--y1:26%;--y2:48%">
+ <img class="photo fadeT" src="img/orig/korgi-chasy.jpg" alt="" style="left:0;top:840px;width:1080px">
+ <div class="band top"></div>
+ <div class="chap"><img src="img/hl/kak-po-maslu.jpg" alt=""><span>Глава 3 · Как по маслу</span></div>
+
+ <div class="step"><span>Шаг 3 из 4</span><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+ <div class="title rus" style="top:470px;font-size:96px">Собираю сайт под&nbsp;ключ</div>
+ <div class="sub" style="top:700px;font-size:46px"><b>Около 8 рабочих дней</b> по договору. Показываю по ходу, на каждом этапе 2&nbsp;круга правок</div>
+ <div class="bubble" style="left:70px;top:1140px;max-width:340px">Корги следит за&nbsp;сроками</div>
+</section>
+
+<section class="story ph" id="g3-05" style="--pb:#c7ae9a;--y1:24%;--y2:44%">
+ <img class="photo fadeT" src="img/orig/ya-derzhu-korgi-2.jpg" alt="" style="left:120px;top:840px;width:1080px">
+ <div class="band top"></div>
+ <div class="chap"><img src="img/hl/kak-po-maslu.jpg" alt=""><span>Глава 3 · Как по маслу</span></div>
+
+ <div class="step"><span>Шаг 4 из 4</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+ <div class="title rus" style="top:470px;font-size:110px">Запуск</div>
+ <div class="sub" style="top:610px;font-size:44px">Подключаю домен. Заявки приходят вам <b>ВКонтакте, в&nbsp;Max или на&nbsp;почту</b></div>
+ <div class="note sub onph" style="top:960px;right:640px;text-align:left;font-size:36px;font-weight:500">Ошибки в&nbsp;первые 30&nbsp;дней исправляю <b>без&nbsp;доплаты</b></div>
+ <div class="note sub onph" style="top:1210px;right:640px;text-align:left;font-size:36px;font-weight:500">Помогу с&nbsp;Яндекс Картами и&nbsp;рекламой в&nbsp;Директе</div>
+</section>
+
+<section class="story ph" id="g3-06" style="--pb:#c4b2a3;--y1:34%;--y2:54%">
+ <img class="photo fadeT" src="img/orig/ya-noutbuk-korgi-sleva.jpg" alt="" style="left:0;top:1100px;width:1080px">
+ <div class="band top"></div>
+ <div class="chap"><img src="img/hl/kak-po-maslu.jpg" alt=""><span>Глава 3 · Как по маслу</span></div>
+
+ <img class="orn-c" src="img/orig/ugolok-krasnyi.png" alt="" style="right:-10px;top:230px;width:260px;transform:scaleX(-1)">
+ <div class="title rus" style="top:420px;font-size:90px;right:240px">Страшно заказывать сайт?</div>
+ <div class="sub" style="top:720px;font-size:44px">Двигайте ползунок честно. Самые частые страхи <b>разберу в&nbsp;сторис</b></div>
+</section>
+
+<section class="story bordo" id="g3-07">
+ <img class="lace" src="img/orig/kruzhevo-ugolok.png" alt="" style="left:-20px;top:-20px;width:430px">
+ <img class="lace" src="img/orig/kruzhevo-ugolok.png" alt="" style="right:-20px;bottom:-20px;width:430px;transform:rotate(180deg)">
+ <div class="chap"><img src="img/hl/kak-po-maslu.jpg" alt=""><span>Глава 3 · Как по маслу</span></div>
+ <img class="lace" src="img/orig/kruzhevo-kokoshnik.png" alt="" style="left:170px;top:430px;width:740px">
+ <div class="rus" style="position:absolute;left:0;right:0;top:870px;text-align:center;font-size:270px;color:#fbf1e7">К</div>
+ <div class="title rus" style="top:1160px;font-size:84px;text-align:center">Третья буква ваша</div>
+ <div class="tiles dark" style="top:1370px;transform:scale(.62);transform-origin:center top"><div class="tile on">Щ</div><div class="tile on">У</div><div class="tile on">К</div><div class="tile">?</div></div>
+ <div class="next" style="top:1520px"><img src="img/hl/molva.jpg" alt=""><div>Осталась одна. Глава 4 ждёт в&nbsp;<b>«Молве» →</b></div></div>
 </section>
 
 </body>
