@@ -11,6 +11,8 @@ pages = [p for p in ('index.html', 'politika.html', 'soglasie.html') if os.path.
 extra = ['send.php', 'tg-id.php', 'max-id.php', '.htaccess', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'favicon-48.png',
          'favicon-512.png', 'apple-touch-icon.png', 'og-glavnyi.jpg', 'data/.htaccess', 'fonts/fonts.css']
 files = set(pages) | {f for f in extra if os.path.exists(os.path.join(src, f))}
+import glob
+files |= {os.path.basename(f) for f in glob.glob(os.path.join(src, 'yandex_*.html')) + glob.glob(os.path.join(src, 'google*.html'))}  # файлы подтверждения Вебмастера
 ref = re.compile(r'''(?:src|href|data-img)=["']([^"'#?]+)|url\(["']?([^"')#?]+)|['"]((?:img|fonts)/[^'"]+?\.(?:jpe?g|png|webp|woff2))['"]''')
 for p in list(files):
     if not p.endswith(('.html', '.css')): continue
