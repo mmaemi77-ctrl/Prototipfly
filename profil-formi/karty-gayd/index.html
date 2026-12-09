@@ -3,59 +3,75 @@
 <head>
 <meta charset="utf-8">
 <title>Карточка в Яндекс Картах</title>
-<meta name="claude:search" content="Пошаговый гайд для владельцев небольшого бизнеса: как за один вечер заполнить карточку компании в Яндекс Картах по правилам Яндекс Бизнеса. Десять шагов с примерами «так нельзя / так можно», шаблонами просьбы об отзыве и ответов, чек-листом с отметками. Кремовая страница с бордовой вышитой каймой, фото автора с корги.">
+<meta name="claude:search" content="Пошаговый гайд-квест для владельцев небольшого бизнеса: как за один вечер заполнить карточку компании в Яндекс Картах по правилам Яндекс Бизнеса. Десять шагов с примерами «так нельзя / так можно» и шаблонами ответов; за каждый сделанный шаг читатель кормит корги угощением на скатерти, за десятый корги получает каравай. Бордовая обложка с кружевом и жемчугом, кремовые страницы с голубым кружевом и вышивкой крестиком.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: тёплый наставник: по шагам, с цифрами из справки Яндекса и одной шуткой про корги.
-   IDEA: тетрадь-самобранка: кремовая бумага, вышитая кайма, красный уголок, как в сторис FOR.MI.
-   PICTURE: фото Анастасии с корги в арке-кокошнике и схема карточки «было / стало».
-   COLOUR AND TYPE: крем, бордо, красный акцент; ночью тёмная вишня. Ruslan Display + Jost.
-   LAYOUT: обложка, затем оглавление (на телефоне лентой, на ноутбуке слева) и 10 шагов, чек-лист, бордовый финал. */
+/* VOICE: тёплый наставник: по шагам, с цифрами из справки Яндекса, с корги, которого кормят за каждый шаг.
+   IDEA: скатерть-самобранка: бордовая обложка с кружевом и жемчугом, кремовые страницы, скатерть с угощениями.
+   PICTURE: фото Анастасии в жемчужной арке под кружевным кокошником; полоса-скатерть, по которой идёт корги.
+   COLOUR AND TYPE: крем, бордо, красный, серо-голубой наличник и пыльно-голубое кружево. Ruslan Display + Jost.
+   LAYOUT: бордовая обложка, кремовые шаги без рамок, разделённые вышивкой крестиком, бордовый финал со скатертью. */
 :root{color-scheme:light dark;
- --bg:light-dark(#f4e2d3,#1b0d10);--paper:light-dark(#fbf1e7,#29151a);--ink:light-dark(#3a2420,#f3e3d6);
- --soft:light-dark(#7a5f57,#c8aca2);--bur:light-dark(#6e1020,#f2b8ae);--red:light-dark(#a8142a,#ff6f7d);
- --line:light-dark(#e3c7b6,#4b2a30);--no:light-dark(#f6dcd8,#3a1a20);--yes:light-dark(#e6efdf,#1d2a1f);--yesInk:light-dark(#2f5a2a,#a9d6a0)}
+ --bg:light-dark(#f3e7dc,#1b0d10);--ink:light-dark(#3a2420,#f3e3d6);--soft:light-dark(#7a5f57,#c8aca2);
+ --bur:light-dark(#6e1020,#f2b8ae);--red:light-dark(#a8142a,#ff6f7d);--slate:light-dark(#4d6273,#a9bccd);
+ --sky:light-dark(#dde6ee,#1e2a33);--rose:light-dark(#f5dcd6,#3a1a20);--line:light-dark(#e1cbbb,#4b2a30);
+ --card:light-dark(#fff,#24161b);--cloth:light-dark(#fbf5ee,#2a1a1f);
+ --stitch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='12'%3E%3Cpath d='M15 1.5l5 4.5-5 4.5-5-4.5z' fill='none' stroke='%23a8142a' stroke-width='1.6'/%3E%3Ccircle cx='15' cy='6' r='1.6' fill='%23a8142a'/%3E%3Cpath d='M0 6h7M23 6h7' stroke='%23a8142a' stroke-width='1.6'/%3E%3C/svg%3E");
+ --cross:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cg fill='%235d7487'%3E%3Crect x='20.4' y='.4' width='3.2' height='3.2'/%3E%3Crect x='16.4' y='4.4' width='3.2' height='3.2'/%3E%3Crect x='24.4' y='4.4' width='3.2' height='3.2'/%3E%3Crect x='12.4' y='8.4' width='3.2' height='3.2'/%3E%3Crect x='28.4' y='8.4' width='3.2' height='3.2'/%3E%3Crect x='16.4' y='12.4' width='3.2' height='3.2'/%3E%3Crect x='24.4' y='12.4' width='3.2' height='3.2'/%3E%3Crect x='20.4' y='16.4' width='3.2' height='3.2'/%3E%3Crect x='.4' y='8.4' width='3.2' height='3.2'/%3E%3Crect x='4.4' y='8.4' width='3.2' height='3.2'/%3E%3Crect x='36.4' y='8.4' width='3.2' height='3.2'/%3E%3C/g%3E%3Crect x='20.4' y='8.4' width='3.2' height='3.2' fill='%23a8142a'/%3E%3C/svg%3E")}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
 h1,h2,.rus{font-family:"Ruslan Display",Georgia,serif;font-weight:400;color:var(--bur);line-height:1.08;text-wrap:balance;margin:0}
 h1{font-size:clamp(34px,6.4vw,60px)}h2{font-size:clamp(26px,3.6vw,36px)}
-h3{font:600 17px/1.3 Jost,sans-serif;margin:22px 0 8px;color:var(--bur)}
+h3{font:600 17px/1.3 Jost,sans-serif;margin:22px 0 8px;color:var(--slate)}
 p{margin:0 0 12px}a{color:var(--red)}
-.band{height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='62' height='40'%3E%3Cpath d='M31 5l13 15-13 15-13-15z' fill='none' stroke='%23a8142a' stroke-width='3.4'/%3E%3Ccircle cx='31' cy='20' r='4.3' fill='%23a8142a'/%3E%3Cpath d='M0 20h15M47 20h15' stroke='%23a8142a' stroke-width='3.4'/%3E%3Ccircle cx='3' cy='7' r='2.2' fill='%23b8475a'/%3E%3Ccircle cx='3' cy='33' r='2.2' fill='%23b8475a'/%3E%3C/svg%3E") repeat-x center;opacity:.85}
-.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px);position:relative}
+.xs{height:20px;background:var(--cross) repeat-x center/40px 20px;margin:40px 0}
+.pearls{height:10px;background:radial-gradient(circle at 7px 5px,#f6eadc 3.3px,#0000 3.8px) 0 0/14px 10px repeat-x;margin:22px 0;opacity:.9}
+.tr{width:26px;height:26px;flex:none}
 /* обложка */
-.hero{position:relative;padding-top:22px;padding-bottom:44px;overflow:hidden}
-.orn{position:absolute;top:-18px;right:-30px;width:min(34vw,300px);transform:scaleX(-1);pointer-events:none;opacity:.95}
-.top{font:600 15px/1.3 Jost,sans-serif;color:var(--red);margin-bottom:18px;position:relative}
-.hero h1{max-width:13em;position:relative}
-.hg{display:grid;gap:28px;margin-top:26px}
-.pic{position:relative;max-width:460px;width:100%;justify-self:center}
-.arch{border-radius:48% 48% 22px 22px/34% 34% 22px 22px;overflow:hidden;box-shadow:0 0 0 6px var(--paper),0 0 0 9px var(--red),0 30px 50px -22px #3a0a12aa;aspect-ratio:1/1;background:#d9c7b9}
-.arch img{display:block;width:100%;height:100%;object-fit:cover}
-.pill{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);white-space:nowrap;background:var(--bur);color:var(--bg);font:600 14px/1 Jost,sans-serif;padding:11px 18px;border-radius:99px}
+.hero{position:relative;overflow:hidden;color:#fbf1e7;background:radial-gradient(120% 80% at 50% 0,#8c1b30 0,#6e1020 45%,#4a0912 100%);padding:clamp(64px,10vw,96px) 0 86px}
+.lc{position:absolute;top:0;width:min(36vw,300px);opacity:.6;pointer-events:none}
+.lc.l{left:0}.lc.r{right:0;transform:scaleX(-1)}
+.top{font:600 15px/1.3 Jost,sans-serif;color:#f3b9b0;text-align:center;margin-bottom:14px}
+.hero h1{color:#fbf1e7;text-align:center;max-width:13em;margin:0 auto}
+.hg{display:grid;gap:34px;margin-top:30px;align-items:center}
+.pic{position:relative;width:min(100%,400px);margin:0 auto;padding-top:34px}
+.halo{position:absolute;left:50%;top:-6px;width:124%;transform:translateX(-50%);opacity:.55;pointer-events:none}
+.pic svg{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 26px 30px #2a040acc)}
+.pill{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);white-space:nowrap;background:#fbf1e7;color:#6e1020;font:600 14.5px/1 Jost,sans-serif;padding:11px 18px;border-radius:99px}
 .lead{font-size:clamp(18px,2.2vw,21px);line-height:1.5}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
-.chip{border:2px solid var(--bur);color:var(--bur);border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px;white-space:nowrap}
-.who{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--soft);border-top:1px dashed var(--line);padding-top:14px}
-.gift{margin-top:18px;background:var(--paper);border:2px dashed color-mix(in srgb,var(--red) 55%,transparent);border-radius:20px;padding:16px 18px}
-.gift .rus{font-size:20px;color:var(--red);margin-bottom:6px}
-/* оглавление и шаги */
-.main{display:grid;gap:10px;padding-bottom:30px}
-.toc{display:flex;gap:8px;overflow-x:auto;padding:10px 0 14px;scrollbar-width:thin}
-.toc a{flex:none;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:15px;min-height:40px;display:flex;align-items:center;gap:8px}
-.toc a b{font-family:"Ruslan Display",serif;font-weight:400;color:var(--red)}
-.toc a.ok{border-color:var(--yesInk)}.toc a.ok b{color:var(--yesInk)}
-.toc a.ok::after{content:"";width:12px;height:7px;border:solid var(--yesInk);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translateY(-2px)}
-.tocp{display:none}
-.sec{background:var(--paper);border-radius:26px;padding:clamp(20px,3.4vw,36px);margin-bottom:18px;box-shadow:0 1px 0 var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-weight:600;color:#f3b9b0;margin:6px 0 18px}
+.meta span{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.meta span+span::before{content:"";width:7px;height:7px;background:#f3b9b0;transform:rotate(45deg)}
+.game{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 0}
+.who{font-size:15.5px;color:#ecc9c0}
+.hero .rus{color:#fbf1e7;font-size:20px;margin-bottom:6px}
+.edge{position:absolute;left:0;right:0;bottom:-1px;height:26px;background:var(--bg);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='26'%3E%3Cpath fill-rule='evenodd' d='M0 26V13a10 10 0 0 1 20 0a10 10 0 0 1 20 0V26Z M7 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z M27 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z M18.2 19.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0Z'/%3E%3C/svg%3E") repeat-x left bottom/40px 26px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='26'%3E%3Cpath fill-rule='evenodd' d='M0 26V13a10 10 0 0 1 20 0a10 10 0 0 1 20 0V26Z M7 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z M27 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z M18.2 19.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0Z'/%3E%3C/svg%3E") repeat-x left bottom/40px 26px}
+/* кремовые страницы */
+.lz{position:absolute;width:min(40vw,280px);opacity:.42;pointer-events:none;z-index:0}
+.lz.r{right:calc(-1 * max(5vw,18px));transform:scaleX(-1)}.lz.l{left:calc(-1 * max(5vw,18px));transform:scaleY(-1)}
+.z{position:relative;z-index:1}
+section{position:relative}
 .why-q{font-size:19px;line-height:1.5;border-left:4px solid var(--red);padding:2px 0 2px 16px;margin:16px 0;font-style:italic}
 .why-q cite{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-top:6px}
-.sh{display:flex;gap:14px;align-items:center;margin-bottom:14px}
-.num{flex:none;width:54px;height:54px;display:grid;place-items:center;background:var(--bur);color:var(--bg);font:400 24px/1 "Ruslan Display",serif;transform:rotate(45deg);border-radius:10px}
+.prep{display:grid;gap:12px;margin:16px 0 0;padding:0;list-style:none}
+.prep li{position:relative;padding-left:36px}
+.prep li::before{content:"";position:absolute;left:4px;top:.35em;width:15px;height:15px;border:3px solid var(--slate);transform:rotate(45deg)}
+.main{display:grid;gap:10px}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:thin}
+.toc a{flex:none;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--slate) 10%,transparent);border-radius:99px;padding:8px 14px;font-size:15px;min-height:40px;display:flex;align-items:center;gap:8px}
+.toc a b{font-family:"Ruslan Display",serif;font-weight:400;color:var(--red)}
+.toc a.ok{color:var(--slate)}.toc a.ok b{color:var(--slate)}
+.toc a.ok::after{content:"";width:12px;height:7px;border:solid var(--slate);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translateY(-2px)}
+.tocp{display:none}
+.step{padding:8px 0 6px}
+.step+.step{background:var(--cross) repeat-x center top/40px 20px;padding-top:66px;margin-top:40px}
+.sh{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.num{flex:none;width:52px;height:52px;display:grid;place-items:center;background:var(--bur);color:var(--bg);font:400 23px/1 "Ruslan Display",serif;transform:rotate(45deg);border-radius:9px}
 .num span{transform:rotate(-45deg)}
 .lbl{font-size:14px;color:var(--soft);margin:0 0 2px}
 .tg{font-weight:600;color:var(--bur)}
@@ -63,29 +79,30 @@ ul.how{margin:0;padding:0;list-style:none;display:grid;gap:9px}
 ul.how li{position:relative;padding-left:26px}
 ul.how li::before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;background:var(--red);transform:rotate(45deg)}
 .ex{display:grid;gap:10px;margin:18px 0}
-.ex>div{border-radius:16px;padding:12px 16px}
-.no{background:var(--no)}.yes{background:var(--yes)}
+.ex>div{border-radius:14px;padding:12px 16px}
+.no{background:var(--rose)}.yes{background:var(--sky)}
 .ex small{display:block;font-weight:600;font-size:13.5px;margin-bottom:4px}
-.no small{color:var(--red)}.yes small{color:var(--yesInk)}
+.no small{color:var(--red)}.yes small{color:var(--slate)}
 .ex ul{margin:0;padding-left:18px}
-.err{background:color-mix(in srgb,var(--red) 9%,transparent);border-radius:16px;padding:12px 16px;margin:16px 0 4px}
-.done{display:flex;align-items:center;gap:12px;margin-top:18px;min-height:44px;cursor:pointer;font-weight:600;color:var(--bur)}
-input[type=checkbox]{appearance:none;flex:none;width:28px;height:28px;border:3px solid var(--bur);border-radius:8px;background:var(--bg);display:grid;place-items:center;cursor:pointer;margin:0}
-input[type=checkbox]:checked{background:var(--bur)}
-input[type=checkbox]:checked::after{content:"";width:12px;height:7px;border:solid var(--bg);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
-input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.err{position:relative;padding-left:30px;margin:16px 0 4px}
+.err::before{content:"!";position:absolute;left:0;top:.15em;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font:700 13px/20px Jost,sans-serif;text-align:center}
 .side{float:right;width:min(38%,190px);margin:0 0 10px 16px;text-align:center;font-size:13.5px;color:var(--soft)}
-.side img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 5px var(--paper),0 0 0 8px var(--red);margin-bottom:8px}
-/* шаблоны */
-.tpl{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
-.tpl small{display:block;font-size:13.5px;color:var(--soft);margin-bottom:4px}
+.side img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 18px 30px -16px #3a0a1288;margin-bottom:8px}
+.tpl{border-left:3px dashed var(--slate);padding:4px 0 4px 16px;margin:16px 0}
+.tpl small{display:block;font-size:13.5px;color:var(--slate);font-weight:600;margin-bottom:4px}
 .tpl p{margin:0 0 10px}
 .ph{background:color-mix(in srgb,var(--red) 16%,transparent);border-radius:5px;padding:0 2px}
-button{font:600 15px/1 Jost,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--bur);background:transparent;color:var(--bur);cursor:pointer}
+button{font:600 15px/1.2 Jost,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--bur);background:transparent;color:var(--bur);cursor:pointer}
 button:hover{background:var(--bur);color:var(--bg)}
+input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.eat{display:flex;align-items:center;gap:12px;margin-top:22px;padding:8px 20px 8px 10px;text-align:left;background:var(--bur);color:var(--bg);border-color:var(--bur);min-height:56px}
+.eat svg{width:38px;height:38px;flex:none;background:var(--cloth);border-radius:50%;padding:4px}
+.eat .b{display:none}
+.eat[aria-pressed=true]{background:transparent;color:var(--slate);border-color:var(--slate)}
+.eat[aria-pressed=true] .a{display:none}.eat[aria-pressed=true] .b{display:inline}
 /* схема карточки */
-.cmp{display:grid;gap:16px;margin:20px 0 6px;align-items:start}
-.card{position:relative;background:light-dark(#fff,#20161a);color:light-dark(#1f1a1a,#efe6e2);border-radius:18px;padding:16px;box-shadow:0 14px 34px -18px #3a0a1288;font-size:14.5px;line-height:1.4}
+.cmp{display:grid;gap:18px;margin:22px 0 6px;align-items:start}
+.card{position:relative;background:var(--card);color:light-dark(#1f1a1a,#efe6e2);border-radius:18px;padding:16px;box-shadow:0 14px 34px -18px #3a0a1288;font-size:14.5px;line-height:1.4}
 .card .tag{position:absolute;top:-12px;left:16px;font:600 13px/1 Jost,sans-serif;padding:6px 12px;border-radius:99px;background:var(--red);color:#fff}
 .was{filter:grayscale(.85);opacity:.85}.was .tag{background:#7a6f6d}
 .ch{display:flex;gap:10px;align-items:center;margin:6px 0 10px}
@@ -97,7 +114,7 @@ button:hover{background:var(--bur);color:var(--bg)}
 .rt{display:flex;gap:8px;align-items:center;margin-bottom:10px}.rt i{color:#f2a900;font-style:normal;letter-spacing:1px}
 .ph3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
 .ph3 span{aspect-ratio:4/3;border-radius:8px;display:flex;align-items:flex-end;padding:5px 7px;color:#fff;font-size:12px;font-weight:600}
-.p1{background:linear-gradient(160deg,#8a6a5c,#3b2924)}.p2{background:linear-gradient(160deg,#e9c4b4,#a2675a)}.p3{background:linear-gradient(160deg,#d34a5a,#6e1020)}
+.p1{background:linear-gradient(160deg,#7b8c9b,#3d4c58)}.p2{background:linear-gradient(160deg,#e9c4b4,#a2675a)}.p3{background:linear-gradient(160deg,#d34a5a,#6e1020)}
 .pr{display:flex;justify-content:space-between;gap:10px;border-top:1px solid light-dark(#eee,#3a2c30);padding:7px 0}
 .pr b{white-space:nowrap}
 .bt{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
@@ -106,111 +123,172 @@ button:hover{background:var(--bur);color:var(--bg)}
 .empty{border:2px dashed #cfc9c7;border-radius:10px;padding:18px;text-align:center;color:#8d8583;margin-bottom:10px}
 .miss{margin:0;padding-left:18px;color:#8d8583}
 .cap{font-size:13.5px;color:var(--soft);text-align:center}
-.prep{display:grid;gap:12px;margin-top:14px;padding:0;list-style:none}
-.prep li{background:var(--bg);border-radius:16px;padding:14px 16px 14px 56px;position:relative}
-.prep li::before{content:"";position:absolute;left:18px;top:18px;width:20px;height:20px;border:3px solid var(--red);border-radius:5px;transform:rotate(45deg)}
-/* чек-лист */
-.bar{height:12px;border-radius:99px;background:var(--bg);overflow:hidden;margin:12px 0 16px;border:1px solid var(--line)}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--bur));transition:width .4s ease}
-.cl{display:grid;gap:4px}
-.cl label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
-.fin{background:var(--yes);color:var(--yesInk);border-radius:16px;padding:12px 16px;margin-top:12px;font-weight:600}
 /* финал */
-.cta{position:relative;overflow:hidden;background:radial-gradient(120% 120% at 20% 10%,#8a1a2e,#6e1020 55%,#45080f);color:#fbf1e7;border-radius:30px;padding:clamp(24px,4vw,44px);margin:26px 0}
-.cta h2{color:#fff}
-.cta .lace{position:absolute;right:-40px;bottom:-40px;width:min(46vw,300px);opacity:.28;pointer-events:none;transform:rotate(180deg)}
-.cg{display:grid;gap:22px;position:relative}
-.cta .kor{width:min(100%,260px);aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 6px #6e1020,0 0 0 10px #fbf1e7;justify-self:center}
-.go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;background:#fbf1e7;color:#6e1020;font-weight:700;font-size:17px;text-decoration:none;margin:8px 0 6px}
-.go:hover{background:#fff}
+.fb{position:relative;overflow:hidden;margin-top:56px;color:#fbf1e7;background:radial-gradient(120% 70% at 50% 0,#8c1b30,#6e1020 50%,#45080f);padding:clamp(70px,10vw,100px) 0 30px}
+.fb .edge{top:-1px;bottom:auto;transform:scaleY(-1)}
+.fb h2{color:#fbf1e7}.fb a{color:#fbf1e7}
+.fb .lc{opacity:.5;top:20px}
+.fb .lc.bl{top:auto;bottom:0;transform:scaleY(-1)}.fb .lc.br{top:auto;bottom:0;right:0;left:auto;transform:scale(-1,-1)}
+.cloth{position:relative;background:#fbf5ee;border-radius:8px;padding:30px 10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 4px;margin:20px 0;box-shadow:0 22px 34px -20px #000c}
+.cloth::before,.cloth::after{content:"";position:absolute;left:10px;right:10px;height:12px;background:var(--stitch) repeat-x center/30px 12px}
+.cloth::before{top:8px}.cloth::after{bottom:8px}
+.cloth a{display:grid;justify-items:center;gap:2px;font-size:12.5px;color:#7a5f57 !important;text-decoration:none;text-align:center}
+.cloth svg{width:46px;height:46px}
+.lock svg{filter:grayscale(1);opacity:.3;transition:filter .3s,opacity .3s}
+.lock.ok svg{filter:none;opacity:1}
+.cl{display:grid;gap:2px}
+.cl label{display:flex;gap:12px;align-items:center;min-height:46px;cursor:pointer}
+.cl svg{width:30px;height:30px;flex:none}
+input[type=checkbox]{appearance:none;flex:none;width:28px;height:28px;border:3px solid #fbf1e7;border-radius:8px;background:transparent;display:grid;place-items:center;cursor:pointer;margin:0 0 0 auto}
+input[type=checkbox]:checked{background:#fbf1e7}
+input[type=checkbox]:checked::after{content:"";width:12px;height:7px;border:solid #6e1020;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+.fin{display:grid;gap:18px;align-items:center;background:#fbf1e7;color:#3a2420;border-radius:22px;padding:18px;margin:18px 0}
+.fin[hidden]{display:none}
+.fin img{width:100%;max-width:240px;aspect-ratio:1;object-fit:cover;border-radius:50%;justify-self:center}
+.fin .rus{color:#6e1020;font-size:24px;margin-bottom:8px}
+.fin a.go{background:#6e1020;color:#fbf1e7 !important}
+.fin .hand{color:#7a5f57}
+.fb button{border-color:#fbf1e7;color:#fbf1e7}.fb button:hover{background:#fbf1e7;color:#6e1020}
+.cg{display:grid;gap:26px;position:relative}
+.kw{position:relative;width:min(100%,280px);justify-self:center;padding-top:30px}
+.kw .halo{width:130%;top:0;opacity:.5}
+.kw img.kor{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;background:#fbf1e7;color:#6e1020 !important;font-weight:700;font-size:17px;text-decoration:none;margin:8px 0 6px;text-align:center}
 .hand{font-size:15px;opacity:.85}
-.sec2{margin-top:22px;border-top:1px dashed #fbf1e766;padding-top:18px}
-.sec2 .rus{color:#fff;font-size:22px;margin-bottom:8px}
-footer{font-size:14px;color:var(--soft);padding:10px 0 40px}
-@media(min-width:720px){.ex,.cmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cmp figcaption{grid-column:1/-1}.cg{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}}
+.fb .rus{color:#fbf1e7;font-size:22px;margin-bottom:8px}
+footer{font-size:14px;color:#ecc9c0;padding-top:10px}
+/* скатерть внизу экрана */
+.feed{position:fixed;left:0;right:0;bottom:0;z-index:20;transform:translateY(calc(100% + 70px));transition:transform .35s ease}
+.feed.on{transform:none}
+.fw{position:relative;max-width:760px;margin:0 auto;background:var(--cloth);padding:14px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;box-shadow:0 -12px 30px -14px #3a0a1288;border-radius:18px 18px 0 0}
+.fw::before{content:"";position:absolute;left:14px;right:14px;top:4px;height:10px;background:var(--stitch) repeat-x center/24px 10px;opacity:.8}
+.track{flex:1;position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));height:38px;align-items:end}
+.track a{display:grid;place-items:center;height:34px}
+.track svg{width:28px;height:28px}
+.track a:last-child svg{width:36px;height:36px}
+.dog{position:absolute;bottom:34px;left:5%;width:42px;height:42px;border-radius:50%;overflow:hidden;transform:translateX(-50%);box-shadow:0 0 0 3px var(--cloth),0 8px 14px -6px #3a0a12aa;transition:left .7s cubic-bezier(.3,1.4,.5,1)}
+.dog img{width:100%;height:100%;display:block}
+.ctr{font:400 18px/1 "Ruslan Display",serif;color:var(--bur);white-space:nowrap}
+.say{position:absolute;bottom:calc(100% + 40px);left:50%;transform:translate(-50%,8px);max-width:min(290px,88vw);width:max-content;background:#6e1020;color:#fbf1e7;font:500 15px/1.35 Jost,sans-serif;padding:9px 14px;border-radius:14px;margin:0;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.say::after{content:"";position:absolute;top:100%;left:calc(50% + var(--tx,0px));margin-left:-7px;border:7px solid transparent;border-top-color:#6e1020}
+.say.show{opacity:1;transform:translate(-50%,0)}
+@keyframes pop{0%{transform:scale(1.7)}100%{transform:scale(1)}}
+.pop svg{animation:pop .45s ease}
+@media(min-width:640px){.cloth{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media(min-width:720px){.ex,.cmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cmp figcaption{grid-column:1/-1}.cg{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}.fin{grid-template-columns:200px minmax(0,1fr)}}
 @media(min-width:900px){
- .hg{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:56px}
- .main{grid-template-columns:230px minmax(0,1fr);gap:30px;align-items:start}
+ .hg{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px}
+ .main{grid-template-columns:220px minmax(0,1fr);gap:34px;align-items:start}
  .toc{position:sticky;top:20px;flex-direction:column;overflow:visible;padding:0}
- .toc a{background:transparent;border:0;border-radius:12px;padding:6px 10px;min-height:38px}
- .toc a:hover{background:var(--paper)}
- .tocp{display:block;font-size:14px;color:var(--soft);padding:0 10px 6px}
- .tocp .bar{margin:6px 0 0}
+ .toc a{background:transparent;border-radius:12px;padding:6px 10px;min-height:38px}
+ .toc a:hover{background:color-mix(in srgb,var(--slate) 10%,transparent)}
+ .tocp{display:block;font-size:14px;color:var(--soft);padding:0 10px 8px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dog,.feed,.say{transition:none}.pop svg{animation:none}}
 </style>
 </head>
 <body>
-<div class="band"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="t1" viewBox="0 0 48 48"><ellipse cx="24" cy="41" rx="15" ry="3.5" fill="#3a0a12" opacity=".14"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="#b0632a" stroke-width="11"/><circle cx="24" cy="23.4" r="12.5" fill="none" stroke="#dc9a4f" stroke-width="7.5"/><path d="M14.4 18a11 11 0 0 1 8.6-5.9" fill="none" stroke="#f6d39a" stroke-width="2.6" stroke-linecap="round"/><g fill="#3a2420"><circle cx="30" cy="13.5" r=".9"/><circle cx="34.6" cy="20" r=".9"/><circle cx="33" cy="31" r=".9"/><circle cx="17" cy="33" r=".9"/><circle cx="12.6" cy="26" r=".9"/></g></symbol>
+ <symbol id="t2" viewBox="0 0 48 48"><ellipse cx="24" cy="42" rx="15" ry="3.5" fill="#3a0a12" opacity=".14"/><path d="M24 8c9 0 17 7 17 16.5S33 41 24 41 7 34 7 24.5 15 8 24 8z" fill="#7e4420"/><path d="M24 7c9 0 17 7 17 16S33 39 24 39 7 32 7 23 15 7 24 7z" fill="#a9622f"/><path d="M24 13c6 0 11 4.5 11 10S30 33 24 33s-11-4.5-11-10S18 13 24 13z" fill="none" stroke="#fff4e6" stroke-width="1.8" stroke-dasharray="2.6 2"/><path d="M24 17.5l5 5.5-5 5.5-5-5.5z" fill="#a8142a"/><circle cx="24" cy="23" r="1.6" fill="#fff4e6"/></symbol>
+ <symbol id="t3" viewBox="0 0 48 48"><ellipse cx="24" cy="41" rx="17" ry="3.5" fill="#3a0a12" opacity=".14"/><ellipse cx="24" cy="34" rx="18" ry="6" fill="#bf7a2e"/><ellipse cx="24" cy="31" rx="18" ry="6" fill="#e2a855"/><ellipse cx="24" cy="27.5" rx="18" ry="6" fill="#c98434"/><ellipse cx="24" cy="24.5" rx="18" ry="6" fill="#efc072"/><g fill="#d39443"><circle cx="15" cy="24" r="1.3"/><circle cx="31" cy="26" r="1.1"/><circle cx="27" cy="21.5" r=".9"/></g><path d="M19 19.5l6.5-2.4 5.5 2.6-6.5 2.4z" fill="#ffe7a1"/><path d="M19 19.5v2l6 2.3 6-2.3v-1.8l-6 2.4z" fill="#f2cf73"/></symbol>
+ <symbol id="t4" viewBox="0 0 48 48"><ellipse cx="24" cy="42" rx="13" ry="3.5" fill="#3a0a12" opacity=".14"/><path d="M24 15c-3-3-12-3-14 5-2 9 4 19 10 19 2 0 3-1 4-1s2 1 4 1c6 0 12-10 10-19-2-8-11-8-14-5z" fill="#c8283a"/><path d="M14 21c1-3 4-4.5 6.5-4" stroke="#f4a7ae" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M24 15c0-4 1-7 3-9" stroke="#6b4426" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M26 10c3-4 8-4 10-2-2 4-7 5-10 2z" fill="#6f7d4a"/></symbol>
+ <symbol id="t5" viewBox="0 0 48 48"><ellipse cx="24" cy="40" rx="17" ry="3.5" fill="#3a0a12" opacity=".14"/><path d="M6 33c0-11 8-19 18-19s18 8 18 19c-4 3-11 5-18 5S10 36 6 33z" fill="#c07a35"/><path d="M7 31c0-10 8-17 17-17s17 7 17 17c-4 2.6-10 4-17 4S11 33.6 7 31z" fill="#dc9a4f"/><path d="M11 24l3-3 3 2 3-3.4 3 2.5 3-3.4 3 2.5 3-3 3 2.4 3-2.2" fill="none" stroke="#a5622a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 29c2-3 5-5 8-5.6" stroke="#f6d39a" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="t6" viewBox="0 0 48 48"><ellipse cx="22" cy="42" rx="13" ry="3" fill="#3a0a12" opacity=".14"/><path d="M31 14c-3-1-6 0-8 2L9 38c-1 2 1 3.5 3 2.4l20-15c2-2 3-5 2-8z" fill="#e0762a"/><path d="M17 29l3 1M22 23l3 1.5M13 34l2.6.6M26 19l2.6 1.2" stroke="#b5541a" stroke-width="1.5" stroke-linecap="round"/><path d="M21 19c2-2 5-3 7-3" stroke="#f6b37c" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M31 15c1-5 4-8 7-8-1 4-3 7-7 8zM32.5 16.5c4-2 8-1 10 1-3 2-7 2-10-1z" fill="#6f7d4a"/></symbol>
+ <symbol id="t7" viewBox="0 0 48 48"><ellipse cx="24" cy="40" rx="15" ry="3" fill="#3a0a12" opacity=".14"/><path d="M15 24l-9-7.5v15zM33 24l9-7.5v15z" fill="#8f0f22"/><ellipse cx="24" cy="24" rx="10.5" ry="8.5" fill="#c8283a"/><path d="M19.5 17l-2 14M24 15.5v17M28.5 17l2 14" stroke="#fff4e6" stroke-width="1.8" opacity=".9"/><path d="M17 21a7.5 5.5 0 0 1 5-3.6" stroke="#ff9aa5" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="t8" viewBox="0 0 48 48"><ellipse cx="24" cy="40" rx="16" ry="3" fill="#3a0a12" opacity=".14"/><g transform="rotate(-18 24 24)"><g fill="#d9c3a6" transform="translate(0 1.8)"><rect x="12" y="20" width="24" height="8"/><circle cx="11" cy="19" r="5.5"/><circle cx="11" cy="29" r="5.5"/><circle cx="37" cy="19" r="5.5"/><circle cx="37" cy="29" r="5.5"/></g><g fill="#fbf3e6"><rect x="12" y="20" width="24" height="8"/><circle cx="11" cy="19" r="5.5"/><circle cx="11" cy="29" r="5.5"/><circle cx="37" cy="19" r="5.5"/><circle cx="37" cy="29" r="5.5"/></g><path d="M15 22.5h16" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g></symbol>
+ <symbol id="t9" viewBox="0 0 48 48"><ellipse cx="24" cy="44" rx="7" ry="2" fill="#3a0a12" opacity=".14"/><path d="M24 30v14" stroke="#d9c3a6" stroke-width="2.8" stroke-linecap="round"/><circle cx="24" cy="18" r="13" fill="#a8142a"/><path d="M24 15a3 3 0 1 1-3 3 6 6 0 0 1 6-6 9 9 0 0 1 9 9" fill="none" stroke="#fff4e6" stroke-width="2.4" stroke-linecap="round"/><path d="M14.5 14a10 10 0 0 1 5-5" stroke="#ff8a96" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="t10" viewBox="0 0 48 48"><ellipse cx="24" cy="41" rx="21" ry="4" fill="#3a0a12" opacity=".16"/><path d="M3 32c0-11 9.5-19.5 21-19.5S45 21 45 32c0 4-9.5 7-21 7S3 36 3 32z" fill="#a85a24"/><path d="M5 31c0-10 8.5-17.5 19-17.5S43 21 43 31" fill="#d68a40"/><g fill="#eaa95a"><ellipse cx="8" cy="33" rx="3.4" ry="2.4"/><ellipse cx="14" cy="35" rx="3.4" ry="2.4"/><ellipse cx="20.5" cy="36" rx="3.4" ry="2.4"/><ellipse cx="27.5" cy="36" rx="3.4" ry="2.4"/><ellipse cx="34" cy="35" rx="3.4" ry="2.4"/><ellipse cx="40" cy="33" rx="3.4" ry="2.4"/></g><path d="M13 25l2.4-2.4 2.4 2.4-2.4 2.4zM30.2 25l2.4-2.4 2.4 2.4-2.4 2.4z" fill="#f3c27a"/><path d="M9 26c2-5 7-9 12-10" stroke="#f3c27a" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M20.5 10h7l-1.3 5h-4.4z" fill="#fff4e6"/><ellipse cx="24" cy="10" rx="4" ry="1.5" fill="#fff"/></symbol>
+</svg>
 
-<header class="hero wrap">
- <img class="orn" src="img/ugolok.webp" alt="">
- <p class="top">FOR.MI · гайд-подарок за слово ЩУКА</p>
- <h1>Карточка в Яндекс Картах за один вечер</h1>
- <div class="hg">
-  <div class="pic">
-   <div class="arch"><img src="img/avtor.jpg" alt="Анастасия в кокошнике и корги в солнечных очках"></div>
-   <span class="pill">Корги проверяет каждый шаг</span>
-  </div>
-  <div>
-   <p class="lead">Десять настроек, после которых карточку чаще показывают в поиске и по ней чаще звонят. Каждое правило я сверила со справкой Яндекс Бизнеса 9 декабря 2026 года.</p>
-   <div class="chips"><span class="chip">10 шагов</span><span class="chip">8 минут на чтение</span><span class="chip">2–3 часа на всё</span></div>
-   <div class="who"><p>Анастасия, FOR.MI. Делаю сайты и карточки на Картах для мастеров, магазинов и сервисов. Корги отвечает за приёмку: без его лапы шаг не засчитан.</p></div>
-   <div class="gift">
+<header class="hero" id="hero">
+ <img class="lc l" src="img/kruzhevo.webp" alt=""><img class="lc r" src="img/kruzhevo.webp" alt="">
+ <div class="wrap">
+  <p class="top">FOR.MI · гайд-подарок за слово ЩУКА</p>
+  <h1>Карточка в Яндекс Картах за один вечер</h1>
+  <div class="hg">
+   <div class="pic">
+    <img class="halo" src="img/kokoshnik.webp" alt="">
+    <svg viewBox="0 0 400 470" role="img" aria-label="Анастасия в кокошнике и корги в солнечных очках">
+     <defs><clipPath id="ac"><path d="M30 462V206A170 170 0 0 1 370 206V462Z"/></clipPath></defs>
+     <image href="img/avtor.jpg" x="-70" y="22" width="440" height="440" clip-path="url(#ac)"/>
+     <path d="M30 462V206A170 170 0 0 1 370 206V462" fill="none" stroke="#2a040a" stroke-opacity=".45" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 16.4" transform="translate(1.5 2.5)"/>
+     <path d="M30 462V206A170 170 0 0 1 370 206V462" fill="none" stroke="#f3e4d4" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 16.4"/>
+     <path d="M30 462V206A170 170 0 0 1 370 206V462" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="0 16.4" transform="translate(-1.8 -1.8)"/>
+     <path d="M200 20l11 14-11 14-11-14z" fill="#a8142a" stroke="#f3e4d4" stroke-width="3"/>
+    </svg>
+    <span class="pill">Корги ждёт угощений</span>
+   </div>
+   <div>
+    <p class="lead">Десять настроек, после которых карточку чаще показывают в поиске и по ней чаще звонят. Каждое правило я сверила со справкой Яндекс Бизнеса 9 декабря 2026 года.</p>
+    <div class="meta"><span>10 шагов</span><span>8 минут на чтение</span><span>2–3 часа на всё</span></div>
+    <p>Отмечайте сделанные шаги, и корги получит угощение. За десятый шаг ему достанется каравай.</p>
+    <div class="game" aria-hidden="true"><svg class="tr"><use href="#t1"/></svg><svg class="tr"><use href="#t2"/></svg><svg class="tr"><use href="#t3"/></svg><svg class="tr"><use href="#t4"/></svg><svg class="tr"><use href="#t5"/></svg><svg class="tr"><use href="#t6"/></svg><svg class="tr"><use href="#t7"/></svg><svg class="tr"><use href="#t8"/></svg><svg class="tr"><use href="#t9"/></svg><svg class="tr" style="width:34px;height:34px;margin-top:-6px"><use href="#t10"/></svg></div>
+    <div class="pearls"></div>
     <p class="rus">Второй подарок</p>
-    <p style="margin:0">Пришлите в директ 3–4 скриншота своей карточки, сайта или профиля. Я отмечу три места, где у вас теряются заявки, и напишу, как это исправить.</p>
+    <p>Пришлите в директ 3–4 скриншота своей карточки, сайта или профиля. Я отмечу три места, где у вас теряются заявки, и напишу, как это исправить.</p>
+    <p class="who">Анастасия, FOR.MI. Делаю сайты и карточки на Картах для мастеров, магазинов и сервисов.</p>
    </div>
   </div>
  </div>
+ <div class="edge"></div>
 </header>
 
-<div class="band"></div>
-
-<div class="wrap" style="padding-top:26px">
- <section class="sec" id="pochemu">
-  <h2>Звонят тем, у кого карточка полная</h2>
-  <p style="margin-top:14px">Человек набирает «маникюр рядом» и сравнивает три-четыре карточки, не листая дальше. Звонит туда, где есть фото, цены и свежие отзывы. Пустую карточку пропускают, даже если мастер там лучший в районе.</p>
-  <blockquote class="why-q">«В поисковую выдачу Яндекса сначала будут добавлены компании с заполненным профилем и разнообразными фотографиями и видеороликами».<cite>Справка Яндекс Бизнеса, раздел про фото</cite></blockquote>
-  <figure class="cmp" style="margin-inline:0">
-   <div class="card was">
-    <span class="tag">Было</span>
-    <div class="ch"><span class="logo g"></span><div><b>САЛОН КРАСОТЫ "Ромашка" ⭐</b><small>Салон красоты · Маникюр · Брови · Эпиляция</small></div></div>
-    <div class="empty">Фото нет</div>
-    <ul class="miss"><li>Часы не указаны</li><li>Цены «по запросу»</li><li>Три отзыва без ответа</li></ul>
-   </div>
-   <div class="card">
-    <span class="tag">Стало</span>
-    <div class="ch"><span class="logo">Р</span><div><b>Ромашка <svg class="vk" viewBox="0 0 20 20" aria-label="Подтверждено владельцем"><circle cx="10" cy="10" r="10" fill="#2f7cf6"/><path d="M5.5 10.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Салон красоты · открыто до 21:00</small></div></div>
-    <div class="rt"><b>4,9</b><i>★★★★★</i><small>126 оценок</small></div>
-    <div class="ph3"><span class="p1">Вход</span><span class="p2">Внутри</span><span class="p3">Работы</span></div>
-    <div class="pr"><span>Маникюр с покрытием, 90 мин</span><b>1 800 ₽</b></div>
-    <div class="pr"><span>Педикюр, 60 мин</span><b>2 300 ₽</b></div>
-    <div class="bt"><span>Позвонить</span><span>Маршрут</span><span>Сайт</span></div>
-   </div>
-   <figcaption class="cap">Схема карточки. Название и цифры для примера.</figcaption>
-  </figure>
+<div class="wrap" style="padding-top:44px">
+ <section id="pochemu">
+  <img class="lz r" src="img/kruzhevo-sinee.webp" alt="" style="top:-34px">
+  <div class="z">
+   <h2>Звонят тем, у кого карточка полная</h2>
+   <p style="margin-top:14px">Человек набирает «маникюр рядом» и сравнивает три-четыре карточки, не листая дальше. Звонит туда, где есть фото, цены и свежие отзывы. Пустую карточку пропускают, даже если мастер там лучший в районе.</p>
+   <blockquote class="why-q">«В поисковую выдачу Яндекса сначала будут добавлены компании с заполненным профилем и разнообразными фотографиями и видеороликами».<cite>Справка Яндекс Бизнеса, раздел про фото</cite></blockquote>
+   <figure class="cmp" style="margin-inline:0">
+    <div class="card was">
+     <span class="tag">Было</span>
+     <div class="ch"><span class="logo g"></span><div><b>САЛОН КРАСОТЫ "Ромашка" ⭐</b><small>Салон красоты · Маникюр · Брови · Эпиляция</small></div></div>
+     <div class="empty">Фото нет</div>
+     <ul class="miss"><li>Часы не указаны</li><li>Цены «по запросу»</li><li>Три отзыва без ответа</li></ul>
+    </div>
+    <div class="card">
+     <span class="tag">Стало</span>
+     <div class="ch"><span class="logo">Р</span><div><b>Ромашка <svg class="vk" viewBox="0 0 20 20" aria-label="Подтверждено владельцем"><circle cx="10" cy="10" r="10" fill="#2f7cf6"/><path d="M5.5 10.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Салон красоты · открыто до 21:00</small></div></div>
+     <div class="rt"><b>4,9</b><i>★★★★★</i><small>126 оценок</small></div>
+     <div class="ph3"><span class="p1">Вход</span><span class="p2">Внутри</span><span class="p3">Работы</span></div>
+     <div class="pr"><span>Маникюр с покрытием, 90 мин</span><b>1 800 ₽</b></div>
+     <div class="pr"><span>Педикюр, 60 мин</span><b>2 300 ₽</b></div>
+     <div class="bt"><span>Позвонить</span><span>Маршрут</span><span>Сайт</span></div>
+    </div>
+    <figcaption class="cap">Схема карточки. Название и цифры для примера.</figcaption>
+   </figure>
+  </div>
  </section>
 
- <section class="sec" id="podgotovka">
-  <h2>Что приготовить до начала</h2>
-  <ul class="prep">
-   <li>Яндекс ID, который останется у вас. Не сотрудника и не бывшего маркетолога.</li>
-   <li>15–20 фото с телефона при дневном свете: вход, помещение, работы, команда.</li>
-   <li>Прайс с точными ценами. Диапазон «от 1 500 до 2 500» Яндекс не примет.</li>
-   <li>Часы работы на каждый день, перерывы и график на праздники.</li>
-  </ul>
+ <div class="xs"></div>
+
+ <section id="podgotovka">
+  <img class="lz l" src="img/kruzhevo-sinee.webp" alt="" style="bottom:-30px">
+  <div class="z">
+   <h2>Что приготовить до начала</h2>
+   <ul class="prep">
+    <li>Яндекс ID, который останется у вас. Не сотрудника и не бывшего маркетолога.</li>
+    <li>15–20 фото с телефона при дневном свете: вход, помещение, работы, команда.</li>
+    <li>Прайс с точными ценами. Диапазон «от 1 500 до 2 500» Яндекс не примет.</li>
+    <li>Часы работы на каждый день, перерывы и график на праздники.</li>
+   </ul>
+  </div>
  </section>
+
+ <div class="xs"></div>
 </div>
 
 <div class="wrap main">
  <nav class="toc" aria-label="Шаги гайда">
-  <div class="tocp">Отмечено <span class="cnt">0</span> из 10<div class="bar"><i></i></div></div>
-  <a href="#shag-1" data-t="k1"><b>1</b>Права</a><a href="#shag-2" data-t="k2"><b>2</b>Название</a><a href="#shag-3" data-t="k3"><b>3</b>Виды деятельности</a><a href="#shag-4" data-t="k4"><b>4</b>Адрес и часы</a><a href="#shag-5" data-t="k5"><b>5</b>Контакты</a><a href="#shag-6" data-t="k6"><b>6</b>Фото</a><a href="#shag-7" data-t="k7"><b>7</b>Прайс</a><a href="#shag-8" data-t="k8"><b>8</b>Галочка</a><a href="#shag-9" data-t="k9"><b>9</b>Отзывы</a><a href="#shag-10" data-t="k10"><b>10</b>Ответы</a><a href="#chek-list"><b>✓</b>Чек-лист</a>
+  <div class="tocp">Корги съел <span class="cnt">0</span> из 10</div>
+  <a href="#shag-1" data-t="k1"><b>1</b>Права</a><a href="#shag-2" data-t="k2"><b>2</b>Название</a><a href="#shag-3" data-t="k3"><b>3</b>Виды деятельности</a><a href="#shag-4" data-t="k4"><b>4</b>Адрес и часы</a><a href="#shag-5" data-t="k5"><b>5</b>Контакты</a><a href="#shag-6" data-t="k6"><b>6</b>Фото</a><a href="#shag-7" data-t="k7"><b>7</b>Прайс</a><a href="#shag-8" data-t="k8"><b>8</b>Галочка</a><a href="#shag-9" data-t="k9"><b>9</b>Отзывы</a><a href="#shag-10" data-t="k10"><b>10</b>Ответы</a><a href="#chek-list"><b>✓</b>Скатерть корги</a>
  </nav>
 
  <div>
-  <section class="sec" id="shag-1">
-   <div class="sh"><span class="num"><span>1</span></span><div><p class="lbl">Шаг 1 из 10</p><h2>Заберите карточку себе</h2></div></div>
+  <section class="step" id="shag-1">
+   <div class="sh"><span class="num"><span>1</span></span><div><p class="lbl">Шаг 1 из 10 · угощение: баранка</p><h2>Заберите карточку себе</h2></div></div>
    <figure class="side"><img src="img/korgi-klyuchi.jpg" alt="Корги держит ключи в зубах">Ключи от карточки у владельца</figure>
    <p><span class="tg">Зачем.</span> Пока права не подтверждены, вы не поменяете ни часы, ни фото, а синей галочки не будет совсем. Правки в карточку предлагают и посетители, и не всегда верные.</p>
    <h3>Как сделать</h3>
@@ -220,11 +298,13 @@ footer{font-size:14px;color:var(--soft);padding:10px 0 40px}
     <li>Подтвердите права способом, который предложит кабинет.</li>
    </ul>
    <p class="err"><span class="tg">Частая ошибка.</span> Карточку завёл администратор на личный Яндекс ID и уволился. Доступ потом возвращают через поддержку, а это долгая переписка.</p>
-   <label class="done"><input type="checkbox" data-k="k1"> Шаг сделан</label>
+   <button class="eat" data-k="k1" aria-pressed="false"><svg><use href="#t1"/></svg><span class="a">Шаг сделан: угостить корги баранкой</span><span class="b">Корги съел баранку. Отменить</span></button>
   </section>
 
-  <section class="sec" id="shag-2">
-   <div class="sh"><span class="num"><span>2</span></span><div><p class="lbl">Шаг 2 из 10</p><h2>Название без капса и звёздочек</h2></div></div>
+  <section class="step" id="shag-2">
+   <img class="lz r" src="img/kruzhevo-sinee.webp" alt="" style="top:30px">
+   <div class="z">
+   <div class="sh"><span class="num"><span>2</span></span><div><p class="lbl">Шаг 2 из 10 · угощение: пряник</p><h2>Название без капса и звёздочек</h2></div></div>
    <p><span class="tg">Зачем.</span> Название с капсом, кавычками и рекламой Яндекс поправит сам. Лучше сразу написать по правилам, чем гадать, во что его превратят.</p>
    <h3>Правила Яндекса</h3>
    <ul class="how">
@@ -241,11 +321,12 @@ footer{font-size:14px;color:var(--soft);padding:10px 0 40px}
     <div class="yes"><small>Так можно</small>Ромашка<br>Алиса</div>
    </div>
    <p class="err"><span class="tg">Частая ошибка.</span> Вписать в название город и услуги «для поиска». Для поиска есть виды деятельности и прайс, это шаги 3 и 7.</p>
-   <label class="done"><input type="checkbox" data-k="k2"> Шаг сделан</label>
+   <button class="eat" data-k="k2" aria-pressed="false"><svg><use href="#t2"/></svg><span class="a">Шаг сделан: угостить корги пряником</span><span class="b">Корги съел пряник. Отменить</span></button>
+   </div>
   </section>
 
-  <section class="sec" id="shag-3">
-   <div class="sh"><span class="num"><span>3</span></span><div><p class="lbl">Шаг 3 из 10</p><h2>Три вида деятельности, не больше</h2></div></div>
+  <section class="step" id="shag-3">
+   <div class="sh"><span class="num"><span>3</span></span><div><p class="lbl">Шаг 3 из 10 · угощение: блины</p><h2>Три вида деятельности, не больше</h2></div></div>
    <p><span class="tg">Зачем.</span> Вид деятельности решает, по каким запросам вас покажут. Больше трёх Яндекс не разрешает, а отдельная услуга видом деятельности не считается.</p>
    <h3>Как сделать</h3>
    <ul class="how">
@@ -257,11 +338,13 @@ footer{font-size:14px;color:var(--soft);padding:10px 0 40px}
     <div class="yes"><small>Так можно</small>Салон красоты. Маникюр, брови и эпиляция отмечены в «Особенностях и реквизитах»</div>
    </div>
    <p class="err"><span class="tg">Частая ошибка.</span> Кафе добавляет вид «Доставка еды». По правилам доставка тоже опция в «Особенностях», а не отдельная рубрика.</p>
-   <label class="done"><input type="checkbox" data-k="k3"> Шаг сделан</label>
+   <button class="eat" data-k="k3" aria-pressed="false"><svg><use href="#t3"/></svg><span class="a">Шаг сделан: угостить корги блинами</span><span class="b">Корги съел блины. Отменить</span></button>
   </section>
 
-  <section class="sec" id="shag-4">
-   <div class="sh"><span class="num"><span>4</span></span><div><p class="lbl">Шаг 4 из 10</p><h2>Адрес, вход и часы с праздниками</h2></div></div>
+  <section class="step" id="shag-4">
+   <img class="lz l" src="img/kruzhevo-sinee.webp" alt="" style="bottom:70px">
+   <div class="z">
+   <div class="sh"><span class="num"><span>4</span></span><div><p class="lbl">Шаг 4 из 10 · угощение: яблоко</p><h2>Адрес, вход и часы с праздниками</h2></div></div>
    <p><span class="tg">Зачем.</span> По карточке к вам едут. Кто не нашёл вход или упёрся в закрытую дверь, тот пишет отзыв, и не добрый.</p>
    <h3>Как сделать</h3>
    <ul class="how">
@@ -270,11 +353,12 @@ footer{font-size:14px;color:var(--soft);padding:10px 0 40px}
     <li>Сфотографируйте вход с улицы: вывеску, дверь, ориентир рядом. Справка Яндекса прямо пишет, что фото входа помогают клиентам быстрее вас найти.</li>
    </ul>
    <p class="err"><span class="tg">Частая ошибка.</span> Забыть про новогодний график. 31 декабря люди едут «на авось» чаще обычного, а потом ставят одну звезду закрытой двери.</p>
-   <label class="done"><input type="checkbox" data-k="k4"> Шаг сделан</label>
+   <button class="eat" data-k="k4" aria-pressed="false"><svg><use href="#t4"/></svg><span class="a">Шаг сделан: угостить корги яблоком</span><span class="b">Корги съел яблоко. Отменить</span></button>
+   </div>
   </section>
 
-  <section class="sec" id="shag-5">
-   <div class="sh"><span class="num"><span>5</span></span><div><p class="lbl">Шаг 5 из 10</p><h2>Телефон, сайт и соцсети</h2></div></div>
+  <section class="step" id="shag-5">
+   <div class="sh"><span class="num"><span>5</span></span><div><p class="lbl">Шаг 5 из 10 · угощение: пирожок</p><h2>Телефон, сайт и соцсети</h2></div></div>
    <p><span class="tg">Зачем.</span> Человек открывает карточку ради двух кнопок: «Позвонить» и «Сайт». Не сработала одна, и он уходит к соседу.</p>
    <h3>Как сделать</h3>
    <ul class="how">
@@ -284,11 +368,13 @@ footer{font-size:14px;color:var(--soft);padding:10px 0 40px}
     <li>Почта в кабинете нужна для связи Яндекса с вами.</li>
    </ul>
    <p class="err"><span class="tg">Частая ошибка.</span> Ссылка ведёт на сайт, который грузится десять секунд или не открывается вовсе. Проверьте её с телефона на мобильном интернете, а не дома по Wi-Fi.</p>
-   <label class="done"><input type="checkbox" data-k="k5"> Шаг сделан</label>
+   <button class="eat" data-k="k5" aria-pressed="false"><svg><use href="#t5"/></svg><span class="a">Шаг сделан: угостить корги пирожком</span><span class="b">Корги съел пирожок. Отменить</span></button>
   </section>
 
-  <section class="sec" id="shag-6">
-   <div class="sh"><span class="num"><span>6</span></span><div><p class="lbl">Шаг 6 из 10</p><h2>Фото и видео по категориям</h2></div></div>
+  <section class="step" id="shag-6">
+   <img class="lz r" src="img/kruzhevo-sinee.webp" alt="" style="top:40px">
+   <div class="z">
+   <div class="sh"><span class="num"><span>6</span></span><div><p class="lbl">Шаг 6 из 10 · угощение: морковка</p><h2>Фото и видео по категориям</h2></div></div>
    <p><span class="tg">Зачем.</span> Яндекс пишет прямо: чем больше фотографий, тем вероятнее, что клиенты решат зайти к вам. Хорошая подборка отвечает на вопросы до звонка: как найти, что внутри, какой будет результат.</p>
    <h3>Как сделать</h3>
    <ul class="how">
@@ -302,11 +388,12 @@ footer{font-size:14px;color:var(--soft);padding:10px 0 40px}
     <div class="yes"><small>Так можно</small>15 разных: вход, кресло, мастер за работой, витрина и 6–8 работ крупно</div>
    </div>
    <p class="err"><span class="tg">Частая ошибка.</span> Загрузить фото и не раздать категории. Тогда человек, который ищет вход, листает ваши работы.</p>
-   <label class="done"><input type="checkbox" data-k="k6"> Шаг сделан</label>
+   <button class="eat" data-k="k6" aria-pressed="false"><svg><use href="#t6"/></svg><span class="a">Шаг сделан: угостить корги морковкой</span><span class="b">Корги съел морковку. Отменить</span></button>
+   </div>
   </section>
 
-  <section class="sec" id="shag-7">
-   <div class="sh"><span class="num"><span>7</span></span><div><p class="lbl">Шаг 7 из 10</p><h2>Прайс, где у каждой услуги есть цена</h2></div></div>
+  <section class="step" id="shag-7">
+   <div class="sh"><span class="num"><span>7</span></span><div><p class="lbl">Шаг 7 из 10 · угощение: конфета</p><h2>Прайс, где у каждой услуги есть цена</h2></div></div>
    <p><span class="tg">Зачем.</span> В Картах ищут не только «салон», но и «маникюр с покрытием» или «замену масла». Позиции из прайса помогают вас найти. А услуга без цены или с ценой 0 в карточку не попадёт.</p>
    <h3>Как сделать</h3>
    <ul class="how">
@@ -320,11 +407,13 @@ footer{font-size:14px;color:var(--soft);padding:10px 0 40px}
     <div class="yes"><small>Так можно</small>Маникюр без покрытия, 60 мин: 1 500 ₽<br>Маникюр с покрытием, 90 мин: 1 800 ₽</div>
    </div>
    <p class="err"><span class="tg">Частая ошибка.</span> Оставить весь прайс «по запросу». Такой прайс не выйдет на Карты и не засчитается для синей галочки.</p>
-   <label class="done"><input type="checkbox" data-k="k7"> Шаг сделан</label>
+   <button class="eat" data-k="k7" aria-pressed="false"><svg><use href="#t7"/></svg><span class="a">Шаг сделан: угостить корги конфетой</span><span class="b">Корги съел конфету. Отменить</span></button>
   </section>
 
-  <section class="sec" id="shag-8">
-   <div class="sh"><span class="num"><span>8</span></span><div><p class="lbl">Шаг 8 из 10</p><h2>Синяя галочка владельца</h2></div></div>
+  <section class="step" id="shag-8">
+   <img class="lz l" src="img/kruzhevo-sinee.webp" alt="" style="bottom:70px">
+   <div class="z">
+   <div class="sh"><span class="num"><span>8</span></span><div><p class="lbl">Шаг 8 из 10 · угощение: косточка</p><h2>Синяя галочка владельца</h2></div></div>
    <p><span class="tg">Зачем.</span> Знак «Информация подтверждена владельцем» стоит рядом с названием. По словам Яндекса, таким компаниям доверяют больше и чаще выбирают их для покупки.</p>
    <h3>Три условия</h3>
    <ul class="how">
@@ -334,25 +423,28 @@ footer{font-size:14px;color:var(--soft);padding:10px 0 40px}
    </ul>
    <p style="margin-top:12px">Насколько заполнен профиль, видно по индикатору в левом верхнем углу кабинета. Знак появляется через 1–2 дня после того, как всё готово.</p>
    <p class="err"><span class="tg">Частая ошибка.</span> Получить галочку и забыть про кабинет на полгода. Поставьте в календарь напоминание раз в месяц: новое фото, новая цена или новость.</p>
-   <label class="done"><input type="checkbox" data-k="k8"> Шаг сделан</label>
+   <button class="eat" data-k="k8" aria-pressed="false"><svg><use href="#t8"/></svg><span class="a">Шаг сделан: угостить корги косточкой</span><span class="b">Корги съел косточку. Отменить</span></button>
+   </div>
   </section>
 
-  <section class="sec" id="shag-9">
-   <div class="sh"><span class="num"><span>9</span></span><div><p class="lbl">Шаг 9 из 10</p><h2>Отзывы: просить можно, покупать нельзя</h2></div></div>
+  <section class="step" id="shag-9">
+   <div class="sh"><span class="num"><span>9</span></span><div><p class="lbl">Шаг 9 из 10 · угощение: леденец</p><h2>Отзывы: просить можно, покупать нельзя</h2></div></div>
    <figure class="side"><img src="img/korgi-karandash.jpg" alt="Корги с карандашом в зубах">Пишет отзыв сам, без подсказок</figure>
    <p><span class="tg">Зачем.</span> Рейтинг считается не как среднее арифметическое. Яндекс учитывает оценки за всё время, пересчитывает рейтинг каждый день, а накрученные оценки может удалить.</p>
    <div class="ex" style="clear:both">
     <div class="yes"><small>Можно</small><ul><li>прямо попросить клиента оставить отзыв;</li><li>деликатно напомнить через 1–3 дня после визита;</li><li>дать ссылку на карточку или QR-код;</li><li>предложить направление: «оцените меню», а не готовый текст.</li></ul></div>
     <div class="no"><small>Нельзя</small><ul><li>платить за отзывы;</li><li>просить друзей, которые у вас не были;</li><li>подсказывать, что написать;</li><li>давать скидку за хороший отзыв и просить его показать.</li></ul></div>
    </div>
-   <div class="tpl"><small>Шаблон просьбы, отправьте через 1–3 дня</small><p id="t1"><span class="ph">Анна</span>, спасибо, что были у нас! Если найдётся минутка, расскажите в Яндекс Картах, как вам результат. Вот ссылка на нашу карточку: <span class="ph">ссылка</span>. Нам важно любое мнение.</p><button data-copy="t1">Скопировать</button></div>
+   <div class="tpl"><small>Шаблон просьбы, отправьте через 1–3 дня</small><p id="t-1"><span class="ph">Анна</span>, спасибо, что были у нас! Если найдётся минутка, расскажите в Яндекс Картах, как вам результат. Вот ссылка на нашу карточку: <span class="ph">ссылка</span>. Нам важно любое мнение.</p><button data-copy="t-1">Скопировать</button></div>
    <p>В кабинете есть раздел «О компании» → «Промоматериалы». Там лежат макеты визиток, пирамидок и QR-код, который ведёт прямо на форму оценки. Распечатайте его и поставьте у кассы.</p>
    <p class="err"><span class="tg">Частая ошибка.</span> Просить «пять звёзд, пожалуйста». Подсказывать оценку правила запрещают. Просите мнение, а не похвалу.</p>
-   <label class="done"><input type="checkbox" data-k="k9"> Шаг сделан</label>
+   <button class="eat" data-k="k9" aria-pressed="false"><svg><use href="#t9"/></svg><span class="a">Шаг сделан: угостить корги леденцом</span><span class="b">Корги съел леденец. Отменить</span></button>
   </section>
 
-  <section class="sec" id="shag-10">
-   <div class="sh"><span class="num"><span>10</span></span><div><p class="lbl">Шаг 10 из 10</p><h2>Ответы на отзывы и свежие новости</h2></div></div>
+  <section class="step" id="shag-10">
+   <img class="lz r" src="img/kruzhevo-sinee.webp" alt="" style="top:40px">
+   <div class="z">
+   <div class="sh"><span class="num"><span>10</span></span><div><p class="lbl">Шаг 10 из 10 · угощение: каравай</p><h2>Ответы на отзывы и свежие новости</h2></div></div>
    <blockquote class="why-q">«Клиентоориентированный ответ на негативный отзыв может произвести на других пользователей большее впечатление, чем сам отзыв».<cite>Справка Яндекс Бизнеса, раздел про ответы</cite></blockquote>
    <h3>Как сделать</h3>
    <ul class="how">
@@ -361,86 +453,136 @@ footer{font-size:14px;color:var(--soft);padding:10px 0 40px}
     <li>Раз в месяц публикуйте новость: до 3000 знаков и до четырёх картинок. На место в поиске она не влияет, Яндекс говорит об этом прямо. Зато видно, что вы работаете.</li>
     <li>Истории в карточке проходят модерацию за 2–4 часа: акция, новая услуга, работа недели.</li>
    </ul>
-   <div class="tpl"><small>Ответ на плохой отзыв</small><p id="t2"><span class="ph">Ирина</span>, спасибо, что написали. Покрытие не должно отходить через неделю, и нам жаль, что так вышло. Позвоните нам по номеру из карточки: переделаем без доплаты в удобное для вас время.</p><button data-copy="t2">Скопировать</button></div>
-   <div class="tpl"><small>Ответ на хороший отзыв</small><p id="t3"><span class="ph">Мария</span>, спасибо! Рады, что цвет попал в настроение. Ждём вас на коррекцию через три недели.</p><button data-copy="t3">Скопировать</button></div>
+   <div class="tpl"><small>Ответ на плохой отзыв</small><p id="t-2"><span class="ph">Ирина</span>, спасибо, что написали. Покрытие не должно отходить через неделю, и нам жаль, что так вышло. Позвоните нам по номеру из карточки: переделаем без доплаты в удобное для вас время.</p><button data-copy="t-2">Скопировать</button></div>
+   <div class="tpl"><small>Ответ на хороший отзыв</small><p id="t-3"><span class="ph">Мария</span>, спасибо! Рады, что цвет попал в настроение. Ждём вас на коррекцию через три недели.</p><button data-copy="t-3">Скопировать</button></div>
    <p class="err"><span class="tg">Частая ошибка.</span> Спорить с автором плохого отзыва. Ответ читают будущие клиенты, а не только он.</p>
-   <label class="done"><input type="checkbox" data-k="k10"> Шаг сделан</label>
-  </section>
-
-  <section class="sec" id="chek-list">
-   <h2>Проверьте себя</h2>
-   <p style="margin-top:10px">Отмечено <b class="cnt">0</b> из 10. Отметки живут только в этом браузере.</p>
-   <div class="bar"><i></i></div>
-   <div class="cl">
-    <label><input type="checkbox" data-k="k1"> Права подтверждены, карточка на моём Яндекс ID</label>
-    <label><input type="checkbox" data-k="k2"> Название по правилам, без капса и рекламы</label>
-    <label><input type="checkbox" data-k="k3"> Не больше трёх видов деятельности, услуги в «Особенностях»</label>
-    <label><input type="checkbox" data-k="k4"> Метка на входе, часы и праздники заполнены</label>
-    <label><input type="checkbox" data-k="k5"> Телефон, сайт и соцсети открываются с телефона</label>
-    <label><input type="checkbox" data-k="k6"> Логотип, 15 и больше фото по категориям, видео</label>
-    <label><input type="checkbox" data-k="k7"> Прайс с точными ценами</label>
-    <label><input type="checkbox" data-k="k8"> Синяя галочка или все разделы для неё</label>
-    <label><input type="checkbox" data-k="k9"> Ссылка или QR для отзывов под рукой</label>
-    <label><input type="checkbox" data-k="k10"> Ответы на все отзывы и новость в этом месяце</label>
+   <button class="eat" data-k="k10" aria-pressed="false"><svg><use href="#t10"/></svg><span class="a">Шаг сделан: угостить корги караваем</span><span class="b">Корги съел каравай. Отменить</span></button>
    </div>
-   <p class="fin" id="fin" hidden>Все десять шагов готовы, корги доволен. Пришлите скриншот карточки в директ, посмотрю свежим глазом.</p>
-   <p style="margin:14px 0 0"><button id="reset">Снять все отметки</button></p>
   </section>
 
-  <section class="sec" id="2gis">
+  <section class="step" id="2gis">
    <h2>А что с 2ГИС?</h2>
    <p style="margin-top:12px">Там тот же порядок: название без капса, рубрики, адрес с фото входа, часы, телефон, фото, цены, отзывы и ответы. Кабинет выглядит иначе, логика та же. Заполните обе карточки одинаково, чтобы часы и телефоны не спорили друг с другом.</p>
   </section>
+ </div>
+</div>
 
-  <section class="cta" id="karty">
-   <img class="lace" src="img/kruzhevo.webp" alt="">
-   <div class="cg">
-    <div>
-     <h2>Некогда сидеть вечер над карточкой?</h2>
-     <p style="margin-top:14px">Настрою Яндекс Карты и 2ГИС за вас: название по правилам, рубрики, фото по категориям, прайс, синюю галочку и шаблоны ответов на отзывы.</p>
-     <a class="go" href="https://ig.me/m/for.mi_site">Написать «КАРТЫ» в директ</a>
-     <p class="hand">Instagram: @for.mi_site</p>
-     <div class="sec2">
-      <p class="rus">Карточка полная, а звонков мало?</p>
-      <p style="margin:0">Посмотрите, куда ведёт кнопка «Сайт». Напишите «САЙТ», и за 1–2 дня я покажу, как может выглядеть первый экран вашего сайта, и сделаю разбор конкурентов.</p>
-     </div>
-    </div>
-    <img class="kor" src="img/korgi-podarok.jpg" alt="Корги в кокошнике с подарком">
+<section class="fb" id="chek-list">
+ <div class="edge"></div>
+ <img class="lc l" src="img/kruzhevo.webp" alt=""><img class="lc r" src="img/kruzhevo.webp" alt="">
+ <img class="lc bl" src="img/kruzhevo.webp" alt=""><img class="lc br" src="img/kruzhevo.webp" alt="">
+ <div class="wrap">
+  <h2 style="text-align:center">Скатерть корги</h2>
+  <p style="text-align:center;margin-top:10px">Корги съел <b class="cnt">0</b> из 10 угощений. Отметки живут только в этом браузере.</p>
+  <div class="cloth">
+   <a class="lock" href="#shag-1" data-t="k1"><svg><use href="#t1"/></svg>Баранка</a><a class="lock" href="#shag-2" data-t="k2"><svg><use href="#t2"/></svg>Пряник</a><a class="lock" href="#shag-3" data-t="k3"><svg><use href="#t3"/></svg>Блины</a><a class="lock" href="#shag-4" data-t="k4"><svg><use href="#t4"/></svg>Яблоко</a><a class="lock" href="#shag-5" data-t="k5"><svg><use href="#t5"/></svg>Пирожок</a><a class="lock" href="#shag-6" data-t="k6"><svg><use href="#t6"/></svg>Морковка</a><a class="lock" href="#shag-7" data-t="k7"><svg><use href="#t7"/></svg>Конфета</a><a class="lock" href="#shag-8" data-t="k8"><svg><use href="#t8"/></svg>Косточка</a><a class="lock" href="#shag-9" data-t="k9"><svg><use href="#t9"/></svg>Леденец</a><a class="lock" href="#shag-10" data-t="k10"><svg><use href="#t10"/></svg>Каравай</a>
+  </div>
+  <div class="cl">
+   <label><svg><use href="#t1"/></svg>Права подтверждены, карточка на моём Яндекс ID<input type="checkbox" data-k="k1"></label>
+   <label><svg><use href="#t2"/></svg>Название по правилам, без капса и рекламы<input type="checkbox" data-k="k2"></label>
+   <label><svg><use href="#t3"/></svg>Не больше трёх видов деятельности, услуги в «Особенностях»<input type="checkbox" data-k="k3"></label>
+   <label><svg><use href="#t4"/></svg>Метка на входе, часы и праздники заполнены<input type="checkbox" data-k="k4"></label>
+   <label><svg><use href="#t5"/></svg>Телефон, сайт и соцсети открываются с телефона<input type="checkbox" data-k="k5"></label>
+   <label><svg><use href="#t6"/></svg>Логотип, 15 и больше фото по категориям, видео<input type="checkbox" data-k="k6"></label>
+   <label><svg><use href="#t7"/></svg>Прайс с точными ценами<input type="checkbox" data-k="k7"></label>
+   <label><svg><use href="#t8"/></svg>Синяя галочка или все разделы для неё<input type="checkbox" data-k="k8"></label>
+   <label><svg><use href="#t9"/></svg>Ссылка или QR для отзывов под рукой<input type="checkbox" data-k="k9"></label>
+   <label><svg><use href="#t10"/></svg>Ответы на все отзывы и новость в этом месяце<input type="checkbox" data-k="k10"></label>
+  </div>
+  <div class="fin" id="fin" hidden>
+   <img src="img/korgi-picca.jpg" alt="Корги в кокошнике рядом с угощением">
+   <div>
+    <p class="rus">Корги сыт, карточка готова</p>
+    <p>Все десять шагов пройдены. Пришлите скриншот карточки мне в директ: посмотрю свежим глазом и подскажу, что ещё подкрутить.</p>
+    <a class="go" href="https://ig.me/m/for.mi_site">Показать карточку Анастасии</a>
+    <p class="hand" style="margin:0">Instagram: @for.mi_site</p>
    </div>
-  </section>
+  </div>
+  <p style="margin:16px 0 0;text-align:center"><button id="reset">Начать скатерть заново</button></p>
+
+  <div class="pearls" style="margin:44px 0"></div>
+
+  <div class="cg" id="karty">
+   <div>
+    <h2>Некогда сидеть вечер над карточкой?</h2>
+    <p style="margin-top:14px">Настрою Яндекс Карты и 2ГИС за вас: название по правилам, рубрики, фото по категориям, прайс, синюю галочку и шаблоны ответов на отзывы.</p>
+    <a class="go" href="https://ig.me/m/for.mi_site">Написать «КАРТЫ» в директ</a>
+    <p class="hand">Instagram: @for.mi_site</p>
+    <div class="pearls"></div>
+    <p class="rus">Карточка полная, а звонков мало?</p>
+    <p style="margin:0">Посмотрите, куда ведёт кнопка «Сайт». Напишите «САЙТ», и за 1–2 дня я покажу, как может выглядеть первый экран вашего сайта, и сделаю разбор конкурентов.</p>
+   </div>
+   <div class="kw"><img class="halo" src="img/kokoshnik.webp" alt=""><img class="kor" src="img/korgi-podarok.jpg" alt="Корги в кокошнике с подарком"></div>
+  </div>
 
   <footer>
+   <div class="pearls" style="margin:40px 0 20px"></div>
    <p>Источник: справка Яндекс Бизнеса, <a href="https://yandex.ru/support/business-priority/">yandex.ru/support/business-priority</a>. Проверено 9 декабря 2026. Кнопки в кабинете иногда переименовывают, логика остаётся.</p>
    <p>FOR.MI, 2026</p>
   </footer>
+ </div>
+</section>
+
+<div class="feed" id="feed">
+ <div class="fw">
+  <p class="say" id="say" aria-live="polite"></p>
+  <div class="track">
+   <span class="dog" id="dog"><img src="img/korgi-golova.jpg" alt=""></span>
+   <a class="lock" href="#shag-1" data-t="k1" aria-label="Шаг 1, баранка"><svg><use href="#t1"/></svg></a><a class="lock" href="#shag-2" data-t="k2" aria-label="Шаг 2, пряник"><svg><use href="#t2"/></svg></a><a class="lock" href="#shag-3" data-t="k3" aria-label="Шаг 3, блины"><svg><use href="#t3"/></svg></a><a class="lock" href="#shag-4" data-t="k4" aria-label="Шаг 4, яблоко"><svg><use href="#t4"/></svg></a><a class="lock" href="#shag-5" data-t="k5" aria-label="Шаг 5, пирожок"><svg><use href="#t5"/></svg></a><a class="lock" href="#shag-6" data-t="k6" aria-label="Шаг 6, морковка"><svg><use href="#t6"/></svg></a><a class="lock" href="#shag-7" data-t="k7" aria-label="Шаг 7, конфета"><svg><use href="#t7"/></svg></a><a class="lock" href="#shag-8" data-t="k8" aria-label="Шаг 8, косточка"><svg><use href="#t8"/></svg></a><a class="lock" href="#shag-9" data-t="k9" aria-label="Шаг 9, леденец"><svg><use href="#t9"/></svg></a><a class="lock" href="#shag-10" data-t="k10" aria-label="Шаг 10, каравай"><svg><use href="#t10"/></svg></a>
+  </div>
+  <span class="ctr"><span class="cnt">0</span>/10</span>
  </div>
 </div>
 
 <script>
 {
+ const SAY=['Права ваши, баранка моя. Ням!','Название без капса? Пряник заслужен','Три вида, не больше. А блинов можно и больше','Вход нашёлся, и яблоко тоже','Позвонил бы вам сам, да лапки. Спасибо за пирожок','Фото по полочкам, морковка в зубах','Цены точные, конфета без торга','Галочка синяя, косточка сахарная','Честные отзывы любят все. Леденцы тоже','Каравай! Карточка готова, я сыт. Загляните в самый низ'];
  const K='formi-karty-v1';let st={};
  try{st=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){st={}}
- const boxes=[...document.querySelectorAll('input[data-k]')];
+ const all=s=>document.querySelectorAll(s);
+ const feed=document.getElementById('feed'),fw=feed.querySelector('.fw'),dog=document.getElementById('dog'),say=document.getElementById('say'),slots=feed.querySelectorAll('.track a');
+ let timer;
+ const count=()=>Object.keys(st).filter(k=>st[k]).length;
  const paint=()=>{
-  const n=Object.keys(st).filter(k=>st[k]).length;
-  boxes.forEach(b=>{b.checked=!!st[b.dataset.k]});
-  document.querySelectorAll('[data-t]').forEach(a=>a.classList.toggle('ok',!!st[a.dataset.t]));
-  document.querySelectorAll('.cnt').forEach(e=>{e.textContent=n});
-  document.querySelectorAll('.bar i').forEach(e=>{e.style.width=n*10+'%'});
+  const n=count();
+  all('input[data-k]').forEach(b=>{b.checked=!!st[b.dataset.k]});
+  all('.eat').forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.k]?'true':'false'));
+  all('[data-t]').forEach(a=>a.classList.toggle('ok',!!st[a.dataset.t]));
+  all('.cnt').forEach(e=>{e.textContent=n});
   document.getElementById('fin').hidden=n<10;
+  dog.style.left=(Math.min(n,9)+.5)*10+'%';
  };
- boxes.forEach(b=>b.addEventListener('change',()=>{
-  st[b.dataset.k]=b.checked;
-  try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}
+ const speak=txt=>{
+  if(!feed.classList.contains('on'))return;
+  say.textContent=txt;
+  const n=count(),slot=slots[Math.min(n,9)],fr=fw.getBoundingClientRect(),sr=slot.getBoundingClientRect();
+  const x=sr.left+sr.width/2-fr.left,half=say.offsetWidth/2,cx=Math.max(half+6,Math.min(fr.width-half-6,x));
+  say.style.left=cx+'px';say.style.setProperty('--tx',(x-cx)+'px');
+  say.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>say.classList.remove('show'),3000);
+ };
+ const setK=(k,v)=>{
+  st[k]=v;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}
   paint();
- }));
- document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const i=+k.slice(1)-1;
+  if(v){all('[data-t="'+k+'"]').forEach(a=>{a.classList.remove('pop');void a.offsetWidth;a.classList.add('pop')})}
+  speak(v?(count()===10?SAY[9]:SAY[i]):'Эй, я же ещё не доел!');
+ };
+ all('.eat').forEach(b=>b.addEventListener('click',()=>setK(b.dataset.k,b.getAttribute('aria-pressed')!=='true')));
+ all('input[data-k]').forEach(b=>b.addEventListener('change',()=>setK(b.dataset.k,b.checked)));
+ all('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{
   const el=document.getElementById(btn.dataset.copy);
   try{await navigator.clipboard.writeText(el.innerText);btn.textContent='Скопировано'}
   catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Текст выделен, скопируйте'}
   setTimeout(()=>{btn.textContent='Скопировать'},2400);
  }));
  document.getElementById('reset').addEventListener('click',()=>{st={};try{localStorage.removeItem(K)}catch(e){}paint()});
+ const vis={};
+ const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{vis[e.target.id]=e.isIntersecting});
+  feed.classList.toggle('on',vis.hero===false&&!vis['chek-list']);
+  if(!feed.classList.contains('on'))say.classList.remove('show');
+ },{rootMargin:'0px 0px -30% 0px'});
+ io.observe(document.getElementById('hero'));io.observe(document.getElementById('chek-list'));
  paint();
 }
 </script>
