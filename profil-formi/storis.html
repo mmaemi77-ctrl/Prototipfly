@@ -105,6 +105,17 @@ body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-fami
 /* глава 2: кусок сайта карточкой */
 .site{position:absolute;border-radius:36px;overflow:hidden;background:#0a0d16;box-shadow:0 0 0 6px #fbf1e7,0 0 0 10px var(--bur),0 40px 70px -24px #3a0a12aa}
 .site img{display:block;width:100%}
+/* глава 4: слухи матрёшек, печать «Небылица/Правда», отзыв */
+.say{position:absolute;background:#fbf1e7;border:5px solid var(--bur);border-radius:44px;padding:34px 44px 40px;font:600 54px/1.18 Jost,sans-serif;color:var(--bur);box-shadow:0 26px 50px -24px #6e102088}
+.say i{display:block;font-family:"Ruslan Display",serif;font-style:normal;font-weight:400;font-size:42px;color:var(--red);margin-bottom:12px}
+.say::after{content:"";position:absolute;bottom:-29px;width:46px;height:46px;background:#fbf1e7;border-right:5px solid var(--bur);border-bottom:5px solid var(--bur);transform:rotate(45deg)}
+.say.r::after{right:170px}.say.l::after{left:170px}
+.matr{position:absolute;filter:drop-shadow(0 30px 30px #6e102044)}
+.stamp{position:absolute;left:80px;top:430px;font-family:"Ruslan Display",serif;font-size:86px;line-height:1;color:var(--red);padding:24px 42px 14px;border:7px solid var(--red);border-radius:22px;transform:rotate(-6deg);transform-origin:left center;box-shadow:inset 0 0 0 6px #efe0d2,inset 0 0 0 10px var(--red)}
+.myth{position:absolute;left:80px;right:80px;font:500 40px/1.3 Jost,sans-serif;color:var(--soft)}
+.myth s{text-decoration-thickness:4px;text-decoration-color:var(--red)}
+.rev{position:absolute;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 0 0 6px #fbf1e7,0 0 0 10px var(--bur),0 40px 70px -24px #3a0a12aa}
+.rev img{display:block;width:100%}
 </style>
 </head>
 <body>
@@ -342,6 +353,94 @@ body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-fami
  <div class="title rus" style="top:1160px;font-size:84px;text-align:center">Третья буква ваша</div>
  <div class="tiles dark" style="top:1370px;transform:scale(.62);transform-origin:center top"><div class="tile on">Щ</div><div class="tile on">У</div><div class="tile on">К</div><div class="tile">?</div></div>
  <div class="next" style="top:1520px"><img src="img/hl/molva.jpg" alt=""><div>Осталась одна. Глава 4 ждёт в&nbsp;<b>«Молве» →</b></div></div>
+</section>
+
+<!-- ГЛАВА 4. МОЛВА -->
+
+<!-- 1. Отзыв с Kwork, матрёшка разносит молву -->
+<section class="story" id="g4-01">
+ <div class="band top"></div>
+ <div class="chap"><img src="img/hl/molva.jpg" alt=""><span>Глава 4 · Молва</span></div>
+ <div class="title rus" style="top:420px;font-size:96px">Добрая молва</div>
+ <div class="sub" style="top:560px;font-size:44px">Заказчик с&nbsp;Kwork просил <b>сайт, который собирает заявки</b>. Вот что он написал</div>
+ <div class="rev" style="left:50px;top:780px;width:760px;transform:rotate(-1.5deg)"><img src="img/molva/otzyv-kwork.png" alt=""></div>
+ <img class="matr" src="img/molva/matr-rozovaya.png" alt="" style="right:6px;top:1290px;height:580px">
+ <div class="bubble" style="right:280px;top:1550px;max-width:330px">Так и&nbsp;передайте всем</div>
+</section>
+
+<!-- 2. Слух 1 (наклейка «Викторина» слева: Правда / Небылица) -->
+<section class="story" id="g4-02">
+ <div class="band top"></div>
+ <div class="chap"><img src="img/hl/molva.jpg" alt=""><span>Глава 4 · Молва</span></div>
+ <img class="orn-c" src="img/orig/ugolok-krasnyi.png" alt="" style="right:-10px;top:230px;width:240px;transform:scaleX(-1)">
+ <div class="title rus" style="top:420px;font-size:88px;right:240px">Правда или небылица?</div>
+ <div class="step" style="top:640px"><span>Слух 1 из 3</span><i class="on"></i><i></i><i></i></div>
+ <div class="say r" style="left:70px;right:70px;top:720px"><i>Говорят</i>Клиенты и&nbsp;так найдут меня в&nbsp;Инстаграме. Сайт не&nbsp;нужен</div>
+ <img class="matr" src="img/molva/matr-krasnaya.png" alt="" style="right:40px;top:1110px;height:780px">
+</section>
+
+<!-- 3. Ответ 1: небылица -->
+<section class="story ph" id="g4-03" style="--pb:#cab6a7;--pb2:#d6c2b4;--y1:38%;--y2:48%">
+ <img class="photo fadeT" src="img/orig/ya-derzhu-korgi-1-pole.jpg" alt="" style="left:-225px;top:760px;width:1500px">
+ <div class="band top"></div>
+ <div class="chap"><img src="img/hl/molva.jpg" alt=""><span>Глава 4 · Молва</span></div>
+ <div class="stamp">Небылица</div>
+ <div class="myth" style="top:600px"><s>Клиенты и&nbsp;так найдут меня в&nbsp;Инстаграме</s></div>
+ <div class="sub" style="top:680px;font-size:42px;right:330px">В&nbsp;директ пишут те, кто уже нашёл ваш профиль. Новые клиенты ищут в&nbsp;Яндексе: «эвакуатор Джанкой». <b>Там их встречает сайт</b></div>
+</section>
+
+<!-- 4. Слух 2 (наклейка «Викторина» справа) -->
+<section class="story" id="g4-04">
+ <div class="band top"></div>
+ <div class="chap"><img src="img/hl/molva.jpg" alt=""><span>Глава 4 · Молва</span></div>
+ <img class="orn-c" src="img/orig/ugolok-krasnyi.png" alt="" style="right:-10px;top:230px;width:240px;transform:scaleX(-1)">
+ <div class="title rus" style="top:420px;font-size:88px;right:240px">Правда или небылица?</div>
+ <div class="step" style="top:640px"><span>Слух 2 из 3</span><i class="on"></i><i class="on"></i><i></i></div>
+ <div class="say l" style="left:70px;right:70px;top:720px"><i>Говорят</i>Сайт делается месяцами</div>
+ <img class="matr" src="img/molva/matr-sinyaya.png" alt="" style="left:40px;top:1060px;height:820px">
+</section>
+
+<!-- 5. Ответ 2: небылица, сайт на планшете -->
+<section class="story ph" id="g4-05" style="--pb:#cbb9aa;--pb2:#dccabd;--y1:38%;--y2:48%">
+ <img class="photo fadeT" src="img/orig/ya-planshet-vikulov-pole.jpg" alt="" style="left:-513px;top:680px;width:1800px">
+ <div class="band top"></div>
+ <div class="chap"><img src="img/hl/molva.jpg" alt=""><span>Глава 4 · Молва</span></div>
+ <div class="stamp">Небылица</div>
+ <div class="myth" style="top:600px"><s>Сайт делается месяцами</s></div>
+ <div class="sub" style="top:680px;font-size:44px">Набросок первого экрана за&nbsp;1–2&nbsp;дня, весь сайт <b>от&nbsp;7&nbsp;дней</b>. По шагам рассказала в&nbsp;главе «Как по&nbsp;маслу»</div>
+</section>
+
+<!-- 6. Слух 3 (наклейка «Викторина» слева) -->
+<section class="story" id="g4-06">
+ <div class="band top"></div>
+ <div class="chap"><img src="img/hl/molva.jpg" alt=""><span>Глава 4 · Молва</span></div>
+ <img class="orn-c" src="img/orig/ugolok-krasnyi.png" alt="" style="right:-10px;top:230px;width:240px;transform:scaleX(-1)">
+ <div class="title rus" style="top:420px;font-size:88px;right:240px">Правда или небылица?</div>
+ <div class="step" style="top:640px"><span>Слух 3 из 3</span><i class="on"></i><i class="on"></i><i class="on"></i></div>
+ <div class="say r" style="left:70px;right:70px;top:720px"><i>Говорят</i>Без рекламы сайт мало кто увидит</div>
+ <img class="matr" src="img/molva/matr-hohloma.png" alt="" style="right:40px;top:1060px;height:820px">
+</section>
+
+<!-- 7. Ответ 3: правда -->
+<section class="story ph" id="g4-07" style="--pb:#d0aba4;--pb2:#eccbc2;--y1:38%;--y2:48%">
+ <img class="photo fadeT" src="img/orig/ya-stol-noutbuk-pole.jpg" alt="" style="left:-60px;top:760px;width:1180px">
+ <div class="band top"></div>
+ <div class="chap"><img src="img/hl/molva.jpg" alt=""><span>Глава 4 · Молва</span></div>
+ <div class="stamp" style="color:var(--bur);border-color:var(--bur);box-shadow:inset 0 0 0 6px #efe0d2,inset 0 0 0 10px var(--bur)">Правда</div>
+ <div class="myth" style="top:600px">Без рекламы сайт мало кто увидит</div>
+ <div class="sub" style="top:680px;font-size:44px">Поэтому оформляю карточки в&nbsp;<b>Яндекс Картах и&nbsp;2ГИС</b> и&nbsp;сама настраиваю рекламу в&nbsp;Директе</div>
+</section>
+
+<!-- 8. Буква А: слово собрано -->
+<section class="story bordo" id="g4-08">
+ <img class="lace" src="img/orig/kruzhevo-ugolok.png" alt="" style="left:-20px;top:-20px;width:430px">
+ <img class="lace" src="img/orig/kruzhevo-ugolok.png" alt="" style="right:-20px;bottom:-20px;width:430px;transform:rotate(180deg)">
+ <div class="chap"><img src="img/hl/molva.jpg" alt=""><span>Глава 4 · Молва</span></div>
+ <img class="lace" src="img/orig/kruzhevo-kokoshnik.png" alt="" style="left:170px;top:430px;width:740px">
+ <div class="rus" style="position:absolute;left:0;right:0;top:870px;text-align:center;font-size:270px;color:#fbf1e7">А</div>
+ <div class="title rus" style="top:1160px;font-size:84px;text-align:center">Четвёртая буква ваша</div>
+ <div class="tiles dark" style="top:1370px;transform:scale(.62);transform-origin:center top"><div class="tile on">Щ</div><div class="tile on">У</div><div class="tile on">К</div><div class="tile on">А</div></div>
+ <div class="next" style="top:1520px"><img src="img/hl/po-shchuchemu.jpg" alt=""><div>Слово ЩУКА собрано. Подарок ждёт<b>в&nbsp;«По щучьему» →</b></div></div>
 </section>
 
 </body>
