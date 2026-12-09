@@ -65,7 +65,9 @@ body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-fami
 .note{position:absolute;left:80px;right:80px;font:500 36px/1.3 Jost,sans-serif;color:var(--soft);text-align:center}
 
 /* фото на всю ширину: сверху крем, ниже тон студийного фона фото */
-.story.ph{background:linear-gradient(to bottom,#efe0d2 0,#efe0d2 var(--y1,30%),var(--pb) var(--y2,52%),var(--pb) 100%)}
+.story.ph{background:linear-gradient(to bottom,#efe0d2 0,#efe0d2 var(--y1,30%),var(--pb) var(--y2,52%),var(--pb2,var(--pb)) 100%)}
+/* фото не достаёт до низа: снизу растворяется в тон пола (--pb2) */
+.fadeTB{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 93%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 93%,transparent 100%)}
 .fadeT{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%);mask-image:linear-gradient(to bottom,transparent 0,#000 12%)}
 .shot{position:absolute}
 .shot>img{width:100%;display:block}
@@ -100,6 +102,9 @@ body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-fami
 .tiles.dark .tile.on{background:#fbf1e7;color:var(--bur)}
 .tiles.dark .tile.on::after{border-color:#6e102044}
 .orn-c{position:absolute;pointer-events:none}
+/* глава 2: кусок сайта карточкой */
+.site{position:absolute;border-radius:36px;overflow:hidden;background:#0a0d16;box-shadow:0 0 0 6px #fbf1e7,0 0 0 10px var(--bur),0 40px 70px -24px #3a0a12aa}
+.site img{display:block;width:100%}
 </style>
 </head>
 <body>
@@ -182,6 +187,84 @@ body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-fami
  <div class="chap"><img src="img/hl/znakomstvo.jpg" alt=""><span>Глава 1 · Знакомство</span></div>
  <div class="title rus" style="top:420px;font-size:92px">Первая буква ваша</div>
  <div class="next" style="top:1530px"><img src="img/hl/raboty.jpg" alt=""><div>Глава 2 ждёт в&nbsp;актуальных<b>«Работы» →</b></div></div>
+</section>
+
+<!-- ГЛАВА 2. РАБОТЫ -->
+
+<!-- 1. Вступление: вы с ноутбуком и корги со свистком -->
+<section class="story ph" id="g2-01" style="--pb:#c8b5a2;--pb2:#dac8b7;--y1:36%;--y2:50%">
+ <img class="photo fadeT" src="img/orig/ya-noutbuk-korgi-svistok-2.jpg" alt="" style="left:-51px;top:800px;width:1200px">
+ <div class="band top"></div>
+ <div class="chap"><img src="img/hl/raboty.jpg" alt=""><span>Глава 2 · Работы</span></div>
+ <div class="title rus" style="top:420px;font-size:92px">От Крыма до&nbsp;Байкала</div>
+ <div class="sub" style="top:640px;font-size:46px">Эвакуатор в&nbsp;Джанкое и&nbsp;застройщик под Иркутском. Листайте, <b>покажу изнутри</b></div>
+</section>
+
+<!-- 2. Викторина: корги поднял лапу (стикер «Викторина» ставится слева над лапой) -->
+<section class="story ph" id="g2-02" style="--pb:#c3a38e;--pb2:#ddc0ae;--y1:40%;--y2:54%">
+ <img class="photo fadeT" src="img/orig/korgi-lapa.jpg" alt="" style="left:0;top:880px;width:1080px">
+ <div class="band top"></div>
+ <div class="chap"><img src="img/hl/raboty.jpg" alt=""><span>Глава 2 · Работы</span></div>
+ <div class="title rus" style="top:420px;font-size:92px">Вопрос на&nbsp;засыпку</div>
+ <div class="sub" style="top:640px;font-size:46px">Машина встала на&nbsp;трассе. Что человек ищет на&nbsp;сайте эвакуатора <b>в&nbsp;первую секунду?</b></div>
+</section>
+
+<!-- 3. Сайт эвакуатора на телефоне у корги -->
+<section class="story ph" id="g2-03" style="--pb:#c1a189;--pb2:#d9beab;--y1:22%;--y2:34%">
+ <img class="photo fadeTB" src="img/orig/korgi-telefon-evakuator.png" alt="" style="left:-394px;top:480px;width:1900px">
+ <div class="band top"></div>
+ <div class="chap"><img src="img/hl/raboty.jpg" alt=""><span>Глава 2 · Работы</span></div>
+ <div class="title rus" style="top:420px;font-size:92px">Сайт эвакуатора</div>
+ <div class="sub" style="top:640px;font-size:44px;right:360px">Ответ: время приезда. Поэтому <b>«за&nbsp;20&nbsp;минут»</b> стоит прямо в&nbsp;заголовке</div>
+ <div class="note sub onph" style="top:1060px;right:610px;text-align:left;font-size:36px;font-weight:500">Цена видна сразу: <b>2&nbsp;500&nbsp;₽</b> по&nbsp;городу</div>
+ <div class="note sub onph" style="top:1260px;right:610px;text-align:left;font-size:36px;font-weight:500">Кнопка «Позвонить» <b>всегда под пальцем</b></div>
+ <div class="note sub onph" style="top:1460px;right:610px;text-align:left;font-size:36px;font-weight:500">Рекламу в&nbsp;Директе <b>веду сама</b></div>
+</section>
+
+<!-- 4. Цены до городов: кусок сайта карточкой -->
+<section class="story" id="g2-04">
+ <div class="band top"></div>
+ <div class="chap"><img src="img/hl/raboty.jpg" alt=""><span>Глава 2 · Работы</span></div>
+ <img class="orn-c" src="img/orig/ugolok-krasnyi.png" alt="" style="right:-10px;top:230px;width:240px;transform:scaleX(-1)">
+ <div class="title rus" style="top:420px;font-size:92px;right:240px">Цена до&nbsp;звонка</div>
+ <div class="sub" style="top:640px;font-size:44px">Сколько стоит доехать до&nbsp;своего города, видно сразу. <b>Без звонка «а&nbsp;сколько?»</b></div>
+ <div class="site" style="left:80px;top:850px;width:520px;transform:rotate(-2deg)"><img src="img/saity/evakuator-ceny-tel.png" alt=""></div>
+ <div class="corgi" style="right:70px;top:1250px;width:330px;height:330px"><img src="img/orig/korgi-klyuchi.jpg" alt="" style="object-position:72% 30%;transform:scale(1.7);transform-origin:72% 32%"></div>
+ <div class="bubble" style="right:50px;top:980px;max-width:380px">До Симферополя ≈&nbsp;14&nbsp;250&nbsp;₽, корги проверил</div>
+</section>
+
+<!-- 5. Сайт застройщика на ноутбуке у корги -->
+<section class="story ph" id="g2-05" style="--pb:#be9e87;--pb2:#dabeaa;--y1:28%;--y2:40%">
+ <img class="photo fadeTB" src="img/orig/korgi-noutbuk-vikulov.png" alt="" style="left:-477px;top:600px;width:1920px">
+ <div class="band top"></div>
+ <div class="chap"><img src="img/hl/raboty.jpg" alt=""><span>Глава 2 · Работы</span></div>
+ <div class="title rus" style="top:420px;font-size:88px">Застройщик под&nbsp;Иркутском</div>
+ <div class="sub" style="top:640px;font-size:44px;right:440px">Свои посёлки и&nbsp;агентство <b>на&nbsp;одном сайте</b></div>
+ <div class="note sub onph" style="top:900px;right:560px;text-align:left;font-size:36px;font-weight:500">Заявки приходят <b>в&nbsp;Max и&nbsp;на&nbsp;почту</b></div>
+ <div class="note sub onph" style="top:1060px;right:560px;text-align:left;font-size:36px;font-weight:500">Метрика считает <b>каждую заявку</b></div>
+</section>
+
+<!-- 6. Квиз застройщика: корги в каске с бульдозером -->
+<section class="story ph" id="g2-06" style="--pb:#c6a691;--pb2:#dcbfac;--y1:40%;--y2:54%">
+ <img class="photo fadeT" src="img/orig/korgi-buldozer.jpg" alt="" style="left:0;top:880px;width:1080px">
+ <div class="band top"></div>
+ <div class="chap"><img src="img/hl/raboty.jpg" alt=""><span>Глава 2 · Работы</span></div>
+ <div class="title rus" style="top:420px;font-size:92px">Квиз вместо формы</div>
+ <div class="sub" style="top:640px;font-size:44px">Три вопроса, и&nbsp;заявка приходит <b>уже с&nbsp;задачей</b>: купить, построить или продать</div>
+ <div class="site" style="left:70px;top:860px;width:540px;transform:rotate(-2deg)"><img src="img/saity/vikulov-kviz-tel.png" alt=""></div>
+ <div class="bubble" style="right:40px;top:900px;max-width:360px">Каску взял как у&nbsp;заказчика</div>
+</section>
+
+<!-- 7. Буква У -->
+<section class="story bordo" id="g2-07">
+ <img class="lace" src="img/orig/kruzhevo-ugolok.png" alt="" style="left:-20px;top:-20px;width:430px">
+ <img class="lace" src="img/orig/kruzhevo-ugolok.png" alt="" style="right:-20px;bottom:-20px;width:430px;transform:rotate(180deg)">
+ <div class="chap"><img src="img/hl/raboty.jpg" alt=""><span>Глава 2 · Работы</span></div>
+ <img class="lace" src="img/orig/kruzhevo-kokoshnik.png" alt="" style="left:170px;top:430px;width:740px">
+ <div class="rus" style="position:absolute;left:0;right:0;top:870px;text-align:center;font-size:270px;color:#fbf1e7">У</div>
+ <div class="title rus" style="top:1160px;font-size:84px;text-align:center">Вторая буква ваша</div>
+ <div class="tiles dark" style="top:1370px;transform:scale(.62);transform-origin:center top"><div class="tile on">Щ</div><div class="tile on">У</div><div class="tile">?</div><div class="tile">?</div></div>
+ <div class="next" style="top:1520px"><img src="img/hl/kak-po-maslu.jpg" alt=""><div>Осталось две. Глава 3 ждёт в&nbsp;<b>«Как по&nbsp;маслу» →</b></div></div>
 </section>
 
 <!-- ГЛАВА 3. КАК ПО МАСЛУ -->
