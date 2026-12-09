@@ -227,6 +227,11 @@ footer button{background:none;border:0;padding:0;color:var(--muted);text-decorat
 /* окна */
 dialog{width:min(520px,calc(100vw - 32px));border:1px solid var(--line2);border-radius:22px;background:var(--surface);color:var(--ink);padding:20px}
 dialog::backdrop{background:rgb(5 8 12 / .72);backdrop-filter:blur(4px)}
+dialog:not([open]){display:none}
+/* старые iPhone (iOS до 15.4) не знают окон dialog: показываем их сами поверх страницы */
+.nodlg dialog[open]{display:block;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1000;max-height:92vh;overflow:auto;margin:0;box-shadow:0 0 0 100vmax rgb(5 8 12 / .8)}
+/* на телефонах фото посёлка открывается касанием (iPhone иначе не считает его кнопкой) */
+@media (hover:none){.v .ph{cursor:pointer}}
 dialog h3{font-size:20px;margin-bottom:10px}
 dialog p{color:var(--muted);font-size:14.5px;margin-bottom:8px}
 .msg{background:#0B2E21;border:1px solid #1C5A40;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:14.5px;line-height:1.55;white-space:pre-line;margin:10px 0 14px}
@@ -752,6 +757,13 @@ ym(114968871,'init',{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:tr
 </dialog>
 
 <script>
+/* старые браузеры без окон dialog: те же showModal и close своими силами */
+(function(){if(window.HTMLDialogElement&&HTMLDialogElement.prototype.showModal)return;
+  document.documentElement.classList.add('nodlg');
+  document.querySelectorAll('dialog').forEach(d=>{d.open=false;
+    d.showModal=function(){this.setAttribute('open','');this.open=true};
+    d.close=function(){if(!this.open)return;this.removeAttribute('open');this.open=false;this.dispatchEvent(new Event('close'))};
+    d.querySelectorAll('form[method="dialog"]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();d.close()}));});})();
 /* окна: политика, документы и фото */
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.open).showModal()));
 const view=document.getElementById('view');
@@ -776,6 +788,7 @@ let gal=null,gi=0;
     const g=ph.dataset.show,idx=ph.dataset.slides.split(',').map(Number),list=idx.map(i=>GAL[g][i][0]);
     let cur=0,timer=null,visible=false;
     ph.dataset.gal=g;ph.dataset.i=idx[0];
+    ph.onclick=function(){}; /* iPhone: касание по фото доходит до общего обработчика окна галереи */
     const sl=document.createElement('span');sl.className='sl';ph.prepend(sl);
     const dots=document.createElement('span');dots.className='dots';dots.innerHTML=list.map((_,i)=>'<i class="'+(i?'':'on')+'"></i>').join('');ph.append(dots);
     function next(){

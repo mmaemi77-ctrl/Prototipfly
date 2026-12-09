@@ -2,6 +2,7 @@
 // Приём заявок с сайта.
 // 1) Копия каждой заявки сохраняется на сервере: data/leads.csv (не теряется никогда).
 // 2) Письмо на рабочую почту (MAIL_TO в config.php, можно несколько адресов через запятую).
+//    Надёжнее через почтовый ящик с паролем: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS (mailer.php).
 // 3) Telegram, если с хостинга есть доступ к api.telegram.org (с российских серверов в 2026 часто нет).
 // 4) Max: бот пишет в групповой чат (MAX_TOKEN, MAX_CHAT_ID, при смене адреса API — MAX_API).
 header('Content-Type: application/json; charset=utf-8');
@@ -31,17 +32,14 @@ $f = @fopen($dir . '/leads.csv', 'a'); if ($f) { fputcsv($f, $row, ';'); fclose(
 $msg = "Заявка с сайта Дениса Викулова\n\n" . $text . "\n\n" . date('d.m.Y H:i');
 $sent = [];
 
-// 2. почта
+// 2. почта: через ящик с паролем (SMTP_* в config.php) или функцией mail() хостинга, см. mailer.php
 $mailTo = (defined('MAIL_TO') && strpos(MAIL_TO, '@') !== false) ? MAIL_TO : 'Dvikulov77@mail.ru'; // почта Дениса по умолчанию
-if ($mailTo) {
-  $from = defined('MAIL_FROM') ? MAIL_FROM : 'noreply@vikulov-dom.ru';
-  $kind = strtok($text, "\n");
-  $subj = '=?UTF-8?B?' . base64_encode('Заявка с сайта: ' . trim(str_replace('•', '', $kind)) . ', ' . $name) . '?=';
-  $headers = "From: =?UTF-8?B?" . base64_encode('Сайт Дениса Викулова') . "?= <$from>\r\n"
-           . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: 8bit\r\n";
-  foreach (array_filter(array_map('trim', explode(',', $mailTo))) as $to) {
-    if (@mail($to, $subj, $msg, $headers, '-f' . $from)) $sent[] = 'mail';
-  }
+if ($mailTo && is_file(__DIR__ . '/mailer.php')) {
+  require_once __DIR__ . '/mailer.php';
+  $kind = trim(str_replace('•', '', strtok($text, "\n")));
+  $mlog = [];
+  if (site_mail($mailTo, 'Заявка с сайта: ' . $kind . ', ' . $name, $msg, 'Сайт Дениса Викулова', $mlog)) $sent[] = 'mail';
+  else @file_put_contents($dir . '/mail-error.txt', date('c') . "\n" . implode("\n", $mlog) . "\n\n", FILE_APPEND);
 }
 
 // 3. Telegram (необязательно)

@@ -8,7 +8,7 @@ config.php с пустыми полями: токен бота вписывае�
 import os, re, sys, zipfile
 src = os.path.abspath(sys.argv[1]); out = os.path.abspath(sys.argv[2])
 pages = [p for p in ('index.html', 'politika.html', 'soglasie.html') if os.path.exists(os.path.join(src, p))]
-extra = ['send.php', 'tg-id.php', 'max-id.php', '.htaccess', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'favicon-48.png',
+extra = ['send.php', 'mailer.php', 'pochta-test.php', 'tg-id.php', 'max-id.php', '.htaccess', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'favicon-48.png',
          'favicon-512.png', 'apple-touch-icon.png', 'og-glavnyi.jpg', 'data/.htaccess', 'fonts/fonts.css']
 files = set(pages) | {f for f in extra if os.path.exists(os.path.join(src, f))}
 import glob

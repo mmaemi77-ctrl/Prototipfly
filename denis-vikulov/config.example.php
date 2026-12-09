@@ -5,3 +5,8 @@ define('TG_TOKEN', 'ВСТАВИТЬ_ТОКЕН');             // Telegram (ес
 define('TG_CHAT_ID', 'ВСТАВИТЬ_НОМЕР_ГРУППЫ');
 define('MAX_TOKEN', 'ВСТАВИТЬ_ТОКЕН_MAX');           // Max: ключ бота
 define('MAX_CHAT_ID', 'ВСТАВИТЬ_НОМЕР_ЧАТА_MAX');      // покажет max-id.php
+// Письма через почтовый ящик с паролем (надёжнее mail(), письма не уходят в спам). Проверка: /pochta-test.php
+define('SMTP_HOST', 'smtp.spaceweb.ru');            // для ящика на mail.ru: smtp.mail.ru
+define('SMTP_PORT', 465);
+define('SMTP_USER', 'zayavki@vikulov-dom.ru');      // ящик, от имени которого уходят письма
+define('SMTP_PASS', 'ПАРОЛЬ');                      // пароль ящика (для mail.ru: пароль для внешних приложений)

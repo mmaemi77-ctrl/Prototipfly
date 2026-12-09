@@ -2,6 +2,8 @@ User-agent: *
 Disallow: /send.php
 Disallow: /tg-id.php
 Disallow: /max-id.php
+Disallow: /pochta-test.php
+Disallow: /mailer.php
 Disallow: /data/
 Allow: /
 
