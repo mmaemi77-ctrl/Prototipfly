@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Гайд «Скатерть-самобранка»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Гайд-подарок за слово ЩУКА: 9 слайдов 1080×1350 (4:5, хорошо читаются в директе).
+   Стиль как у сторис актуальных: крем, бордо, вышитая кайма, Ruslan Display + Jost.
+   Примеры с живых сайтов Анастасии: эвакуатор в Джанкое и застройщик под Иркутском.
+   Пересобрать: node _instrumenty/gayd.js (картинки в profil-formi/gayd/ и PDF). */
+@page{size:1080px 1350px;margin:0}
+:root{--bg:#f4e2d3;--bur:#6e1020;--red:#a8142a;--ink:#3a2420;--soft:#7a5f57}
+*{box-sizing:border-box;margin:0}
+body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-family:Jost,sans-serif}
+@media print{body{display:block;padding:0;background:none}.slide{break-after:page}}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);flex:none}
+.rus{font-family:"Ruslan Display",Georgia,serif;font-weight:400;color:var(--bur);line-height:1.04}
+.band{position:absolute;left:0;right:0;top:56px;height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='46'%3E%3Cpath d='M36 6l15 17-15 17-15-17z' fill='none' stroke='%23a8142a' stroke-width='4'/%3E%3Ccircle cx='36' cy='23' r='5' fill='%23a8142a'/%3E%3Cpath d='M0 23h18M54 23h18' stroke='%23a8142a' stroke-width='4'/%3E%3Ccircle cx='3' cy='8' r='2.5' fill='%236e1020'/%3E%3Ccircle cx='3' cy='38' r='2.5' fill='%236e1020'/%3E%3C/svg%3E") repeat-x center;opacity:.85}
+.kick{position:absolute;left:80px;top:140px;display:flex;align-items:center;gap:10px;font:600 28px/1 Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.kick span{margin-right:12px}
+.kick i{width:30px;height:9px;border-radius:5px;background:#a8142a33}
+.kick i.on{background:var(--red)}
+.title{position:absolute;left:80px;right:80px;top:200px;font-size:80px}
+.name{position:absolute;left:80px;top:410px;font:600 38px/1 Jost,sans-serif;color:#fbf1e7;background:var(--bur);border-radius:999px;padding:18px 32px}
+.txt{position:absolute;left:80px;width:500px;top:500px;font:400 38px/1.32 Jost,sans-serif}
+.txt b{font-weight:600;color:var(--bur)}
+.check{position:absolute;left:80px;width:500px;bottom:150px;background:#fbf1e7;border:4px dashed #a8142a88;border-radius:30px;padding:26px 30px}
+.check .rus{font-size:36px;color:var(--red);margin-bottom:10px}
+.check p{font:500 34px/1.3 Jost,sans-serif;color:var(--ink)}
+.ex{position:absolute;right:70px;width:400px;top:420px}
+.ex .cap{font:500 26px/1.3 Jost,sans-serif;color:var(--soft);margin-top:22px;text-align:center}
+.mob{border:14px solid #1d1416;border-radius:56px;overflow:hidden;background:#0a0d16;box-shadow:0 40px 70px -24px #3a0a12aa}
+.mob img,.site img{display:block;width:100%}
+.site{border-radius:34px;overflow:hidden;background:#0a0d16;box-shadow:0 0 0 6px #fbf1e7,0 0 0 10px var(--bur),0 40px 70px -24px #3a0a12aa}
+.foot{position:absolute;left:80px;right:80px;bottom:52px;display:flex;justify-content:space-between;font:600 26px/1 Jost,sans-serif;letter-spacing:.08em;color:var(--soft)}
+.orn-c{position:absolute;pointer-events:none}
+.lace{position:absolute;pointer-events:none}
+/* обложка */
+.cover{background:linear-gradient(to bottom,#efe0d2 0,#efe0d2 38%,#d0aba4 52%,#eccbc2 100%)}
+.fadeT{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%);mask-image:linear-gradient(to bottom,transparent 0,#000 12%)}
+.chips{position:absolute;left:80px;display:flex;flex-wrap:wrap;gap:14px;right:80px}
+.chip{font:600 30px/1 Jost,sans-serif;color:var(--bur);background:#fbf1e7e6;border:3px solid var(--bur);border-radius:999px;padding:14px 24px}
+/* чек-лист */
+.list{position:absolute;left:80px;right:80px;top:490px;display:flex;flex-direction:column;gap:14px}
+.list div{display:flex;align-items:center;gap:24px;font:500 34px/1.2 Jost,sans-serif}
+.list div::before{content:"";flex:none;width:46px;height:46px;border:5px solid var(--bur);border-radius:12px;background:#fbf1e7}
+.final{position:absolute;left:60px;right:60px;bottom:100px;background:radial-gradient(120% 120% at 30% 30%,#86182b,#6e1020 60%,#4e0a16);color:#fbf1e7;border-radius:36px;padding:30px 300px 30px 40px;font:500 32px/1.3 Jost,sans-serif}
+.final b{font-weight:700;color:#fff}
+.corgi{position:absolute;border-radius:50%;overflow:hidden;box-shadow:0 0 0 8px var(--bg),0 0 0 14px var(--red)}
+.corgi img{width:100%;height:100%;object-fit:cover;display:block}
+</style>
+</head>
+<body>
+
+<!-- 1. Обложка: стол с ноутбуком и есть скатерть-самобранка -->
+<section class="slide cover" id="s01">
+ <img class="fadeT" src="img/orig/ya-stol-noutbuk-pole.jpg" alt="" style="position:absolute;left:-90px;top:470px;width:1260px">
+ <div class="band"></div>
+ <img class="orn-c" src="img/orig/ugolok-krasnyi.png" alt="" style="right:-10px;top:110px;width:230px;transform:scaleX(-1)">
+ <div class="kick">Подарок за слово ЩУКА</div>
+ <div class="title rus" style="font-size:104px;right:230px">Скатерть-самобранка</div>
+ <div class="txt" style="top:440px;width:auto;right:80px;font-size:44px">7 блоков сайта, которые <b>принимают заявки без&nbsp;вас</b></div>
+ <div class="chips" style="top:1180px"><span class="chip">Примеры с&nbsp;живых сайтов</span><span class="chip">Чек-лист в&nbsp;конце</span></div>
+</section>
+
+<!-- 2. Первый экран -->
+<section class="slide" id="s02">
+ <div class="band"></div>
+ <div class="kick"><span>Блок 1 из 7</span><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="title rus">Встречают по&nbsp;одёжке</div>
+ <div class="name">Первый экран</div>
+ <div class="txt">За&nbsp;3&nbsp;секунды человек решает, остаться или закрыть. Первый экран отвечает: <b>что вы делаете, где и&nbsp;почему вы</b></div>
+ <div class="check"><div class="rus">Проверьте</div><p>Закройте ладонью название. Понятно, чем вы занимаетесь?</p></div>
+ <div class="ex"><div class="mob"><img src="img/saity/evakuator-tel.png" alt=""></div><div class="cap">Эвакуатор: время приезда и&nbsp;цена видны сразу</div></div>
+ <div class="foot"><span>FOR.MI · сайты для бизнеса</span><span>2 / 9</span></div>
+</section>
+
+<!-- 3. Кнопка заявки -->
+<section class="slide" id="s03">
+ <div class="band"></div>
+ <div class="kick"><span>Блок 2 из 7</span><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="title rus">Куй железо, пока горячо</div>
+ <div class="name">Кнопка заявки</div>
+ <div class="txt">Одна главная кнопка: «Позвонить», «Записаться» или «Рассчитать». На&nbsp;телефоне <b>её видно без прокрутки</b>. Пять кнопок рядом путают</div>
+ <div class="check"><div class="rus">Проверьте</div><p>Откройте сайт с&nbsp;телефона. Кнопку видно, не&nbsp;листая?</p></div>
+ <div class="ex"><div class="mob"><img src="img/saity/vikulov-tel.png" alt=""></div><div class="cap">Застройщик: кнопка на&nbsp;первом экране</div></div>
+ <div class="foot"><span>FOR.MI · сайты для бизнеса</span><span>3 / 9</span></div>
+</section>
+
+<!-- 4. Услуги и цены -->
+<section class="slide" id="s04">
+ <div class="band"></div>
+ <div class="kick"><span>Блок 3 из 7</span><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+ <div class="title rus">Уговор дороже денег</div>
+ <div class="name">Услуги и&nbsp;цены «от»</div>
+ <div class="txt">Человек сам видит, по&nbsp;карману ли, и&nbsp;<b>не&nbsp;пишет в&nbsp;директ «сколько?»</b> Даже «от&nbsp;1&nbsp;500&nbsp;₽» лучше, чем «цена по&nbsp;запросу»</div>
+ <div class="check"><div class="rus">Проверьте</div><p>У&nbsp;каждой услуги есть цена «от»?</p></div>
+ <div class="ex" style="top:440px"><div class="site"><img src="img/saity/evakuator-ceny-tel.png" alt=""></div><div class="cap">Эвакуатор: цена до&nbsp;каждого города</div></div>
+ <div class="foot"><span>FOR.MI · сайты для бизнеса</span><span>4 / 9</span></div>
+</section>
+
+<!-- 5. Заявка в любое время -->
+<section class="slide" id="s05">
+ <div class="band"></div>
+ <div class="kick"><span>Блок 4 из 7</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+ <div class="title rus">Дорога ложка к&nbsp;обеду</div>
+ <div class="name">Заявка в&nbsp;любое время</div>
+ <div class="txt">Клиент выбирает в&nbsp;23:00 и&nbsp;уходит к&nbsp;тому, кто ответил. Форма или квиз <b>принимают заявку, пока вы спите</b>, и&nbsp;присылают её ВКонтакте, в&nbsp;Max или на&nbsp;почту</div>
+ <div class="check"><div class="rus">Проверьте</div><p>Можно оставить заявку, не&nbsp;дожидаясь вашего ответа?</p></div>
+ <div class="ex" style="top:460px"><div class="site"><img src="img/saity/vikulov-kviz-tel.png" alt=""></div><div class="cap">Застройщик: три вопроса вместо формы</div></div>
+ <div class="foot"><span>FOR.MI · сайты для бизнеса</span><span>5 / 9</span></div>
+</section>
+
+<!-- 6. Работы и отзывы -->
+<section class="slide" id="s06">
+ <div class="band"></div>
+ <div class="kick"><span>Блок 5 из 7</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+ <div class="title rus">Добрая слава лучше богатства</div>
+ <div class="name" style="top:430px">Работы и&nbsp;отзывы</div>
+ <div class="txt" style="top:520px">Фото работ, до&nbsp;и&nbsp;после, отзывы с&nbsp;Авито или Яндекс Карт. <b>Чужие слова продают лучше</b>, чем «мы&nbsp;профессионалы»</div>
+ <div class="check"><div class="rus">Проверьте</div><p>На&nbsp;сайте есть хотя&nbsp;бы 3&nbsp;отзыва и&nbsp;6&nbsp;фото работ?</p></div>
+ <div class="ex" style="top:470px"><div class="site"><img src="img/saity/evakuator-otzyvy-tel.png" alt=""></div><div class="cap">Эвакуатор: отзывы с&nbsp;Авито</div></div>
+ <div class="foot"><span>FOR.MI · сайты для бизнеса</span><span>6 / 9</span></div>
+</section>
+
+<!-- 7. Как найти -->
+<section class="slide" id="s07">
+ <div class="band"></div>
+ <div class="kick"><span>Блок 6 из 7</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+ <div class="title rus">Пойди туда, не&nbsp;знаю куда</div>
+ <div class="name" style="top:430px">Как вас найти</div>
+ <div class="txt" style="top:520px">Так быть не&nbsp;должно. Адрес, график и&nbsp;кнопки Яндекс Карт и&nbsp;2ГИС: <b>маршрут открывается в&nbsp;один тап</b>. Салонам, кафе и&nbsp;базам отдыха это особенно важно</div>
+ <div class="check"><div class="rus">Проверьте</div><p>Маршрут к&nbsp;вам открывается одним нажатием?</p></div>
+ <div class="ex" style="top:470px"><div class="site"><img src="img/saity/vikulov-kontakty-tel.png" alt=""></div><div class="cap">Застройщик: офис, 2ГИС и&nbsp;Яндекс Карты</div></div>
+ <div class="foot"><span>FOR.MI · сайты для бизнеса</span><span>7 / 9</span></div>
+</section>
+
+<!-- 8. Ответы на вопросы -->
+<section class="slide" id="s08">
+ <div class="band"></div>
+ <div class="kick"><span>Блок 7 из 7</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+ <div class="title rus">Спрос не&nbsp;бьёт в&nbsp;нос</div>
+ <div class="name">Ответы на&nbsp;вопросы</div>
+ <div class="txt">5–7 вопросов, которые вам задают каждый день: сколько ждать, как оплатить, есть&nbsp;ли доставка. <b>Ответ на&nbsp;сайте</b> экономит вам десятки одинаковых переписок</div>
+ <div class="check"><div class="rus">Проверьте</div><p>Выпишите 5&nbsp;вопросов из&nbsp;директа. На&nbsp;сайте есть ответы?</p></div>
+ <div class="ex" style="top:440px"><div class="site"><img src="img/saity/evakuator-voprosy-tel.png" alt=""></div><div class="cap">Эвакуатор: что спрашивают чаще всего</div></div>
+ <div class="foot"><span>FOR.MI · сайты для бизнеса</span><span>8 / 9</span></div>
+</section>
+
+<!-- 9. Чек-лист -->
+<section class="slide" id="s09">
+ <div class="band"></div>
+ <img class="orn-c" src="img/orig/ugolok-krasnyi.png" alt="" style="right:-10px;top:110px;width:230px;transform:scaleX(-1)">
+ <div class="kick">Чек-лист</div>
+ <div class="title rus" style="right:230px">Проверьте свой сайт</div>
+ <div class="txt" style="top:385px;width:auto;right:80px;font-size:32px;color:var(--soft)">Нет сайта? Пройдитесь так по&nbsp;профилю или карточке в&nbsp;Яндекс Картах</div>
+ <div class="list">
+  <div>С&nbsp;первого экрана ясно, что вы делаете и&nbsp;где</div>
+  <div>Кнопка заявки видна на&nbsp;телефоне сразу</div>
+  <div>У&nbsp;услуг есть цены «от»</div>
+  <div>Заявку можно оставить ночью</div>
+  <div>Есть фото работ и&nbsp;отзывы</div>
+  <div>Маршрут открывается в&nbsp;один тап</div>
+  <div>Есть ответы на&nbsp;частые вопросы</div>
+ </div>
+ <div class="final">Меньше пяти галочек? Заявки, скорее всего, утекают. Напишите <b>«САЙТ»</b>, покажу, каким может быть ваш</div>
+ <div class="corgi" style="right:70px;bottom:92px;width:240px;height:240px"><img src="img/orig/korgi-karandash.jpg" alt="" style="object-position:60% 35%;transform:scale(1.5);transform-origin:60% 38%"></div>
+ <div class="foot" style="bottom:46px"><span>FOR.MI · @for.mi_site</span><span>9 / 9</span></div>
+</section>
+
+</body>
+</html>

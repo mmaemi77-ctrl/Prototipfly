@@ -38,6 +38,12 @@
 
 Матрёшки вырезаны из matryoshki.png в img/molva/matr-*.png. У фото, где кокошник у самого края, сверху дорисован фон: *-pole.jpg.
 
+## Гайд «Скатерть-самобранка» (подарок за ЩУКА)
+- `gayd.html`, 9 слайдов 1080×1350 (4:5, для директа): обложка, 7 блоков с пословицами и примерами с сайтов эвакуатора и застройщика, чек-лист. Пересобрать: `node _instrumenty/gayd.js`.
+- Готовое в `gayd/`: 01.png–09.png для директа и skatert-samobranka.pdf для Telegram.
+- Блок «Заявка в любое время» обещает заявки ВКонтакте, в Max или на почту (в концепте был WhatsApp, убрали по правилу из CLAUDE.md).
+- В отзывах эвакуатора взяты только две карточки отзывов, без блока рейтинга с именем владельца.
+
 ## Раскладка реквизита по главам
 - Знакомство: ya-sidit-lico, ya-stoit-noutbuk, korgi-pizza (опрос), korgi-telefon-pustoy (буква Щ на экране).
 - Работы (сделано): ya-noutbuk-korgi-svistok-2, korgi-lapa, korgi-telefon-pustoy (эвакуатор), korgi-klyuchi, korgi-noutbuk-pustoy (застройщик), korgi-buldozer. Свободны: ya-planshet-pustoy, ya-stol-noutbuk, ya-derzhu-korgi-1.
