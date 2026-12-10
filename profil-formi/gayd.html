@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Гайд-подарок за слово ЩУКА: 9 слайдов 1080×1350 (4:5, хорошо читаются в директе).
+/* Гайд «Скатерть-самобранка»: карусель в ленту, 9 слайдов 1080×1350 (4:5). С 10 декабря не подарок за ЩУКУ.
    Стиль как у сторис актуальных: крем, бордо, вышитая кайма, Ruslan Display + Jost.
    Примеры с живых сайтов Анастасии: эвакуатор в Джанкое и застройщик под Иркутском.
    Пересобрать: node _instrumenty/gayd.js (картинки в profil-formi/gayd/ и PDF). */
@@ -17,7 +17,7 @@ body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-fami
 @media print{body{display:block;padding:0;background:none}.slide{break-after:page}}
 .slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);flex:none}
 .rus{font-family:"Ruslan Display",Georgia,serif;font-weight:400;color:var(--bur);line-height:1.04}
-.band{position:absolute;left:0;right:0;top:56px;height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='46'%3E%3Cpath d='M36 6l15 17-15 17-15-17z' fill='none' stroke='%23a8142a' stroke-width='4'/%3E%3Ccircle cx='36' cy='23' r='5' fill='%23a8142a'/%3E%3Cpath d='M0 23h18M54 23h18' stroke='%23a8142a' stroke-width='4'/%3E%3Ccircle cx='3' cy='8' r='2.5' fill='%236e1020'/%3E%3Ccircle cx='3' cy='38' r='2.5' fill='%236e1020'/%3E%3C/svg%3E") repeat-x center;opacity:.85}
+.band{position:absolute;left:0;right:0;top:48px;height:62px;background:url("img/ryabina.webp") repeat-x center/auto 62px}
 .kick{position:absolute;left:80px;top:140px;display:flex;align-items:center;gap:10px;font:600 28px/1 Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
 .kick span{margin-right:12px}
 .kick i{width:30px;height:9px;border-radius:5px;background:#a8142a33}
@@ -59,7 +59,7 @@ body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-fami
  <img class="fadeT" src="img/orig/ya-stol-noutbuk-pole.jpg" alt="" style="position:absolute;left:-90px;top:470px;width:1260px">
  <div class="band"></div>
  <img class="orn-c" src="img/orig/ugolok-krasnyi.png" alt="" style="right:-10px;top:110px;width:230px;transform:scaleX(-1)">
- <div class="kick">Подарок за слово ЩУКА</div>
+ <div class="kick">Сохраните себе</div>
  <div class="title rus" style="font-size:104px;right:230px">Скатерть-самобранка</div>
  <div class="txt" style="top:440px;width:auto;right:80px;font-size:44px">7 блоков сайта, которые <b>принимают заявки без&nbsp;вас</b></div>
  <div class="chips" style="top:1180px"><span class="chip">Примеры с&nbsp;живых сайтов</span><span class="chip">Чек-лист в&nbsp;конце</span></div>
