@@ -4,13 +4,15 @@
 Читает выгрузки хранилищ (ArtifactData / db_list с as_file) и git всех веток,
 печатает сводку за день: касания рассылки, ответы клиентов, работа сессий.
 
-    python3 _instrumenty/otchet.py --tracker <файл трекера> --status <файл отметок> [--date 2026-12-09]
+    python3 _instrumenty/otchet.py --tracker <файл трекера> --status <файл отметок> [--status <ещё страница>] [--date 2026-12-09]
 
 Трекер «Мои клиенты»: артефакт CzgWNWUNhT8ciAFcdFMztu, коллекция clients.
-Отметки рассылки: артефакт Pmkp4Anf3rZrEPbegvKnAq, коллекция status.
+Отметки рассылки: артефакт Pmkp4Anf3rZrEPbegvKnAq, коллекция status; у каждой новой
+страницы рассылки (ссылки в rassylka/PEREDACHA.md) своя коллекция status, --status можно повторять.
 Дата по Крыму (UTC+3), без неё сегодняшняя.
 """
 import argparse
+import glob
 import json
 import subprocess
 from datetime import datetime, timedelta, timezone
@@ -48,7 +50,7 @@ def short(text, n=160):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--tracker', required=True)
-    ap.add_argument('--status', required=True)
+    ap.add_argument('--status', required=True, action='append')
     ap.add_argument('--date')
     a = ap.parse_args()
 
@@ -61,10 +63,17 @@ def main():
 
     tracker = read_dump(a.tracker)
     names = {d['id']: d['data'].get('name', d['id']) for d in tracker}
+    for path in glob.glob('rassylka/*/klienty.json'):
+        try:
+            for c in json.load(open(path, encoding='utf-8')).get('clients', []):
+                if c.get('id') and c.get('name'):
+                    names.setdefault(c['id'], c['name'])
+        except (OSError, ValueError, AttributeError):
+            pass
     name_of = lambda i: names.get(i.replace('_', '-'), names.get(i, i))  # noqa: E731
 
     # --- Отметки на странице рассылки ---
-    status = read_dump(a.status)
+    status = [s for path in a.status for s in read_dump(path)]
     first, pings, read_today, replied_today, paid_today = [], [], [], [], []
     tot = dict(first=0, ping=0, read=0, replied=0, paid=0)
     for s in status:
@@ -125,7 +134,7 @@ def main():
     print('\n## Трекер: в работе и оплате')
     for c in tracker:
         d = c['data']
-        if d.get('status') == 'оплата':
+        if d.get('status') in ('оплата', 'deal'):
             print(f'- {d.get("name")}: {short(d.get("price", ""), 300)}')
 
     # --- Git: что сделали сессии ---
