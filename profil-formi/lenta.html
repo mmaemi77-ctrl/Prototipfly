@@ -80,6 +80,71 @@ body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-fami
 .notif i{flex:none;width:58px;height:58px;border-radius:16px;background:var(--bur);display:grid;place-items:center;font:normal 600 30px/1 Jost;color:#fbf1e7}
 .notif b{display:block;font-weight:600;color:var(--bur)}
 .el{position:absolute;pointer-events:none;display:block}
+.dk .foot{color:#e2c2b8}
+.night{background:radial-gradient(120% 80% at 20% 15%,#4b0d14 0,#2c0609 70%)}
+.bord{background:radial-gradient(120% 90% at 30% 20%,#7a141d 0,#560a11 75%)}
+.snow{background:linear-gradient(to bottom,#f6ece4,#ecdcd2)}
+.photo{position:absolute;border-radius:36px;overflow:hidden;box-shadow:0 30px 60px -24px #000a}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.circ{position:absolute;border-radius:50%;overflow:hidden;box-shadow:0 0 0 8px var(--bg),0 0 0 14px var(--red)}
+.dk .circ{box-shadow:0 0 0 8px #2c0609,0 0 0 14px #f3b9ae}
+.circ img{display:block;width:100%;height:100%;object-fit:cover}
+.chat{position:absolute;display:flex;flex-direction:column;gap:18px}
+.chat div{align-self:flex-start;background:#fbf1e7;color:var(--ink);border-radius:30px 30px 30px 8px;padding:18px 26px;font:500 31px/1.25 Jost,sans-serif;box-shadow:0 16px 30px -14px #000a}
+.chat.r div{align-self:flex-end;border-radius:30px 30px 8px 30px}
+.chat small{display:block;font:500 22px/1.2 Jost,sans-serif;color:var(--soft);margin-top:6px}
+.vs{position:absolute;left:80px;right:80px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.vs>div{border-radius:30px;padding:30px;font:500 32px/1.3 Jost,sans-serif}
+.vs .was{border:4px dashed #a8142a77;color:var(--ink)}
+.vs .now{background:#fbf1e7;border:4px solid var(--bur);color:var(--ink)}
+.vs strong{display:block;font:400 38px/1.1 "Ruslan Display",serif;color:var(--bur);margin-bottom:12px}
+.dk .vs .was{color:#f0d9cf;border-color:#f3b9ae99}
+.dk .vs .was strong{color:#f3b9ae}
+.pike{position:absolute;left:80px;right:80px;display:flex;align-items:center;gap:26px;font:500 30px/1.28 Jost,sans-serif;color:var(--ink)}
+.pike img{width:210px;flex:none}
+.pike b{color:var(--bur);font-weight:600}
+.dk .pike{color:#f0d9cf}.dk .pike b{color:#fff}
+.mk{position:absolute;border:14px solid #1d1416;border-radius:56px;background:#fbf7f2;overflow:hidden;box-shadow:0 40px 70px -24px #3a0a12aa;font-family:Jost,sans-serif;color:#3b2a22}
+.mk .bar{display:flex;justify-content:space-between;align-items:center;padding:24px 28px 16px;font:600 26px/1 Jost,sans-serif;letter-spacing:.06em}
+.mk .hero{display:block;width:100%;height:220px;object-fit:cover}
+.mk .h{font:italic 400 40px/1.12 Georgia,serif;padding:24px 28px 8px}
+.mk .p{font:400 24px/1.35 Jost,sans-serif;color:#7a6a60;padding:0 28px}
+.mk .btn{margin:22px 28px;border:2px solid #3b2a22;border-radius:12px;padding:16px;text-align:center;font:500 24px/1.2 Jost,sans-serif}
+.mk .sec{margin:0 28px;padding:20px 0;border-top:1px solid #e5d9cc;font:600 28px/1.2 Jost,sans-serif}
+.mk .sec span{display:block;font:400 21px/1.35 Jost,sans-serif;color:#8a7a70;margin-top:6px}
+.mk .tiny{font:400 15px/1.2 Jost,sans-serif;color:#b3a69c;padding:14px 28px;text-align:center}
+.ram{position:absolute;pointer-events:none}
+.note3{position:absolute;font:500 32px/1.3 Jost,sans-serif;color:var(--ink)}
+.note3 .rus{font-size:36px;color:var(--red);margin-bottom:10px}
+.note3.ok{background:#fbf1e7;border:4px solid var(--bur);border-radius:30px;padding:24px 28px}
+.form{position:absolute;background:#fbf1e7;border-radius:30px;padding:26px 28px;font:500 24px/1.2 Jost,sans-serif;color:var(--soft)}
+.form .rus{font-size:32px;color:var(--bur);margin-bottom:14px}
+.form i{display:block;height:34px;border:2px solid #d6c2b4;border-radius:10px;margin-top:9px;padding:5px 12px;font:normal 400 19px/1.2 Jost,sans-serif;color:#a8968a}
+.form u{display:block;text-decoration:none;margin-top:14px;background:var(--bur);color:#fbf1e7;border-radius:12px;padding:12px;text-align:center;font:600 22px/1 Jost,sans-serif}
+.load{position:absolute;background:#fbf1e7;border-radius:30px;padding:26px 30px;font:500 28px/1.2 Jost,sans-serif;color:var(--ink)}
+.load s{display:block;height:16px;border-radius:8px;background:linear-gradient(to right,var(--red) 0 22%,#e6d2c4 22%);margin-top:16px}
+.chk{position:absolute;background:#fbf1e7;border-radius:30px;padding:28px 32px}
+.chk .rus{font-size:40px;margin-bottom:14px}
+.chk div{display:flex;align-items:center;gap:20px;font:500 31px/1.25 Jost,sans-serif;color:var(--ink);margin-top:12px}
+.chk div::before{content:"";flex:none;width:40px;height:40px;border:4px solid var(--bur);border-radius:10px}
+.mapc{position:absolute;background:#fff;border-radius:30px;box-shadow:0 30px 60px -24px #3a0a1288;padding:26px 28px;font-family:Jost,sans-serif;color:#222}
+.mapc .nm{font:600 30px/1.2 Jost,sans-serif}
+.mapc .st{font:500 24px/1.3 Jost,sans-serif;color:#666;margin-top:8px}
+.mapc .st b{color:#e8a200}
+.mapc .bt{display:flex;gap:12px;margin-top:20px}
+.mapc .bt span{flex:1;text-align:center;border-radius:14px;padding:14px 6px;font:600 22px/1 Jost,sans-serif;background:#f1f1f1}
+.mapc .bt span:first-child{background:#2a7df5;color:#fff}
+.mapc .pin{position:static;width:auto;fill:none;filter:none}
+.mapc .ph{height:180px;border-radius:18px;margin:-6px -8px 18px;background:url(img/kadry/sani2-korgi.jpg) center/cover}
+.ques{position:absolute;left:150px;width:780px;height:760px;padding:150px 150px;font:500 33px/1.36 Jost,sans-serif;color:var(--ink);background:url(img/elementy/ramka.png) center/100% 100% no-repeat}
+.ques p+p{margin-top:18px}
+.ques b{color:var(--bur);font-weight:600}
+.hl{position:absolute;border:5px dashed var(--red);border-radius:22px;box-shadow:0 0 0 6px #fbf1e7bb;pointer-events:none}
+.hl::after{content:attr(data-l);position:absolute;right:-18px;top:-30px;background:var(--red);color:#fff;font:600 24px/1 Jost,sans-serif;padding:10px 16px;border-radius:99px;white-space:nowrap}
+.dk .chk .rus{color:var(--bur)}
+.cap2{position:absolute;font:500 26px/1.3 Jost,sans-serif;color:var(--soft);text-align:center}
+.dk .cap2{color:#e2c2b8}
+.dk .items div{background:#fbf1e7}
 </style>
 </head>
 <body>
@@ -270,6 +335,66 @@ body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-fami
  <div class="notif" style="right:60px;top:560px;width:430px"><i>23</i><span><b>Новая заявка, 23:14</b>Кухня 3&nbsp;м, позвоните утром</span></div>
  <div class="chips" style="top:1220px"><span class="chip">Листайте →</span></div>
 </section>
+<section class="slide dk night" id="p4-02">
+ <div class="band"></div>
+ <div class="kick"><span>23:00</span></div>
+ <div class="title rus" style="font-size:80px">Человек ищет мастера</div>
+ <div class="txt" style="top:420px;width:auto;right:80px;font-size:37px">Потёк кран, к&nbsp;выходным нужен торт, заглохла машина. Звонить уже неловко, поэтому он пишет в&nbsp;директ <b>сразу троим</b></div>
+ <div class="chat" style="left:80px;top:690px;width:560px">
+  <div>Здравствуйте, сколько стоит?<small>23:02 · не прочитано</small></div>
+  <div>Добрый вечер! Вы завтра работаете?<small>23:03 · не прочитано</small></div>
+  <div>Сколько будет стоить?<small>23:05 · не прочитано</small></div>
+ </div>
+ <div class="photo" style="right:70px;top:700px;width:330px;height:470px"><img src="img/kadry/noch-korgi.jpg" alt=""></div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>2 / 6</span></div>
+</section>
+<section class="slide dk night" id="p4-03">
+ <div class="band"></div>
+ <div class="kick"><span>Кто ответит первым</span></div>
+ <div class="title rus" style="font-size:76px">Директ спит, сайт работает</div>
+ <div class="vs" style="top:430px;font-size:34px">
+  <div class="was"><strong>Только директ</strong>Сообщение висит до&nbsp;утра. Утром человек уже договорился с&nbsp;тем, кто ответил раньше</div>
+  <div class="now"><strong>Сайт с&nbsp;ценой</strong>Человек видит цену, нажимает «Оставить заявку» и&nbsp;спокойно ложится спать</div>
+ </div>
+ <div class="circ" style="left:90px;top:840px;width:220px;height:220px"><img src="img/kadry/noch-chasy.jpg" alt=""></div>
+ <div class="txt" style="left:360px;top:880px;width:620px;font-size:40px">Ночью вы спите. <b>Заявку в&nbsp;это время принимает сайт</b></div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>3 / 6</span></div>
+</section>
+<section class="slide dk night" id="p4-04">
+ <div class="band"></div>
+ <div class="kick"><span>Что нужно на&nbsp;сайте</span></div>
+ <div class="title rus" style="font-size:74px">Три вещи для ночных заявок</div>
+ <div class="feat" style="left:80px;width:540px;top:440px">
+  <div><strong>Цены «от»</strong>Человек сам понимает, по&nbsp;карману&nbsp;ли</div>
+  <div><strong>Одна кнопка</strong>«Оставить заявку» видно без прокрутки</div>
+  <div><strong>Короткая форма</strong>Вопросы по&nbsp;шагам, как в&nbsp;квизе справа</div>
+ </div>
+ <div class="mob" style="position:absolute;right:70px;top:460px;width:370px"><img src="img/saity/vikulov-kviz-tel.png" alt=""></div>
+ <div class="cap2" style="right:70px;width:370px;top:960px">Квиз на&nbsp;сайте застройщика: нажал, и&nbsp;следующий шаг</div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>4 / 6</span></div>
+</section>
+<section class="slide dk night" id="p4-05">
+ <div class="band"></div>
+ <div class="kick"><span>Утро</span></div>
+ <div class="title rus" style="font-size:84px">Заявка уже ждёт</div>
+ <div class="txt" style="top:330px;width:auto;right:80px;font-size:37px">Она приходит туда, где вы её точно увидите: <b>ВКонтакте, в&nbsp;Max или на&nbsp;почту</b></div>
+ <div class="notif" style="left:80px;right:80px;top:500px"><i>ВК</i><span><b>Новая заявка с&nbsp;сайта, 23:14</b>Имя, телефон и&nbsp;что нужно</span></div>
+ <div class="notif" style="left:80px;right:80px;top:660px"><i>M</i><span><b>Заявка с&nbsp;сайта, 00:40</b>Расчёт кухни, 3&nbsp;метра</span></div>
+ <div class="notif" style="left:80px;right:80px;top:820px"><i>@</i><span><b>Заявка с&nbsp;сайта, 06:52</b>Перезвоните после девяти</span></div>
+ <div class="circ" style="left:90px;top:1010px;width:190px;height:190px"><img src="img/kadry/noch-chasy.jpg" alt=""></div>
+ <div class="txt" style="left:330px;top:1050px;width:650px;font-size:38px">Вы перезваниваете <b>за&nbsp;утренним кофе</b></div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>5 / 6</span></div>
+</section>
+<section class="slide dk night" id="p4-06">
+ <div class="band"></div>
+ <div class="kick"><span>Ваш ход</span></div>
+ <div class="title rus" style="font-size:76px;right:80px">Пусть сайт дежурит ночью</div>
+ <div class="txt" style="top:430px;width:500px;font-size:38px">Покажу, как ваш сайт будет <b>принимать заявки, пока вы спите</b></div>
+ <div class="circ" style="right:90px;top:430px;width:340px;height:340px"><img src="img/kadry/noch-korgi.jpg" alt=""></div>
+ <div class="cta"><div class="rus">Напишите «САЙТ»</div>Первый экран вашего сайта через 1–2 дня</div>
+ <div class="pike" style="top:820px"><img src="img/elementy/shchuka-svet.png" alt=""><span>А&nbsp;в&nbsp;актуальных квест: соберите <b>ЩУКУ</b> и&nbsp;получите два подарка</span></div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>6 / 6</span></div>
+</section>
 <section class="slide" id="p5-01" style="background:#f1e6dc">
  <img class="full" src="img/orig/korgi-kofeynya-pole.jpg" alt="" style="width:1180px;left:-100px">
  <div class="band"></div>
@@ -277,6 +402,63 @@ body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-fami
  <div class="title rus" style="font-size:92px;right:200px">Встречают по&nbsp;одёжке</div>
  <div class="txt" style="top:420px;width:470px;font-size:42px">Почему гость <b>закрыл сайт кофейни</b> за&nbsp;3&nbsp;секунды</div>
  <div class="chips" style="top:1220px"><span class="chip">Листайте →</span></div>
+</section>
+<section class="slide" id="p5-02" style="background:#f1e6dc">
+ <div class="band"></div>
+ <div class="kick"><span>Первые 3&nbsp;секунды</span></div>
+ <div class="title rus" style="font-size:72px">Гость решает по&nbsp;первому экрану</div>
+ <div class="txt" style="top:420px;width:auto;right:80px;font-size:37px">Гость открыл сайт кофейни из&nbsp;Карт. За&nbsp;3&nbsp;секунды он ищет <b>три ответа</b></div>
+ <div class="items" style="top:600px;right:420px">
+  <div><b>1</b><p><strong>Что это?</strong>Кофейня, пекарня или ресторан</p></div>
+  <div><b>2</b><p><strong>Где?</strong>Адрес и&nbsp;часы работы</p></div>
+  <div><b>3</b><p><strong>Сколько?</strong>Цены в&nbsp;меню</p></div>
+ </div>
+ <div class="circ" style="right:80px;top:700px;width:300px;height:300px"><img src="img/kadry/kofe-korgi.jpg" alt=""></div>
+ <div class="cap2" style="right:60px;width:340px;top:1040px">Нет ответа, и&nbsp;гость нажимает «назад»</div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>2 / 6</span></div>
+</section>
+<section class="slide" id="p5-03" style="background:#f1e6dc">
+ <div class="band"></div>
+ <div class="kick"><span>Причина 1 из&nbsp;3</span></div>
+ <div class="title rus" style="font-size:72px">Непонятно, что это за&nbsp;место</div>
+ <div class="mk" style="left:80px;top:400px;width:440px;height:830px"><div class="bar"><span>☰</span><span>MOMENT</span><span>♡</span></div><img class="hero" src="img/kadry/kofe-chashka.jpg" alt=""><div class="tg"><div class="h">Атмосфера вкуса и&nbsp;уюта</div><div class="p">Мы создаём моменты, которые хочется повторить</div></div><div class="btn">Подробнее</div><div class="sec">О нас</div></div>
+
+ <div class="hl" data-t=".tg" data-l="что это?"></div>
+ <div class="note3" style="left:580px;right:70px;top:430px"><div class="rus">Гость видит</div>Красивую фразу. Кофейня это, пекарня или банкетный зал? И&nbsp;где она?</div>
+ <div class="note3 ok" style="left:580px;right:70px;top:780px"><div class="rus">Как надо</div>В&nbsp;заголовке: «Кофейня у&nbsp;вокзала, завтраки с&nbsp;7:00». Адрес строкой ниже</div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>3 / 6</span></div>
+</section>
+<section class="slide" id="p5-04" style="background:#f1e6dc">
+ <div class="band"></div>
+ <div class="kick"><span>Причина 2 из&nbsp;3</span></div>
+ <div class="title rus" style="font-size:72px">Меню не&nbsp;открыть</div>
+ <div class="mk" style="left:80px;top:400px;width:440px;height:830px"><div class="bar"><span>☰</span><span>MOMENT</span><span>♡</span></div><img class="hero" src="img/kadry/kofe-chashka.jpg" alt=""><div class="h">Наше меню</div><div class="p">Свежая выпечка и&nbsp;авторский кофе</div><div class="btn tg">Скачать меню<br>PDF, 12&nbsp;МБ</div><div class="sec">Контакты</div></div>
+
+ <div class="hl" data-t=".tg" data-l="12 МБ"></div>
+ <div class="note3" style="left:580px;right:70px;top:430px"><div class="rus">Гость видит</div>Файл на&nbsp;12&nbsp;МБ. По&nbsp;мобильному интернету он грузится долго, и&nbsp;гость закрывает вкладку</div>
+ <div class="note3 ok" style="left:580px;right:70px;top:820px"><div class="rus">Как надо</div>Меню прямо на&nbsp;странице: фото, название и&nbsp;цена</div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>4 / 6</span></div>
+</section>
+<section class="slide" id="p5-05" style="background:#f1e6dc">
+ <div class="band"></div>
+ <div class="kick"><span>Причина 3 из&nbsp;3</span></div>
+ <div class="title rus" style="font-size:72px">Бронь не&nbsp;найти</div>
+ <div class="mk" style="left:80px;top:400px;width:440px;height:830px"><div class="bar"><span>☰</span><span>MOMENT</span><span>♡</span></div><div class="sec" style="border:0">О нас<span>Мы открылись в&nbsp;2019 году, чтобы каждый гость чувствовал себя как дома…</span></div><div class="sec">Наша история<span>Всё началось с&nbsp;маленькой кофемашины и&nbsp;большой мечты…</span></div><div class="sec">Галерея<span>Интерьер, бариста, наши гости</span></div><div class="sec">Отзывы<span>«Лучший раф в&nbsp;городе!»</span></div><div class="sec">Партнёры</div><div class="tiny tg">бронирование столов по&nbsp;телефону в&nbsp;рабочее время</div></div>
+
+ <div class="hl" data-t=".tg" data-l="бронь тут"></div>
+ <div class="note3" style="left:580px;right:70px;top:430px"><div class="rus">Гость видит</div>Длинную историю кофейни. Бронь спрятана мелким шрифтом в&nbsp;самом низу</div>
+ <div class="note3 ok" style="left:580px;right:70px;top:780px"><div class="rus">Как надо</div>Кнопка «Забронировать стол» на&nbsp;первом экране и&nbsp;в&nbsp;углу при прокрутке</div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>5 / 6</span></div>
+</section>
+<section class="slide" id="p5-06" style="background:#f1e6dc">
+ <div class="band"></div>
+ <div class="kick"><span>Проверка ладонью</span></div>
+ <div class="title rus" style="font-size:74px">Закройте название рукой</div>
+ <div class="txt" style="top:420px;width:auto;right:80px;font-size:37px">Посмотрите на&nbsp;первый экран своего сайта без названия. Понятно, что вы делаете, где и&nbsp;сколько стоит? <b>Если нет, гость уйдёт</b></div>
+ <div class="pike" style="top:690px;right:420px;flex-direction:column;align-items:flex-start;gap:14px"><img src="img/elementy/shchuka.png" alt="" style="width:260px"><span>В&nbsp;актуальных квест: соберите <b>ЩУКУ</b> и&nbsp;получите два подарка</span></div>
+ <div class="circ" style="right:80px;top:640px;width:300px;height:300px"><img src="img/kadry/kofe-korgi.jpg" alt=""></div>
+ <div class="cta"><div class="rus">Напишите «САЙТ»</div>Покажу первый экран вашего сайта через 1–2 дня</div>
+ <div class="foot l"><span>FOR.MI · @for.mi_site</span><span>6 / 6</span></div>
 </section>
 <section class="slide dk" id="p6-01" style="background:#6e1118">
  <img class="full" src="img/orig/korgi-shtopaet-pole.jpg" alt="">
@@ -286,6 +468,61 @@ body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-fami
  <img class="el" src="img/elementy/nitka-svet.png" alt="" style="left:70px;top:420px;width:560px">
  <div class="txt" style="top:500px;width:470px;font-size:40px">Сайт есть, а&nbsp;пишут всё равно <b>в&nbsp;директ</b></div>
  <div class="chips" style="top:1220px"><span class="chip">Листайте →</span></div>
+</section>
+<section class="slide dk bord" id="p6-02">
+ <div class="band"></div>
+ <div class="kick"><span>Проверка за&nbsp;2&nbsp;минуты</span></div>
+ <div class="title rus" style="font-size:72px">Откройте свой сайт с&nbsp;телефона</div>
+ <div class="txt" style="top:420px;width:auto;right:80px;font-size:38px">Как клиент, а&nbsp;не&nbsp;как владелец. Пройдите по&nbsp;пяти местам, и&nbsp;где рвётся, <b>ставьте стежок</b></div>
+ <div class="photo" style="left:80px;right:80px;top:640px;height:560px"><img src="img/kadry/shtop-igla.jpg" alt=""></div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>2 / 6</span></div>
+</section>
+<section class="slide dk bord" id="p6-03">
+ <div class="band"></div>
+ <div class="kick"><span>Места 1 и&nbsp;2</span></div>
+ <div class="title rus" style="font-size:80px">Кнопка и&nbsp;форма</div>
+ <div class="items" style="top:350px">
+  <div><b>1</b><p><strong>Кнопка ведёт в&nbsp;директ</strong>Человек нажал «Написать» и&nbsp;попал в&nbsp;Instagram. Вместо заявки переписка на&nbsp;полчаса</p></div>
+  <div><b>2</b><p><strong>Форма на&nbsp;8&nbsp;полей</strong>Имя, телефон, почта, город, удобное время… Где-то на&nbsp;пятом поле человек бросает</p></div>
+ </div>
+ <div class="form" style="left:80px;top:830px;width:440px"><div class="rus">Было</div><i>Имя</i><i>Телефон</i><i>Почта</i><i>Город</i><i>Удобное время</i><i>Откуда узнали…</i></div>
+ <div class="form" style="right:80px;top:830px;width:440px"><div class="rus">Надо</div><i>Имя</i><i>Телефон</i><u>Оставить заявку</u></div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>3 / 6</span></div>
+</section>
+<section class="slide dk bord" id="p6-04">
+ <div class="band"></div>
+ <div class="kick"><span>Места 3 и&nbsp;4</span></div>
+ <div class="title rus" style="font-size:80px">Цена и&nbsp;вопросы</div>
+ <div class="items" style="top:350px">
+  <div><b>3</b><p><strong>Цены нет</strong>Вместо цифры «Узнать стоимость». Человек пишет «сколько?» и&nbsp;ждёт</p></div>
+  <div><b>4</b><p><strong>Вопросы без ответа</strong>Доставка, сроки, предоплата. Чего нет на&nbsp;сайте, то&nbsp;спросят в&nbsp;директе</p></div>
+ </div>
+ <div class="chat r" style="right:80px;left:80px;top:850px">
+  <div>А&nbsp;сколько стоит?</div>
+  <div>Доставка есть?</div>
+  <div>Предоплата нужна?</div>
+ </div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>4 / 6</span></div>
+</section>
+<section class="slide dk bord" id="p6-05">
+ <div class="band"></div>
+ <div class="kick"><span>Место 5</span></div>
+ <div class="title rus" style="font-size:80px">Сайт долго грузится</div>
+ <div class="txt" style="top:420px;width:auto;right:80px;font-size:37px">Пока крутится загрузка, человек жмёт «назад». Проверяйте <b>с&nbsp;мобильного интернета</b>, а&nbsp;не&nbsp;с&nbsp;Wi-Fi</div>
+ <div class="load" style="left:80px;right:80px;top:590px">Загрузка… 6&nbsp;секунд<s></s></div>
+ <div class="chk" style="left:80px;right:80px;top:750px"><div class="rus">Посчитайте стежки</div>
+  <div>Кнопка ведёт в&nbsp;заявку, а&nbsp;не&nbsp;в&nbsp;директ</div><div>В&nbsp;форме 2–3 поля</div><div>Цена видна сразу</div><div>Ответы на&nbsp;частые вопросы есть</div><div>Сайт открывается за&nbsp;пару секунд</div></div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>5 / 6</span></div>
+</section>
+<section class="slide dk bord" id="p6-06">
+ <div class="band"></div>
+ <div class="kick"><span>Нашли два и&nbsp;больше?</span></div>
+ <div class="title rus" style="font-size:84px">Напишите «РАЗБОР»</div>
+ <div class="txt" style="top:420px;width:auto;right:80px;font-size:38px">Пришлю личный разбор «3&nbsp;утечки заявок»: <b>три картинки, где именно рвётся у&nbsp;вас</b> и&nbsp;как зашить</div>
+ <div class="rev" style="position:absolute;left:130px;top:600px;width:340px;transform:rotate(-4deg);border-radius:24px;overflow:hidden;box-shadow:0 0 0 6px #fbf1e7,0 40px 70px -24px #000a"><img src="img/shchuka/utechka-2-blur.jpg" alt="" style="display:block;width:100%"></div>
+ <div class="rev" style="position:absolute;right:130px;top:580px;width:340px;transform:rotate(4deg);border-radius:24px;overflow:hidden;box-shadow:0 0 0 6px #fbf1e7,0 40px 70px -24px #000a"><img src="img/shchuka/utechka-3-blur.jpg" alt="" style="display:block;width:100%"></div>
+ <div class="pike" style="top:1120px"><img src="img/elementy/shchuka-svet.png" alt="" style="width:170px"><span>А&nbsp;в&nbsp;актуальных квест: соберите <b>ЩУКУ</b></span></div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>6 / 6</span></div>
 </section>
 <section class="slide" id="p7-01" style="background:#e9d3c8">
  <img class="full" src="img/orig/korgi-sani-1.jpg" alt="" style="width:1350px;left:-135px;bottom:-120px">
@@ -298,6 +535,73 @@ body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-fami
  <div class="txt" style="top:500px;width:540px;font-size:42px">Лендинг, магазин или <b>хватит карточки в&nbsp;Картах</b></div>
  <div class="chips" style="top:1220px"><span class="chip">Листайте →</span></div>
 </section>
+<section class="slide snow" id="p7-02">
+ <div class="band"></div>
+ <img class="el" src="img/elementy/snezhinka-2.png" alt="" style="right:80px;top:140px;width:90px">
+ <div class="kick"><span>Сани 1 из&nbsp;4</span></div>
+ <div class="title rus" style="font-size:76px;right:200px">Карточка в&nbsp;Картах</div>
+ <div class="feat" style="left:80px;width:540px;top:440px">
+  <div><strong>Кому подходит</strong>Мастер на&nbsp;дому, мастерская, кафе у&nbsp;дома. К&nbsp;вам приходят по&nbsp;адресу, а&nbsp;звонят прямо из&nbsp;Яндекс Карт и&nbsp;2ГИС</div>
+  <div><strong>Когда мало</strong>Нужно показать цены, работы и&nbsp;принять заявку на&nbsp;расчёт</div>
+ </div>
+ <div class="mapc" style="right:70px;top:440px;width:400px"><div class="ph" style="height:240px"></div><div class="nm">Мастерская у&nbsp;дома</div><div class="st"><b>★ 4,9</b> · открыто до&nbsp;20:00</div><div class="bt"><span>Позвонить</span><span>Маршрут</span></div></div>
+ <div class="cap2" style="right:70px;width:400px;top:960px">Так выглядит карточка: телефон и&nbsp;маршрут в&nbsp;одно касание</div>
+ <div class="note2" style="top:930px;width:540px"><div class="rus">Если коротко</div>Маленькие сани, зато едут сразу</div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>2 / 6</span></div>
+</section>
+<section class="slide snow" id="p7-03">
+ <div class="band"></div>
+ <img class="el" src="img/elementy/snezhinka-3.png" alt="" style="right:80px;top:140px;width:90px">
+ <div class="kick"><span>Сани 2 из&nbsp;4</span></div>
+ <div class="title rus" style="font-size:76px;right:200px">Лендинг</div>
+ <div class="feat" style="left:80px;width:540px;top:440px">
+  <div><strong>Кому подходит</strong>Одна главная услуга: эвакуатор, натяжные потолки, ремонт техники. Всё на&nbsp;одной странице, от&nbsp;цены до&nbsp;кнопки</div>
+  <div><strong>Когда мало</strong>Услуг много, и&nbsp;у&nbsp;каждой свои цены и&nbsp;вопросы</div>
+ </div>
+ <div class="mob" style="position:absolute;right:80px;top:440px;width:360px;height:640px"><img src="img/saity/evakuator-tel-vys.png" alt="" style="height:100%;object-fit:cover;object-position:top"></div>
+ <div class="cap2" style="right:80px;width:360px;top:1110px">Эвакуатор в&nbsp;Джанкое: одна страница</div>
+ <div class="note2" style="top:930px;width:540px"><div class="rus">Если коротко</div>Ходкие сани: одна дорога, и&nbsp;по&nbsp;ней быстро</div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>3 / 6</span></div>
+</section>
+<section class="slide snow" id="p7-04">
+ <div class="band"></div>
+ <img class="el" src="img/elementy/snezhinka-4.png" alt="" style="right:80px;top:140px;width:90px">
+ <div class="kick"><span>Сани 3 из&nbsp;4</span></div>
+ <div class="title rus" style="font-size:66px;right:200px">Многостраничный сайт</div>
+ <div class="feat" style="left:80px;width:540px;top:440px">
+  <div><strong>Кому подходит</strong>Несколько направлений: у&nbsp;застройщика готовые дома, стройка, ипотека и&nbsp;продажа жилья. У&nbsp;каждого своя страница</div>
+  <div><strong>Когда лишний</strong>Если услуга одна, человек заблудится в&nbsp;разделах</div>
+ </div>
+ <div class="mob" style="position:absolute;right:80px;top:440px;width:360px;height:640px"><img src="img/saity/vikulov-tel.png" alt="" style="height:100%;object-fit:cover;object-position:top"></div>
+ <div class="cap2" style="right:80px;width:360px;top:1110px">Застройщик под Иркутском</div>
+ <div class="note2" style="top:930px;width:540px"><div class="rus">Если коротко</div>Сани с&nbsp;прицепом: места больше, и&nbsp;собирать дольше</div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>4 / 6</span></div>
+</section>
+<section class="slide snow" id="p7-05">
+ <div class="band"></div>
+ <img class="el" src="img/elementy/snezhinka-5.png" alt="" style="right:80px;top:140px;width:90px">
+ <div class="kick"><span>Сани 4 из&nbsp;4</span></div>
+ <div class="title rus" style="font-size:76px;right:200px">Магазин</div>
+ <div class="feat" style="left:80px;width:540px;top:440px">
+  <div><strong>Кому подходит</strong>Десятки товаров, которые покупают онлайн: с&nbsp;корзиной, оплатой и&nbsp;доставкой</div>
+  <div><strong>Когда лишний</strong>Товаров пять–десять? Хватит лендинга с&nbsp;кнопкой «Заказать»</div>
+ </div>
+ <div class="photo" style="right:70px;top:450px;width:380px;height:560px"><img src="img/orig/korgi-sani-2.jpg" alt="" style="object-position:58% 50%"></div>
+ <div class="bubble" style="right:90px;top:1020px;max-width:340px">Большие сани нужны не&nbsp;всем</div>
+ <div class="note2" style="top:930px;width:540px"><div class="rus">Если коротко</div>Тройка с&nbsp;бубенцами: красиво, но&nbsp;дорого в&nbsp;запуске и&nbsp;уходе</div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>5 / 6</span></div>
+</section>
+<section class="slide snow" id="p7-06">
+ <div class="band"></div>
+ <img class="el" src="img/elementy/snezhinka-1.png" alt="" style="right:80px;top:150px;width:100px">
+ <div class="kick"><span>Выбираем вместе</span></div>
+ <div class="title rus" style="right:220px">Какие сани ваши?</div>
+ <div class="txt" style="top:430px;width:500px;font-size:38px">Подскажу честно, даже если вам <b>хватит карточки в&nbsp;Картах</b></div>
+ <div class="circ" style="right:90px;top:430px;width:340px;height:340px"><img src="img/kadry/sani2-korgi.jpg" alt=""></div>
+ <div class="cta"><div class="rus">Напишите «САЙТ»</div>Первый экран вашего сайта через 1–2 дня</div>
+ <div class="pike" style="top:820px"><img src="img/elementy/shchuka.png" alt=""><span>А&nbsp;в&nbsp;актуальных квест: соберите <b>ЩУКУ</b> и&nbsp;получите два подарка</span></div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>6 / 6</span></div>
+</section>
 <section class="slide" id="p9-01" style="background:#ece0d3">
  <img class="full" src="img/orig/ya-santimetr-korgi-pole.jpg" alt="">
  <div class="band"></div>
@@ -307,6 +611,52 @@ body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-fami
  <div class="txt" style="top:430px;left:auto;right:80px;width:500px;font-size:42px;text-align:right"><b>5&nbsp;вопросов</b>, которые сэкономят вам месяц</div>
  <div class="chips" style="top:1220px"><span class="chip">Листайте →</span></div>
 </section>
+<section class="slide" id="p9-02" style="background:#ece0d3">
+ <div class="band"></div>
+ <div class="kick"><span>Вопрос 1 из&nbsp;5</span></div>
+ <div class="title rus" style="font-size:70px">Что человек должен сделать на&nbsp;сайте?</div>
+ <div class="ques" style="top:420px"><p><b>Зачем.</b> Под одно главное действие строится весь первый экран.</p><p><b>Например.</b> Эвакуатору нужен звонок, поэтому кнопка «Позвонить» всегда под пальцем.</p></div>
+ <div class="circ" style="right:70px;top:1020px;width:200px;height:200px"><img src="img/kadry/sm-lico.jpg" alt=""></div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>2 / 6</span></div>
+</section>
+<section class="slide" id="p9-03" style="background:#ece0d3">
+ <div class="band"></div>
+ <div class="kick"><span>Вопрос 2 из&nbsp;5</span></div>
+ <div class="title rus" style="font-size:70px">Откуда к&nbsp;вам приходят клиенты?</div>
+ <div class="ques" style="top:420px"><p><b>Зачем.</b> От&nbsp;этого зависит, какую версию сайта продумываем первой.</p><p><b>Например.</b> Из&nbsp;Instagram и&nbsp;Карт заходят с&nbsp;телефона. Значит, сначала мобильная версия.</p></div>
+ <div class="circ" style="right:70px;top:1020px;width:200px;height:200px"><img src="img/kadry/sm-korgi.jpg" alt=""></div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>3 / 6</span></div>
+</section>
+<section class="slide" id="p9-04" style="background:#ece0d3">
+ <div class="band"></div>
+ <div class="kick"><span>Вопрос 3 из&nbsp;5</span></div>
+ <div class="title rus" style="font-size:70px">Какие фото и&nbsp;тексты уже есть?</div>
+ <div class="ques" style="top:420px"><p><b>Зачем.</b> От&nbsp;этого зависит срок. Свои 5–10 фото работ убеждают лучше стока.</p><p><b>Совет.</b> Нет фото? Снимите на&nbsp;телефон при дневном свете, этого хватит.</p></div>
+ <div class="circ" style="right:70px;top:1020px;width:200px;height:200px"><img src="img/kadry/sm-lico.jpg" alt=""></div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>4 / 6</span></div>
+</section>
+<section class="slide" id="p9-05" style="background:#ece0d3">
+ <div class="band"></div>
+ <div class="kick"><span>Вопрос 4 из&nbsp;5</span></div>
+ <div class="title rus" style="font-size:70px">Куда приходят заявки?</div>
+ <div class="ques" style="top:420px"><p>ВКонтакте, в&nbsp;Max или на&nbsp;почту.</p><p><b>Выберите место,</b> которое вы открываете каждый день. Иначе заявка пролежит до&nbsp;вечера.</p></div>
+ <div class="circ" style="right:70px;top:1020px;width:200px;height:200px"><img src="img/kadry/sm-korgi.jpg" alt=""></div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>5 / 6</span></div>
+</section>
+<section class="slide" id="p9-06" style="background:#ece0d3">
+ <div class="band"></div>
+ <div class="kick"><span>Вопрос 5 из&nbsp;5</span></div>
+ <div class="title rus" style="font-size:70px">Кто потом меняет цены?</div>
+ <div class="ques" style="top:380px;left:200px;width:680px;height:620px;padding:140px 130px"><p>Цены и&nbsp;фото меняются. <b>Решите заранее:</b> правите сами или договариваемся об&nbsp;обслуживании.</p></div>
+ 
+ <div class="cta"><div class="rus">Напишите «САЙТ»</div>Пришлите ответы голосовыми, и&nbsp;через 1–2 дня я&nbsp;покажу первый экран</div>
+ <div class="foot l"><span>FOR.MI · @for.mi_site</span><span>6 / 6</span></div>
+</section>
 
+<script>
+document.fonts.ready.then(()=>document.querySelectorAll('.hl[data-t]').forEach(h=>{
+ const sl=h.closest('.slide'),t=sl.querySelector(h.dataset.t),a=sl.getBoundingClientRect(),b=t.getBoundingClientRect(),d=12;
+ Object.assign(h.style,{left:(b.left-a.left-d)+'px',top:(b.top-a.top-d)+'px',width:(b.width+2*d)+'px',height:(b.height+2*d)+'px'})}));
+</script>
 </body>
 </html>
