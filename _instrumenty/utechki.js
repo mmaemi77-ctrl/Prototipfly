@@ -9,6 +9,9 @@ const dir = path.resolve(process.argv[2] || '');
 const cfgPath = path.join(dir, 'utechki.json');
 if (!fs.existsSync(cfgPath)) { console.error('Нет файла ' + cfgPath); process.exit(1); }
 const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+// Полоса на третьей картинке. Без поля cta: текст для первого касания в рассылке.
+// Разбор по ЩУКА задаёт cta с кодовым словом, "cta": "" убирает полосу.
+if (cfg.cta === undefined) cfg.cta = 'Если некогда возиться, напишите,\nпоправлю всё сама';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const nb = s => esc(s)
   .replace(/(^|[\s(«])([а-яёА-ЯЁ]{1,2}|[0-9]+) /g, '$1$2 ')
