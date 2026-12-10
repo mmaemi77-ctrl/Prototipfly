@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Посты в ленту FOR.MI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Посты-карусели в ленту @for.mi_site, 1080×1350 (4:5). Стиль как у «Скатерти-самобранки» и сторис.
+   Пересобрать: node _instrumenty/lenta.js (картинки в profil-formi/lenta/). */
+@page{size:1080px 1350px;margin:0}
+:root{--bg:#f4e2d3;--bur:#6e1020;--red:#a8142a;--ink:#3a2420;--soft:#7a5f57}
+*{box-sizing:border-box;margin:0}
+body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-family:Jost,sans-serif}
+@media print{body{display:block;padding:0;background:none}.slide{break-after:page}}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);flex:none}
+.rus{font-family:"Ruslan Display",Georgia,serif;font-weight:400;color:var(--bur);line-height:1.04}
+.band{position:absolute;left:0;right:0;top:48px;height:62px;background:url("img/ryabina.webp") repeat-x center/auto 62px}
+.kick{position:absolute;left:80px;top:140px;display:flex;align-items:center;gap:10px;font:600 28px/1 Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.kick span{margin-right:12px}
+.kick i{width:30px;height:9px;border-radius:5px;background:#a8142a33}
+.kick i.on{background:var(--red)}
+.title{position:absolute;left:80px;right:80px;top:200px;font-size:80px}
+.name{position:absolute;left:80px;top:410px;font:600 38px/1 Jost,sans-serif;color:#fbf1e7;background:var(--bur);border-radius:999px;padding:18px 32px}
+.txt{position:absolute;left:80px;width:500px;top:500px;font:400 38px/1.32 Jost,sans-serif}
+.txt b{font-weight:600;color:var(--bur)}
+.check{position:absolute;left:80px;width:500px;bottom:150px;background:#fbf1e7;border:4px dashed #a8142a88;border-radius:30px;padding:26px 30px}
+.check .rus{font-size:36px;color:var(--red);margin-bottom:10px}
+.check p{font:500 34px/1.3 Jost,sans-serif;color:var(--ink)}
+.ex{position:absolute;right:70px;width:400px;top:420px}
+.ex .cap{font:500 26px/1.3 Jost,sans-serif;color:var(--soft);margin-top:22px;text-align:center}
+.mob{border:14px solid #1d1416;border-radius:56px;overflow:hidden;background:#0a0d16;box-shadow:0 40px 70px -24px #3a0a12aa}
+.mob img,.site img{display:block;width:100%}
+.site{border-radius:34px;overflow:hidden;background:#0a0d16;box-shadow:0 0 0 6px #fbf1e7,0 0 0 10px var(--bur),0 40px 70px -24px #3a0a12aa}
+.foot{position:absolute;left:80px;right:80px;bottom:52px;display:flex;justify-content:space-between;font:600 26px/1 Jost,sans-serif;letter-spacing:.08em;color:var(--soft)}
+.orn-c{position:absolute;pointer-events:none}
+.lace{position:absolute;pointer-events:none}
+/* обложка */
+.cover{background:linear-gradient(to bottom,#efe0d2 0,#efe0d2 38%,#d0aba4 52%,#eccbc2 100%)}
+.fadeT{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%);mask-image:linear-gradient(to bottom,transparent 0,#000 12%)}
+.chips{position:absolute;left:80px;display:flex;flex-wrap:wrap;gap:14px;right:80px}
+.chip{font:600 30px/1 Jost,sans-serif;color:var(--bur);background:#fbf1e7e6;border:3px solid var(--bur);border-radius:999px;padding:14px 24px}
+/* чек-лист */
+.list{position:absolute;left:80px;right:80px;top:490px;display:flex;flex-direction:column;gap:14px}
+.list div{display:flex;align-items:center;gap:24px;font:500 34px/1.2 Jost,sans-serif}
+.list div::before{content:"";flex:none;width:46px;height:46px;border:5px solid var(--bur);border-radius:12px;background:#fbf1e7}
+.final{position:absolute;left:60px;right:60px;bottom:100px;background:radial-gradient(120% 120% at 30% 30%,#86182b,#6e1020 60%,#4e0a16);color:#fbf1e7;border-radius:36px;padding:30px 300px 30px 40px;font:500 32px/1.3 Jost,sans-serif}
+.final b{font-weight:700;color:#fff}
+.corgi{position:absolute;border-radius:50%;overflow:hidden;box-shadow:0 0 0 8px var(--bg),0 0 0 14px var(--red)}
+.corgi img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* лента: фото снизу, текст сверху */
+.ph{background:linear-gradient(to bottom,#efe0d2 0,#efe0d2 var(--y1,34%),var(--pb,#c9b3a2) var(--y2,54%),var(--pb2,var(--pb,#c9b3a2)) 100%)}
+.pic{position:absolute;display:block}
+.items{position:absolute;left:80px;right:80px;display:flex;flex-direction:column;gap:22px}
+.items div{display:flex;gap:26px;align-items:flex-start;background:#fbf1e7;border:4px solid var(--bur);border-radius:30px;padding:26px 30px}
+.items b{flex:none;width:62px;height:62px;border-radius:50%;background:var(--bur);color:#fbf1e7;display:grid;place-items:center;font:600 30px/1 Jost,sans-serif;margin-top:4px}
+.items p{font:500 34px/1.3 Jost,sans-serif;color:var(--ink)}
+.items p strong{display:block;font-family:"Ruslan Display",serif;font-weight:400;font-size:42px;line-height:1.1;color:var(--bur);margin-bottom:8px}
+.pair{position:absolute;left:80px;right:80px;display:flex;justify-content:space-between}
+.pair figure{margin:0;width:430px}
+.pair .mob{height:560px}.pair .mob img{height:100%;object-fit:cover;object-position:top}
+.pair .cap{font:500 28px/1.3 Jost,sans-serif;color:var(--soft);margin-top:18px;text-align:center}
+.pair .cap b{display:block;color:var(--bur);font-weight:600}
+.note2{position:absolute;left:80px;background:#fbf1e7;border:4px dashed #a8142a88;border-radius:30px;padding:24px 30px;font:500 32px/1.3 Jost,sans-serif;color:var(--ink)}
+.note2 .rus{font-size:34px;color:var(--red);margin-bottom:8px}
+.bubble{position:absolute;background:#fbf1e7;color:var(--bur);font:600 32px/1.15 Jost,sans-serif;padding:20px 28px;border-radius:28px;border:4px solid var(--bur);max-width:320px;text-align:center}
+.bubble::after{content:"";position:absolute;left:120px;bottom:-25px;width:34px;height:34px;background:#fbf1e7;border-right:4px solid var(--bur);border-bottom:4px solid var(--bur);transform:rotate(45deg)}
+.cta{position:absolute;left:60px;right:60px;bottom:110px;background:radial-gradient(120% 120% at 30% 30%,#86182b,#6e1020 60%,#4e0a16);color:#fbf1e7;border-radius:36px;padding:30px 40px;font:500 34px/1.3 Jost,sans-serif}
+.cta .rus{color:#fbf1e7;font-size:58px;margin-bottom:10px}
+.foot.l{color:#5a4038}
+</style>
+</head>
+<body>
+
+<!-- ПОСТ №1 (закреп). Меня зовут Анастасия -->
+<section class="slide ph" id="p1-01" style="--pb:#c3b0a1;--y1:40%;--y2:62%">
+ <img class="pic fadeT" src="img/orig/ya-sidit-lico.jpg" alt="" style="left:-40px;top:470px;width:1160px">
+ <div class="band"></div>
+ <img class="orn-c" src="img/orig/ugolok-krasnyi.png" alt="" style="right:-10px;top:110px;width:230px;transform:scaleX(-1)">
+ <div class="kick">Знакомство</div>
+ <div class="title rus" style="font-size:100px;right:230px">Меня зовут Анастасия</div>
+ <div class="txt" style="top:440px;width:470px;font-size:42px">Делаю сайты, которые <b>принимают заявки, пока&nbsp;вы&nbsp;спите</b></div>
+ <div class="chips" style="top:1200px"><span class="chip">Джанкой и&nbsp;любой город</span><span class="chip">Листайте →</span></div>
+</section>
+<section class="slide" id="p1-02">
+ <div class="band"></div>
+ <div class="kick"><span>Что я делаю</span></div>
+ <div class="title rus">Три дела, и&nbsp;все про заявки</div>
+ <div class="items" style="top:420px">
+  <div><b>1</b><p><strong>Сайт под ключ</strong>Под ваш бизнес, а&nbsp;не&nbsp;шаблон. От&nbsp;7&nbsp;дней, заявки приходят ВКонтакте, в&nbsp;Max или на&nbsp;почту</p></div>
+  <div><b>2</b><p><strong>Яндекс Карты и&nbsp;2ГИС</strong>Оформляю карточку так, чтобы по&nbsp;ней звонили: фото, прайс, синяя галочка</p></div>
+  <div><b>3</b><p><strong>Реклама в&nbsp;Директе</strong>Настраиваю сама, без посредников. Бюджет вы платите Яндексу напрямую</p></div>
+ </div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>2 / 6</span></div>
+</section>
+<section class="slide" id="p1-03">
+ <div class="band"></div>
+ <div class="kick"><span>Для кого</span></div>
+ <div class="title rus">От&nbsp;Крыма до&nbsp;Байкала</div>
+ <div class="txt" style="top:420px;width:auto;right:80px;font-size:38px">Малый бизнес: услуги, магазины, кафе и&nbsp;базы отдыха. Работаю онлайн <b>с&nbsp;любым городом</b></div>
+ <div class="pair" style="top:580px">
+  <figure><div class="mob"><img src="img/saity/evakuator-tel.png" alt=""></div><div class="cap"><b>Эвакуатор</b>Джанкой, Крым</div></figure>
+  <figure><div class="mob"><img src="img/saity/vikulov-tel.png" alt=""></div><div class="cap"><b>Застройщик</b>под Иркутском</div></figure>
+ </div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>3 / 6</span></div>
+</section>
+<section class="slide" id="p1-04">
+ <div class="band"></div>
+ <div class="kick"><span>Как я работаю</span></div>
+ <div class="title rus" style="font-size:70px">Сначала покажу, потом договоримся</div>
+ <div class="items" style="top:440px">
+  <div><b>1</b><p><strong>Набросок за&nbsp;1–2 дня</strong>Первый экран вашего сайта и&nbsp;разбор конкурентов. Вы видите результат до&nbsp;договора</p></div>
+  <div><b>2</b><p><strong>Сайт от&nbsp;7&nbsp;дней</strong>Показываю по&nbsp;ходу. На&nbsp;каждом этапе 2&nbsp;круга правок</p></div>
+  <div><b>3</b><p><strong>Запуск и&nbsp;30&nbsp;дней</strong>Ошибки первый месяц после запуска исправляю без доплаты</p></div>
+ </div>
+ <div class="foot"><span>FOR.MI · @for.mi_site</span><span>4 / 6</span></div>
+</section>
+<section class="slide ph" id="p1-05" style="--pb:#c3a38e;--pb2:#ddc0ae;--y1:38%;--y2:60%">
+ <img class="pic fadeT" src="img/orig/korgi-lapa.jpg" alt="" style="left:0;top:330px;width:1080px">
+ <div class="band"></div>
+ <div class="kick"><span>Мой помощник</span></div>
+ <div class="title rus">А&nbsp;это корги</div>
+ <div class="txt" style="top:330px;width:auto;right:80px;font-size:38px">Проверяет каждую кнопку на&nbsp;сайте. А&nbsp;ещё спрятал в&nbsp;актуальных квест: <b>соберите слово ЩУКА и&nbsp;получите два подарка</b></div>
+ <div class="foot l"><span>FOR.MI · @for.mi_site</span><span>5 / 6</span></div>
+</section>
+<section class="slide ph" id="p1-06" style="--pb:#cbb9aa;--pb2:#dccabd;--y1:40%;--y2:60%">
+ <img class="pic fadeT" src="img/shchuka/ya-planshet-sait-pole.jpg" alt="" style="left:-330px;top:300px;width:1500px">
+ <div class="band"></div>
+ <div class="kick"><span>Ваш ход</span></div>
+ <div class="title rus">Напишите «САЙТ»</div>
+ <div class="txt" style="top:330px;width:430px;font-size:38px">За&nbsp;1–2 дня покажу, каким может быть <b>первый экран вашего сайта</b>, и&nbsp;разберу конкурентов</div>
+ <div class="foot l"><span>FOR.MI · @for.mi_site</span><span>6 / 6</span></div>
+</section>
+<!-- ПОСТ №3 (закреп). Сказано, сделано: 4 шага -->
+<section class="slide ph" id="p3-01" style="--pb:#c5ae9b;--y1:40%;--y2:62%">
+ <img class="pic fadeT" src="img/orig/ya-noutbuk-korgi-svistok-1.jpg" alt="" style="left:0;top:420px;width:1080px">
+ <div class="band"></div>
+ <img class="orn-c" src="img/orig/ugolok-krasnyi.png" alt="" style="right:-10px;top:110px;width:230px;transform:scaleX(-1)">
+ <div class="kick">Как заказать сайт</div>
+ <div class="title rus" style="font-size:104px;right:230px">Сказано, сделано</div>
+ <div class="txt" style="top:450px;left:80px;width:440px;font-size:40px">4&nbsp;шага от&nbsp;первого сообщения <b>до&nbsp;первых заявок</b></div>
+ <div class="chips" style="top:1200px"><span class="chip">Листайте →</span></div>
+</section>
+<section class="slide ph" id="p3-02" style="--pb:#b39883;--y1:40%;--y2:62%">
+ <img class="pic fadeT" src="img/orig/ya-sidit-ochki.png" alt="" style="left:-300px;top:520px;width:1500px">
+ <div class="band"></div>
+ <div class="kick"><span>Шаг 1 из 4</span><i class="on"></i><i></i><i></i><i></i></div>
+ <div class="title rus" style="font-size:74px">Вы рассказываете о&nbsp;бизнесе</div>
+ <div class="txt" style="top:410px;width:auto;right:80px;font-size:38px">Можно голосовыми. <b>Хватит 15&nbsp;минут</b>: что продаёте, кому и&nbsp;где</div>
+ <div class="note2" style="top:1010px;width:520px"><div class="rus">Подготовьте</div>Название, услуги, 5–10 фото и&nbsp;контакты</div>
+ <div class="foot l"><span>FOR.MI · @for.mi_site</span><span>2 / 6</span></div>
+</section>
+<section class="slide ph" id="p3-03" style="--pb:#c4a48f;--y1:40%;--y2:62%">
+ <img class="pic fadeT" src="img/orig/korgi-karandash.jpg" alt="" style="left:0;top:430px;width:1080px">
+ <div class="band"></div>
+ <div class="kick"><span>Шаг 2 из 4</span><i class="on"></i><i class="on"></i><i></i><i></i></div>
+ <div class="title rus" style="font-size:74px">Набросок за&nbsp;<span style="white-space:nowrap">1–2 дня</span></div>
+ <div class="txt" style="top:420px;width:auto;right:80px;font-size:38px">Показываю первый экран вашего сайта и&nbsp;<b>разбор конкурентов</b>: что у&nbsp;них работает, а&nbsp;что нет</div>
+ <div class="bubble" style="left:70px;top:820px">Корги уже точит карандаш</div>
+ <div class="foot l"><span>FOR.MI · @for.mi_site</span><span>3 / 6</span></div>
+</section>
+<section class="slide ph" id="p3-04" style="--pb:#cdb09b;--y1:40%;--y2:62%">
+ <img class="pic fadeT" src="img/orig/korgi-chasy.jpg" alt="" style="left:0;top:430px;width:1080px">
+ <div class="band"></div>
+ <div class="kick"><span>Шаг 3 из 4</span><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+ <div class="title rus" style="font-size:74px">Сайт под ключ от&nbsp;7&nbsp;дней</div>
+ <div class="txt" style="top:420px;width:auto;right:80px;font-size:38px">Собираю блоки и&nbsp;показываю по&nbsp;ходу. <b>На&nbsp;каждом этапе 2&nbsp;круга правок</b></div>
+ 
+ <div class="foot l"><span>FOR.MI · @for.mi_site</span><span>4 / 6</span></div>
+</section>
+<section class="slide ph" id="p3-05" style="--pb:#c7ae9a;--y1:40%;--y2:62%">
+ <img class="pic fadeT" src="img/orig/ya-noutbuk-korgi-sleva.jpg" alt="" style="left:0;top:470px;width:1080px">
+ <div class="band"></div>
+ <div class="kick"><span>Шаг 4 из 4</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+ <div class="title rus" style="font-size:74px">Запуск</div>
+ <div class="txt" style="top:310px;width:auto;right:80px;font-size:38px">Подключаю домен, заявки приходят <b>ВКонтакте, в&nbsp;Max или на&nbsp;почту</b>. Ошибки первые 30&nbsp;дней исправляю без доплаты</div>
+ 
+ <div class="foot l"><span>FOR.MI · @for.mi_site</span><span>5 / 6</span></div>
+</section>
+<section class="slide ph" id="p3-06" style="--pb:#cbb9aa;--pb2:#dccabd;--y1:40%;--y2:60%">
+ <img class="pic fadeT" src="img/orig/ya-derzhu-korgi-2.jpg" alt="" style="left:-60px;top:300px;width:1200px">
+ <div class="band"></div>
+ <div class="kick"><span>Начнём с шага 1</span></div>
+ <div class="title rus">Напишите «САЙТ»</div>
+ <div class="txt" style="top:330px;width:440px;font-size:38px">Расскажите о&nbsp;бизнесе в&nbsp;директе, а&nbsp;через 1–2 дня <b>покажу первый экран</b> вашего сайта</div>
+ <div class="foot l"><span>FOR.MI · @for.mi_site</span><span>6 / 6</span></div>
+</section>
+
+</body>
+</html>
