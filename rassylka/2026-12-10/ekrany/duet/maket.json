@@ -1,0 +1,26 @@
+{
+  "page": "index.html",
+  "eyebrow": "Дуэт · главный экран",
+  "title": "Банкет можно рассчитать <em>без звонка</em>",
+  "chips": [
+    "Расчёт банкета",
+    "1 679 отзывов",
+    "Караоке после ужина"
+  ],
+  "bg": "#141019",
+  "ink": "#F6F1EA",
+  "label": "#E6C98F",
+  "accent": "#6B3E7A",
+  "accentText": "#E6C98F",
+  "emGradient": "linear-gradient(95deg,#F7EACB 0%,#E6C98F 50%,#C9A45E 100%)",
+  "photo": "",
+  "backdrop": "radial-gradient(60% 40% at 82% 60%,rgb(147 89 159 / .36),transparent 70%),radial-gradient(45% 32% at 10% 75%,rgb(230 201 143 / .18),transparent 70%),#141019",
+  "logo": "img/logo.png",
+  "fontsUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@600;700&display=swap",
+  "titleFont": "Unbounded,sans-serif",
+  "titleWeight": 500,
+  "titleSize": 23,
+  "titleTracking": "-.02em",
+  "emStyle": "normal",
+  "uiFont": "\"Inter Tight\",sans-serif"
+}
