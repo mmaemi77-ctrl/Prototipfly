@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Утечки: мебель Крыма</title>
+<meta name="claude:search" content="Рабочий список первых касаний: мебельные компании Крыма с разбором трёх утечек заявок в их карточках на Яндекс Картах. По каждой компании три картинки разбора, куда писать, готовые сообщения с кнопкой копирования и отметки отправлено, прочитали, ответили, оплатили. Карточки раскрываются по нажатию, дни переключаются вверху.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: рабочий, спокойный; IDEA: папка с карточками на день; PICTURE: три картинки разбора в ленте;
+   COLOUR and TYPE: цвета FOR.MI, бордо разбора как акцент, Onest; LAYOUT: одна колонка под телефон. */
+:root{
+  --bg:#ECEBE6; --card:#FFFFFF; --ink:#0A0A0C; --muted:#5C5A55; --line:#D8D5CE; --soft:#F4F3EF;
+  --blue:#2C4BDA; --blue-ink:#FFFFFF; --blue-soft:#E3E8FB; --wine:#6E1020; --wine-soft:#F6E5E1;
+  --ok:#1C7A4B; --ok-soft:#DDF1E6; --warn:#9A5B12; --warn-soft:#F8ECDA;
+  --f:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E0E11; --card:#18181C; --ink:#F1F0EC; --muted:#A8A297; --line:#2D2C30; --soft:#202026;
+  --blue:#7088F2; --blue-ink:#0A0A0C; --blue-soft:#1D2446; --wine:#E58A97; --wine-soft:#3A1C22;
+  --ok:#5BCB92; --ok-soft:#163325; --warn:#E9B26A; --warn-soft:#33260F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E0E11; --card:#18181C; --ink:#F1F0EC; --muted:#A8A297; --line:#2D2C30; --soft:#202026;
+  --blue:#7088F2; --blue-ink:#0A0A0C; --blue-soft:#1D2446; --wine:#E58A97; --wine-soft:#3A1C22;
+  --ok:#5BCB92; --ok-soft:#163325; --warn:#E9B26A; --warn-soft:#33260F; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.45;overflow-x:clip;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto}
+header.top{padding-block:calc(env(safe-area-inset-top,0px) + 22px) 6px;display:grid;gap:6px}
+.eyebrow{font-size:12px;font-weight:700;color:var(--wine)}
+h1{margin:0;font-size:26px;line-height:1.12;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.lead{margin:0;color:var(--muted);max-width:56ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.stat{background:var(--card);border-radius:12px;padding:9px 10px;display:grid;gap:1px}
+.stat b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--muted)}
+nav.days{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+nav.days button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 6px;display:grid;gap:1px;text-align:center;cursor:pointer;min-height:44px}
+nav.days button b{font-size:14px;font-weight:700}
+nav.days button span{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+nav.days button[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+nav.days button[aria-selected="true"] span{color:var(--blue-ink);opacity:.85}
+.tips{background:var(--card);border-radius:14px;padding:4px 14px;margin-bottom:14px}
+.tips summary{cursor:pointer;font-weight:700;padding-block:10px;list-style:none}
+.tips summary::-webkit-details-marker{display:none}
+.tips summary::after{content:"+";float:right;color:var(--muted);font-weight:600}
+.tips[open] summary::after{content:"−"}
+.tips ul{margin:0 0 12px;padding-left:18px;display:grid;gap:6px}
+.list{display:grid;gap:8px}
+.empty{background:var(--card);border-radius:14px;padding:16px;color:var(--muted)}
+details.c{background:var(--card);border-radius:14px}
+details.c>summary{list-style:none;cursor:pointer;padding:12px 12px 12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;min-height:56px}
+details.c>summary::-webkit-details-marker{display:none}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--card)}
+.dot.sent{background:var(--blue);border-color:var(--blue)}
+.dot.replied{background:var(--ok);border-color:var(--ok)}
+.t{display:grid;gap:1px}
+.t b{font-weight:700;font-size:15.5px;overflow-wrap:anywhere}
+.t span{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.tag{font-size:11px;font-weight:700;border-radius:999px;padding:3px 8px;background:var(--wine-soft);color:var(--wine);white-space:nowrap}
+.body{padding:0 14px 14px;display:grid;gap:12px}
+.why{font-size:13.5px;background:var(--blue-soft);border-radius:10px;padding:8px 10px}
+.lbl{font-size:12px;font-weight:700;color:var(--muted)}
+.where{display:grid;gap:6px}
+.where p{margin:0;font-size:13.5px}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links a,.btn{font:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border-radius:10px;padding:9px 12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.links a::after{content:"↗";color:var(--muted);font-weight:500}
+.num{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.num span{white-space:nowrap}
+.shots{display:grid;gap:8px}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.strip figure{margin:0;flex:0 0 78%;max-width:300px;scroll-snap-align:start;display:grid;gap:6px}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block;background:var(--soft)}
+.strip .btn{justify-content:center;font-size:12.5px;padding:7px 10px}
+.hint{margin:0;font-size:12.5px;color:var(--muted)}
+.msgs{display:grid;gap:8px}
+.m{background:var(--soft);border-radius:12px 12px 12px 4px;padding:10px 12px;display:grid;gap:8px}
+.m p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.m .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.m .row span{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.copy{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:9px;padding:8px 14px;background:var(--blue);color:var(--blue-ink);cursor:pointer;min-height:36px}
+.copy.done{background:var(--ok);color:var(--card)}
+.status{display:flex;flex-wrap:wrap;gap:6px}
+.status button{font:inherit;font-size:13px;font-weight:600;border-radius:999px;padding:8px 13px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}
+.status button[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.status button[aria-pressed="true"]::before{content:"✓ "}
+.foot{color:var(--muted);font-size:12.5px;margin-top:20px}
+.err{background:var(--warn-soft);border-radius:12px;padding:12px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (max-width:380px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:640px){.strip figure{flex-basis:31%}}
+@media (prefers-reduced-motion:no-preference){.copy,.status button,.dot{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">FOR.MI · первые касания с разбором</div>
+    <h1>Мебель на заказ в Крыму: три утечки в карточке</h1>
+    <p class="lead">Каждой компании три картинки с её же карточкой и три коротких сообщения. Нажмите на карточку: внутри куда писать, картинки и готовый текст.</p>
+    <div class="stats">
+      <div class="stat"><b id="s-sent">0</b><span id="s-of">отправила</span></div>
+      <div class="stat"><b id="s-read">0</b><span>прочитали</span></div>
+      <div class="stat"><b id="s-replied">0</b><span>ответили</span></div>
+      <div class="stat"><b id="s-paid">0</b><span>оплатили</span></div>
+    </div>
+  </header>
+
+  <nav class="days" id="days" role="tablist" aria-label="Дни рассылки"></nav>
+
+  <details class="tips" id="tips">
+    <summary>Как отправлять</summary>
+    <ul>
+      <li>Сначала три картинки одним альбомом. Дождитесь галочек, потом сообщения по одному, сверху вниз.</li>
+      <li>Картинку сохраните кнопкой под ней или зажмите её пальцем и выберите «Сохранить».</li>
+      <li>В тот же день больше ничего не досылаем. Молчат 3 дня: один пинг с новым поводом, я его подготовлю.</li>
+      <li>Кто ответил, присылайте скриншот в сессию сразу: отвечаем в течение часа.</li>
+      <li>Отмечайте «Отправила» и «Ответили». В воскресенье посчитаю неделю по этим отметкам.</li>
+    </ul>
+  </details>
+
+  <main id="day"></main>
+  <p class="foot" id="foot">Отметки сохраняются в общем хранилище страницы.</p>
+</div>
+
+<script>
+{
+  const $=s=>document.querySelector(s);
+  let DATA=null, ST={}, db=null, dl=null, day=1;
+  const KEYS=[["sent","Отправила"],["read","Прочитали"],["replied","Ответили"],["paid","Оплатили"]];
+  const LS="utechki-1012-status";
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const safeUrl=u=>/^https:\/\//.test(String(u||""))?u:"#";
+
+  function loadLocal(){try{return JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){return {}}}
+  function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}}
+
+  function stats(){
+    const all=DATA.clients, c=k=>all.filter(x=>ST[x.id]&&ST[x.id][k]).length;
+    $("#s-sent").textContent=c("sent"); $("#s-of").textContent="отправила из "+all.length;
+    $("#s-read").textContent=c("read"); $("#s-replied").textContent=c("replied"); $("#s-paid").textContent=c("paid");
+    document.querySelectorAll("nav.days button").forEach(b=>{
+      const list=all.filter(x=>x.day===+b.dataset.day);
+      b.querySelector("span").textContent=list.length?`${list.filter(x=>ST[x.id]&&ST[x.id].sent).length} из ${list.length}`:"готовлю";
+    });
+  }
+
+  function renderDays(){
+    $("#days").innerHTML=DATA.days.map(d=>`<button role="tab" data-day="${d.n}" aria-selected="${d.n===day}"><b>${esc(d.wd)} ${esc(d.date)}</b><span></span></button>`).join("");
+  }
+
+  const dotClass=id=>{const s=ST[id]||{};return s.replied?"replied":s.sent?"sent":""};
+  const dotMark=id=>{const s=ST[id]||{};return s.replied?"✓":s.sent?"·":""};
+
+  function card(c,i){
+    const links=(c.links||[]).map(l=>`<a href="${esc(safeUrl(l.u))}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("");
+    const num=c.phone?`<div class="num"><span>${esc(c.phone)}</span>${c.who?`<span class="hint">${esc(c.who)}</span>`:""}<button class="btn copy-num" data-text="${esc(c.phone)}">Скопировать номер</button></div>`:"";
+    const imgs=(c.imgs||[]).map((src,k)=>`<figure><img src="${esc(src)}" alt="Утечка ${k+1} из 3 для ${esc(c.name)}" loading="lazy"><button class="btn save" data-src="${esc(src)}" data-name="${esc(c.id)}-${k+1}.jpg">Сохранить ${k+1}</button></figure>`).join("");
+    const msgs=c.msgs.map((m,k)=>`<div class="m"><p>${esc(m)}</p><div class="row"><span>Сообщение ${k+1}</span><button class="copy" data-text="${esc(m)}">Скопировать</button></div></div>`).join("");
+    const st=ST[c.id]||{};
+    const status=KEYS.map(([k,t])=>`<button data-id="${esc(c.id)}" data-k="${k}" aria-pressed="${!!st[k]}">${t}</button>`).join("");
+    return `<details class="c" data-id="${esc(c.id)}">
+      <summary><span class="dot ${dotClass(c.id)}">${dotMark(c.id)}</span><span class="t"><b>${i}. ${esc(c.name)}</b><span>${esc(c.city)} · ${esc(c.rating)}</span></span><span class="tag">${esc(c.links&&c.links[0]&&c.links[0].t!=="Карточка на Картах"?c.links[0].t:"номер в карточке")}</span></summary>
+      <div class="body">
+        ${c.why?`<div class="why">${esc(c.why)}</div>`:""}
+        <div class="where"><div class="lbl">Куда писать</div><p>${esc(c.where||"")}</p>${num}<div class="links">${links}</div></div>
+        <div class="shots"><div class="lbl">1. Три картинки одним альбомом</div><div class="strip">${imgs}</div><p class="hint">Листайте вбок. Не сохраняется кнопкой: зажмите картинку пальцем.</p></div>
+        <div class="msgs"><div class="lbl">2. Сообщения после картинок, по одному</div>${msgs}</div>
+        <div class="status">${status}</div>
+      </div></details>`;
+  }
+
+  function renderDay(){
+    const list=DATA.clients.filter(c=>c.day===day);
+    const open=new Set([...document.querySelectorAll("details.c[open]")].map(d=>d.dataset.id));
+    $("#day").innerHTML=list.length?`<div class="list">${list.map((c,i)=>card(c,i+1)).join("")}</div>`
+      :`<div class="empty">Разборы на этот день ещё собираю. Начните с первого дня.</div>`;
+    open.forEach(id=>{const d=document.querySelector(`details.c[data-id="${CSS.escape(id)}"]`); if(d) d.open=true;});
+  }
+
+  function refreshMarks(){
+    document.querySelectorAll("details.c").forEach(d=>{
+      const id=d.dataset.id, s=ST[id]||{}, dot=d.querySelector(".dot");
+      dot.className="dot "+dotClass(id); dot.textContent=dotMark(id);
+      d.querySelectorAll(".status button").forEach(b=>b.setAttribute("aria-pressed",!!s[b.dataset.k]));
+    });
+    stats();
+  }
+
+  const pending={};
+  async function write(id){
+    saveLocal();
+    if(!db) return;
+    if(pending[id]){pending[id].again=true;return}
+    pending[id]={again:false};
+    try{await db.doc("status/"+id).set(Object.assign({},ST[id],{t:Date.now()}))}
+    catch(e){$("#foot").textContent="Отметка не сохранилась в общем хранилище, она есть только на этом телефоне."}
+    const again=pending[id].again; delete pending[id]; if(again) write(id);
+  }
+
+  function copyText(text,btn){
+    const ok=()=>{const old=btn.textContent;btn.textContent="Скопировано";btn.classList.add("done");setTimeout(()=>{btn.textContent=old;btn.classList.remove("done")},1400)};
+    const fallback=()=>{const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");ok()}catch(e){} ta.remove();};
+    try{navigator.clipboard.writeText(text).then(ok,fallback)}catch(e){fallback()}
+  }
+
+  document.addEventListener("click",async e=>{
+    const tab=e.target.closest("nav.days button");
+    if(tab){day=+tab.dataset.day;try{localStorage.setItem(LS+"-day",day)}catch(_){}
+      history.replaceState(null,"","#den-"+day);renderDays();renderDay();stats();return}
+    const cp=e.target.closest(".copy,.copy-num");
+    if(cp){e.preventDefault();copyText(cp.dataset.text,cp);return}
+    const sb=e.target.closest(".status button");
+    if(sb){const id=sb.dataset.id,k=sb.dataset.k;ST[id]=Object.assign({},ST[id]);ST[id][k]=!ST[id][k];
+      if(k!=="sent"&&ST[id][k]) ST[id].sent=true;
+      refreshMarks();write(id);return}
+    const sv=e.target.closest(".save");
+    if(sv){
+      if(!dl){sv.textContent="Зажмите картинку";return}
+      try{const blob=await (await fetch(sv.dataset.src)).blob();await dl.save({filename:sv.dataset.name,data:blob});sv.textContent="Сохранено"}
+      catch(err){if(err&&err.code==="declined")return; sv.textContent="Зажмите картинку"}
+    }
+  });
+
+  async function boot(){
+    ST=loadLocal();
+    try{DATA=await (await fetch("klienty.json",{cache:"no-store"})).json()}
+    catch(e){$("#day").innerHTML=`<div class="err">Список не загрузился. Обновите страницу.</div>`;return}
+    const n=DATA.days.length, h=(location.hash||"").match(/^#den-(\d)$/);
+    if(h&&+h[1]>=1&&+h[1]<=n) day=+h[1];
+    else{
+      const d=new Date(),iso=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+      const td=DATA.days.find(x=>x.iso===iso);
+      if(td&&DATA.clients.some(c=>c.day===td.n)) day=td.n;
+      else{try{const v=+localStorage.getItem(LS+"-day");if(v>=1&&v<=n)day=v}catch(e){}}
+    }
+    renderDays();renderDay();stats();
+    try{if(localStorage.getItem(LS+"-tips")===null){$("#tips").open=true;localStorage.setItem(LS+"-tips","1")}}catch(e){}
+    if(window.claude&&window.claude.use){
+      claude.use("downloads").then(x=>{dl=x}).catch(()=>{});
+      try{
+        db=await claude.use("db");
+        if(db){
+          db.collection("status").onSnapshot(snap=>{
+            snap.docs.forEach(d=>{const v=d.data(); if(v){const o={};KEYS.forEach(([k])=>o[k]=!!v[k]);ST[d.id]=o}});
+            saveLocal();refreshMarks();
+          },()=>{$("#foot").textContent="Отметки сохраняются только на этом телефоне."});
+        } else $("#foot").textContent="Отметки сохраняются только на этом телефоне.";
+      }catch(e){$("#foot").textContent="Отметки сохраняются только на этом телефоне."}
+    } else $("#foot").textContent="Отметки сохраняются только на этом телефоне.";
+  }
+  boot();
+}
+</script>
+</body>
+</html>
