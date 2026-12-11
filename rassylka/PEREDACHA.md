@@ -6,7 +6,7 @@
 - Страница рассылки 22–26 ноября: https://claude.ai/artifact/Pmkp4Anf3rZrEPbegvKnAq. Отметки «отправила / прочитали / ответили / оплатили» в её хранилище, коллекция `status` (ArtifactData `list`). У пингов id вида `<id>-ping`.
 - Данные страницы: `rassylka/2026-11-22/klienty.json` (дни в `days`, клиенты в `clients`: `id`, `day`, `screen`, `links`, `where`, `msgs`, `note`, `why`, `img`; у пингов ещё `ping: true` и `of`). Страница: `rassylka/2026-11-22/index.html`. Публикация: Artifact publish этого index.html с `files` = {"klienty.json": ...}. Перед публикацией прочитать опубликованный klienty.json (Artifact read с `path`), иначе публикацию отклонят.
 - Главные экраны: `rassylka/2026-11-22/ekrany/<клиент>/` и новые `rassylka/2026-12-05/ekrany/<клиент>/` (index.html, maket.json, img/). Картинка `glavnyi-maket.png`: `node _instrumenty/maket.js <папка>`, потом удалить glavnyi-noutbuk.png и glavnyi-telefon.png.
-- Трекер клиентов: https://claude.ai/artifact/CzgWNWUNhT8ciAFcdFMztu, коллекция `clients`. Новых клиентов писать туда сразу (поля как у соседей, `order` больше последнего, сейчас последний 533).
+- Трекер клиентов: https://claude.ai/artifact/CzgWNWUNhT8ciAFcdFMztu, коллекция `clients`. Новых клиентов писать туда сразу (поля как у соседей, `order` больше последнего, сейчас последний 534).
 - Ветка сессии 26.11–05.12: `claude/rassilka-continuation-fu7lpp`. Папка `rassylka/` скопирована в main 5 декабря.
 - Окружение «Prototipfly»: открыты yandex.ru и 2gis.ru. Яндекс Карты перекидывают на yandex.com (закрыт), работает виджет отзывов `https://yandex.ru/maps-reviews-widget/<id организации>?comments`. 2ГИС рвёт соединение: просить скриншоты. Instagram из сессии не открывается.
 
