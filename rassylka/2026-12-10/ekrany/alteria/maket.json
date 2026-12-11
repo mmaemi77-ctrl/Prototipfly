@@ -1,0 +1,26 @@
+{
+  "page": "index.html",
+  "eyebrow": "ALTERIA · главный экран",
+  "title": "Свободные даты <em>видны без переписки</em>",
+  "chips": [
+    "Дом для двоих",
+    "Выбор дат",
+    "Сертификат в подарок"
+  ],
+  "bg": "#0F1511",
+  "ink": "#F6F1EA",
+  "label": "#D6DE9A",
+  "accent": "#2F6B47",
+  "accentText": "#D6DE9A",
+  "emGradient": "linear-gradient(95deg,#F3F6DC 0%,#D6DE9A 50%,#A9B45E 100%)",
+  "photo": "",
+  "backdrop": "radial-gradient(60% 40% at 82% 60%,rgb(63 138 92 / .34),transparent 70%),radial-gradient(45% 32% at 10% 75%,rgb(214 222 154 / .16),transparent 70%),#0F1511",
+  "logo": "img/logo.png",
+  "fontsUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@600;700&display=swap",
+  "titleFont": "Unbounded,sans-serif",
+  "titleWeight": 500,
+  "titleSize": 23,
+  "titleTracking": "-.02em",
+  "emStyle": "normal",
+  "uiFont": "\"Inter Tight\",sans-serif"
+}
