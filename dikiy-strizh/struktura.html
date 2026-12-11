@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дикий Стриж · структура страницы мастер-класса</title>
+<style>
+/* Слайды структуры 4:5: 540×675 CSS, снимаются в 2x = 1080×1350 */
+@font-face{font-family:"Bebas";src:url(fonts/bebas-neue-700.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Golos Text";src:url(fonts/golos-text-cyrillic-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0400-045F}
+@font-face{font-family:"Golos Text";src:url(fonts/golos-text-latin-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Golos Text";src:url(fonts/golos-text-cyrillic-600-normal.woff2) format("woff2");font-weight:600;unicode-range:U+0400-045F}
+@font-face{font-family:"Golos Text";src:url(fonts/golos-text-latin-600-normal.woff2) format("woff2");font-weight:600;unicode-range:U+0000-00FF,U+2000-206F}
+:root{--or:#FF5A1F;--bk:#111111;--wh:#FFFFFF;--card:#1A1A1A;--card2:#262626;--mut:#B9B9B9;--dim:#7D7D7D;--line:#2C2C2C}
+*{box-sizing:border-box}
+body{margin:0;background:#000;display:grid;gap:20px;justify-content:center;padding:20px;font-family:"Golos Text",system-ui,sans-serif;color:var(--wh);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+.slide{width:540px;height:675px;position:relative;overflow:hidden;background:var(--bk);isolation:isolate;padding:24px 24px 18px;display:grid;grid-template-rows:auto 1fr auto;gap:14px}
+.slide::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 40% at 100% 0%,rgb(255 90 31 / .22),transparent 70%),radial-gradient(50% 35% at 0% 100%,rgb(255 90 31 / .12),transparent 70%)}
+.top{display:grid;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#FF8A5C}
+.brand img{width:30px;height:30px;border-radius:50%}
+.brand span{margin-left:auto;color:var(--dim)}
+h1{font-family:"Bebas",Impact,sans-serif;font-weight:400;font-size:40px;line-height:.98;letter-spacing:.01em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--or)}
+.top p{font-size:13.5px;color:#D4D4D4;line-height:1.45}
+
+.rows{display:grid;gap:8px;align-content:start}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px 9px 9px 14px}
+.row.hot{border-color:rgb(255 90 31 / .55);background:linear-gradient(150deg,rgb(255 90 31 / .14),transparent 60%),var(--card)}
+.row .txt{display:grid;gap:3px;min-width:0}
+.row .no{font-size:10.5px;font-weight:600;letter-spacing:.14em;color:var(--or)}
+.row h3{font-family:"Bebas",Impact,sans-serif;font-weight:400;font-size:22px;line-height:1;letter-spacing:.01em;text-transform:uppercase}
+.row p{font-size:12.3px;line-height:1.38;color:var(--mut)}
+.viz{height:68px;border-radius:11px;background:#151515;border:1px solid var(--line);overflow:hidden;position:relative;display:grid;gap:4px;padding:7px;align-content:start}
+.viz.pic{padding:0;background:center 25%/cover}
+.viz.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(17 17 17 / .9),transparent 70%)}
+.viz.pic b{position:absolute;left:7px;top:8px;z-index:1;font-family:"Bebas",Impact,sans-serif;font-weight:400;font-size:13px;line-height:.95;width:70px}
+.viz.pic b i{font-style:normal;color:var(--or)}
+.viz.pic .bt{position:absolute;left:7px;bottom:8px;z-index:1;width:56px;height:11px;border-radius:4px;background:var(--or)}
+.ln{display:block;height:5px;border-radius:3px;background:#3A3A3A}
+.ln.w{background:#E5E5E5}
+.ln.o{background:var(--or)}
+.pl{display:block;height:13px;border-radius:5px;background:var(--card2)}
+.pl.o{background:var(--or)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.two span{height:52px;border-radius:6px;background:var(--card2);border:1px solid #3a3a3a}
+.two span.o{border-color:var(--or);background:rgb(255 90 31 / .15)}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:0;height:68px;background:none;border:0;align-content:stretch}
+.thumbs span{border-radius:7px;background:center 30%/cover}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.days span{display:grid;gap:3px;background:var(--card2);border-radius:6px;padding:5px}
+.days span b{font-family:"Bebas",Impact,sans-serif;font-weight:400;font-size:11px;color:var(--or)}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--dim);font-weight:600;letter-spacing:.04em}
+.foot b{color:var(--mut)}
+
+/* слайд 3 */
+.msg{background:#0E1F33;border:1px solid #23466E;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:13.5px;line-height:1.5;white-space:pre-line}
+.msg b{display:block;color:#7FB6FF;font-size:12px;margin-bottom:3px}
+.chan{display:flex;gap:6px;flex-wrap:wrap}
+.chan span{font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--card2);color:#E5E5E5}
+.pts{display:grid;gap:8px}
+.pt{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.pt i{font-style:normal;font-family:"Bebas",Impact,sans-serif;font-size:30px;line-height:1;color:var(--or);text-align:center}
+.pt b{display:block;font-size:14px;line-height:1.3}
+.pt span{display:block;font-size:12.3px;line-height:1.38;color:var(--mut);margin-top:2px}
+.stack{display:grid;gap:10px;align-content:start}
+.lbl{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+</style>
+</head>
+<body>
+
+<div class="slide" id="s1">
+  <div class="top">
+    <div class="brand"><img src="img/logo-krug.png" alt="">Дикий Стриж<span>структура 1/3</span></div>
+    <h1>Страница мастер-класса: <em>первые четыре блока</em></h1>
+    <p>Мастер видит дату, город, программу и&nbsp;работы Семёна и&nbsp;записывается сам, без&nbsp;вопросов в&nbsp;директ.</p>
+  </div>
+  <div class="rows">
+    <div class="row hot">
+      <div class="txt"><span class="no">01</span><h3>Первый экран</h3><p>«Женские стрижки от&nbsp;Семёна Кирпича», 15–16 января, Краснодар, кнопка записи</p></div>
+      <div class="viz pic" style="background-image:url(img/semyon-rabota.jpg);background-position:center 10%"><b>Женские стрижки <i>от Семёна</i></b><span class="bt"></span></div>
+    </div>
+    <div class="row">
+      <div class="txt"><span class="no">02</span><h3>Кому подойдёт</h3><p>Мастерам с&nbsp;опытом, а&nbsp;начинающим отдельная кнопка: «напишем, когда откроется набор»</p></div>
+      <div class="viz"><div class="two"><span class="o"></span><span></span></div></div>
+    </div>
+    <div class="row">
+      <div class="txt"><span class="no">03</span><h3>Программа двух дней</h3><p>По пунктам на&nbsp;каждый день: что разберёте и&nbsp;что покажет Семён</p></div>
+      <div class="viz"><div class="days"><span><b>День 1</b><i class="ln w"></i><i class="ln"></i><i class="ln"></i></span><span><b>День 2</b><i class="ln w"></i><i class="ln"></i><i class="ln"></i></span></div></div>
+    </div>
+    <div class="row">
+      <div class="txt"><span class="no">04</span><h3>Работы Семёна</h3><p>Каре, маллет, пикси, каскад с&nbsp;чёлкой: те стрижки, которые разберут на&nbsp;мастер-классе</p></div>
+      <div class="viz thumbs"><span style="background-image:url(img/rabota-mallet.jpg)"></span><span style="background-image:url(img/rabota-piksi.jpg)"></span><span style="background-image:url(img/rabota-kare-chelka.jpg)"></span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Ваши шрифты и&nbsp;цвета: Bebas Neue, Golos Text, #FF5A1F</span><b>FOR.MI</b></div>
+</div>
+
+<div class="slide" id="s2">
+  <div class="top">
+    <div class="brand"><img src="img/logo-krug.png" alt="">Дикий Стриж<span>структура 2/3</span></div>
+    <h1>Дальше: <em>доверие и&nbsp;запись</em></h1>
+  </div>
+  <div class="rows">
+    <div class="row">
+      <div class="txt"><span class="no">05</span><h3>Кто ведёт</h3><p>Семён Кирпич: 129 тыс. подписчиков, салон «Дикий Стриж», разборы на&nbsp;YouTube</p></div>
+      <div class="viz pic" style="background-image:url(img/semyon-ulybka.jpg);background-position:center 8%"></div>
+    </div>
+    <div class="row">
+      <div class="txt"><span class="no">06</span><h3>Отзывы учеников</h3><p>Скриншоты из&nbsp;директа, видео и&nbsp;работы учеников после обучения</p></div>
+      <div class="viz"><div class="two"><span></span><span></span></div></div>
+    </div>
+    <div class="row hot">
+      <div class="txt"><span class="no">07</span><h3>Стоимость и запись</h3><p>Цена за&nbsp;два дня, что входит, бронь места с&nbsp;предоплатой в&nbsp;три шага</p></div>
+      <div class="viz"><i class="ln w" style="width:60%;height:9px"></i><i class="ln"></i><i class="ln"></i><i class="ln" style="width:70%"></i><i class="pl o" style="margin-top:4px"></i></div>
+    </div>
+    <div class="row">
+      <div class="txt"><span class="no">08</span><h3>Вопросы</h3><p>Свой инструмент, модели, сертификат, оплата частями</p></div>
+      <div class="viz"><i class="pl"></i><i class="pl"></i><i class="pl"></i><i class="pl"></i></div>
+    </div>
+    <div class="row">
+      <div class="txt"><span class="no">09</span><h3>Финальная запись</h3><p>Ещё раз дата, город и&nbsp;кнопка для&nbsp;тех, кто дочитал до&nbsp;конца</p></div>
+      <div class="viz" style="justify-items:center;align-content:center"><i class="ln w" style="width:80%;height:9px"></i><i class="pl o" style="width:60%;margin-top:6px"></i></div>
+    </div>
+  </div>
+  <div class="foot"><span>Заявка: имя, телефон, стаж и&nbsp;город</span><b>FOR.MI</b></div>
+</div>
+
+<div class="slide" id="s3">
+  <div class="top">
+    <div class="brand"><img src="img/logo-krug.png" alt="">Дикий Стриж<span>структура 3/3</span></div>
+    <h1>Что видите вы: <em>готовая заявка вместо «а&nbsp;сколько стоит?»</em></h1>
+  </div>
+  <div class="stack">
+    <span class="lbl">Так заявка приходит ассистенту</span>
+    <div class="msg"><b>Новая заявка с сайта</b>• Мастер-класс 15–16 января
+• Анна, +7 900 000-00-00
+• Стаж: до 2 лет
+• Город: Ростов-на-Дону</div>
+    <div class="chan"><span>ВКонтакте</span><span>Max</span><span>Почта</span></div>
+    <div class="pts">
+      <div class="pt"><i>1</i><div><b>Меньше одинаковых вопросов</b><span>Дата, программа и&nbsp;цена уже на&nbsp;странице, в&nbsp;директ пишут готовые к&nbsp;записи</span></div></div>
+      <div class="pt"><i>2</i><div><b>Начинающие не&nbsp;теряются</b><span>Их контакты копятся в&nbsp;отдельном списке к&nbsp;старту обучения для&nbsp;новичков</span></div></div>
+      <div class="pt"><i>3</i><div><b>Одна ссылка на&nbsp;всё</b><span>В&nbsp;шапку профиля, в&nbsp;хайлайтс «Обучение» и&nbsp;в&nbsp;сторис с&nbsp;анонсом</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Дальше: все блоки, адаптив и&nbsp;запуск</span><b>FOR.MI</b></div>
+</div>
+
+</body>
+</html>
