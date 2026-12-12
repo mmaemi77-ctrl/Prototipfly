@@ -260,7 +260,7 @@ form .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
       <div class="flip"><span><b>15</b><i>ДЕНЬ 1</i></span><span><b>16</b><i>ДЕНЬ 2</i></span></div>
       <div class="bl"><b>января</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg>Краснодар</span></div>
     </div>
-    <p class="sub">Те самые каре, маллеты и&nbsp;чёлки из&nbsp;его рилс. Семён разбирает форму и&nbsp;технику по&nbsp;шагам, а&nbsp;вы забираете их в&nbsp;свою работу.</p>
+    <p class="sub">Для мастеров с&nbsp;опытом: те самые каре, маллеты и&nbsp;чёлки из&nbsp;его рилс. Семён разбирает форму и&nbsp;технику по&nbsp;шагам, а&nbsp;вы забираете их в&nbsp;свою работу.</p>
     <div class="cta">
       <button class="btn" type="button" data-zapis="Мастер-класс 15–16 января">Записаться на мастер-класс <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <small>Ассистент Семёна ответит и&nbsp;забронирует место</small>
@@ -291,14 +291,14 @@ form .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
       <div class="card hot">
         <span class="tag">15–16 января · Краснодар</span>
         <h3 class="bb">Вы уже стрижёте</h3>
-        <p>Мастер-класс для мастеров с&nbsp;опытом. Разберёте женские стрижки, которые клиентки приносят по&nbsp;фото из&nbsp;соцсетей, и&nbsp;технику Семёна по&nbsp;шагам.</p>
+        <p>Двухдневный мастер-класс для мастеров с&nbsp;опытом. Разберёте женские стрижки, которые клиентки приносят по&nbsp;фото из&nbsp;соцсетей, и&nbsp;технику Семёна по&nbsp;шагам.</p>
         <button class="btn sm" type="button" data-zapis="Мастер-класс 15–16 января">Записаться на мастер-класс</button>
       </div>
       <div class="card">
         <span class="tag">Скоро</span>
-        <h3 class="bb">Только начинаете</h3>
-        <p>Обучение для начинающих Семён готовит отдельно. Оставьте контакт, и&nbsp;ассистент напишет, когда откроется набор.</p>
-        <button class="btn sm ghost" type="button" data-zapis="Обучение для начинающих: сообщить о наборе">Узнать первым</button>
+        <h3 class="bb">Начинаете с&nbsp;нуля</h3>
+        <p>Для тех, кто только приходит в&nbsp;профессию, у&nbsp;Семёна отдельный полноценный курс с&nbsp;нуля. Оставьте контакт, и&nbsp;ассистент напишет, когда откроется набор.</p>
+        <button class="btn sm ghost" type="button" data-zapis="Курс с нуля: сообщить о наборе">Узнать о&nbsp;курсе</button>
       </div>
     </div>
   </div>
@@ -395,7 +395,7 @@ form .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
       <details><summary>Будут ли модели и&nbsp;практика?</summary><p>Ответ уточним у&nbsp;Семёна.</p></details>
       <details><summary>Выдаёте сертификат?</summary><p>Ответ уточним у&nbsp;Семёна.</p></details>
       <details><summary>Можно оплатить частями?</summary><p>Ответ уточним у&nbsp;Семёна.</p></details>
-      <details><summary>Я только начинаю. Мне подойдёт?</summary><p>Этот мастер-класс для мастеров с&nbsp;опытом. Для начинающих Семён готовит отдельное обучение: оставьте контакт в&nbsp;блоке «Кому подойдёт», и&nbsp;ассистент напишет о&nbsp;наборе.</p></details>
+      <details><summary>Я только начинаю. Мне подойдёт?</summary><p>Этот мастер-класс для мастеров с&nbsp;опытом. Для тех, кто начинает с&nbsp;нуля, у&nbsp;Семёна отдельный курс: оставьте контакт в&nbsp;блоке «Кому подойдёт», и&nbsp;ассистент напишет, когда откроется набор.</p></details>
     </div>
   </div>
 </section>
@@ -466,8 +466,8 @@ function closeDlg(d){if(typeof d.close==="function")d.close();else d.removeAttri
 let what="Мастер-класс 15–16 января";
 $$("[data-zapis]").forEach(b=>b.addEventListener("click",()=>{
   what=b.dataset.zapis;
-  $("#z-what").textContent=what.startsWith("Обучение")?"Обучение для начинающих: напишем, когда откроется набор":"Мастер-класс 15–16 января, Краснодар";
-  if(what.startsWith("Обучение"))$('input[name="st"][value="только начинаю"]').checked=true;
+  $("#z-what").textContent=what.startsWith("Курс")?"Курс с нуля: напишем, когда откроется набор":"Мастер-класс 15–16 января, Краснодар";
+  if(what.startsWith("Курс"))$('input[name="st"][value="только начинаю"]').checked=true;
   openDlg($("#zapis"));
 }));
 $("#f-ok").onchange=e=>{$("#send").disabled=!e.target.checked};
