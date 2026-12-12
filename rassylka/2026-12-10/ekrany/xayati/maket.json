@@ -1,0 +1,26 @@
+{
+  "page": "index.html",
+  "eyebrow": "Хаяти · главный экран",
+  "title": "Цену свадьбы видно <em>до&nbsp;переписки</em>",
+  "chips": [
+    "Расчёт по столам",
+    "10 столов за 50 000 ₽",
+    "Без перегруза"
+  ],
+  "bg": "#141211",
+  "ink": "#F6F1EA",
+  "label": "#EBCDB9",
+  "accent": "#8E3B2E",
+  "accentText": "#EBCDB9",
+  "emGradient": "linear-gradient(95deg,#F9EBE1 0%,#EBCDB9 50%,#D29F86 100%)",
+  "photo": "",
+  "backdrop": "radial-gradient(60% 40% at 82% 60%,rgb(181 87 63 / .3),transparent 70%),radial-gradient(45% 32% at 10% 75%,rgb(235 205 185 / .18),transparent 70%),#141211",
+  "logo": "img/logo.png",
+  "fontsUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@600;700&display=swap",
+  "titleFont": "Unbounded,sans-serif",
+  "titleWeight": 500,
+  "titleSize": 23,
+  "titleTracking": "-.02em",
+  "emStyle": "normal",
+  "uiFont": "\"Inter Tight\",sans-serif"
+}

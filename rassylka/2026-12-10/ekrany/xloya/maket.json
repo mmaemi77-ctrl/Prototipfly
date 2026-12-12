@@ -1,0 +1,26 @@
+{
+  "page": "index.html",
+  "eyebrow": "XLOЯ · главный экран",
+  "title": "Свободные даты на&nbsp;сезон <em>видны без переписки</em>",
+  "chips": [
+    "Цены на сезон 2026/27",
+    "Выбор дат",
+    "Барн и шале"
+  ],
+  "bg": "#0E1419",
+  "ink": "#F6F1EA",
+  "label": "#D3E6F1",
+  "accent": "#2F5D7C",
+  "accentText": "#D3E6F1",
+  "emGradient": "linear-gradient(95deg,#F4FAFD 0%,#D3E6F1 50%,#9EC3DA 100%)",
+  "photo": "",
+  "backdrop": "radial-gradient(60% 40% at 82% 60%,rgb(120 170 210 / .36),transparent 70%),radial-gradient(45% 32% at 10% 75%,rgb(211 230 241 / .16),transparent 70%),#0E1419",
+  "logo": "img/logo.png",
+  "fontsUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@600;700&display=swap",
+  "titleFont": "Unbounded,sans-serif",
+  "titleWeight": 500,
+  "titleSize": 23,
+  "titleTracking": "-.02em",
+  "emStyle": "normal",
+  "uiFont": "\"Inter Tight\",sans-serif"
+}

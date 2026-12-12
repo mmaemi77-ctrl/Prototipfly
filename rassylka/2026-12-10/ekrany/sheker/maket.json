@@ -1,0 +1,26 @@
+{
+  "page": "index.html",
+  "eyebrow": "SHEKER · главный экран",
+  "title": "Стол на&nbsp;вечер <em>бронируют прямо с&nbsp;сайта</em>",
+  "chips": [
+    "Бронь стола",
+    "Меню двух кафе",
+    "Тот самый кюнефе"
+  ],
+  "bg": "#121514",
+  "ink": "#F6F1EA",
+  "label": "#EBCB8B",
+  "accent": "#9A6A1F",
+  "accentText": "#EBCB8B",
+  "emGradient": "linear-gradient(95deg,#F8E9C2 0%,#EBCB8B 50%,#C99A45 100%)",
+  "photo": "",
+  "backdrop": "radial-gradient(60% 40% at 82% 60%,rgb(110 160 175 / .3),transparent 70%),radial-gradient(45% 32% at 10% 75%,rgb(235 203 139 / .2),transparent 70%),#121514",
+  "logo": "img/logo.png",
+  "fontsUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@600;700&display=swap",
+  "titleFont": "Unbounded,sans-serif",
+  "titleWeight": 500,
+  "titleSize": 23,
+  "titleTracking": "-.02em",
+  "emStyle": "normal",
+  "uiFont": "\"Inter Tight\",sans-serif"
+}
