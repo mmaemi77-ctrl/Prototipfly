@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вдохновляй · структура страницы-расписания</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+/* Слайды структуры 4:5: 540×675 CSS, снимаются в 2x = 1080×1350 */
+:root{--bg:#0D1419;--card:#16232C;--card2:#1D2D38;--line:#26394A;--ink:#F3F6F8;--mut:#B4C2CC;--dim:#7C8D9A;--sky:#97CCE1;--sky-hi:#C4E5F2;--star:#D96544;--star-hi:#F08360}
+*{box-sizing:border-box}
+body{margin:0;background:#000;display:grid;gap:20px;justify-content:center;padding:20px;font-family:"Inter Tight",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+.slide{width:540px;height:675px;position:relative;overflow:hidden;background:var(--bg);isolation:isolate;padding:24px 24px 18px;display:grid;grid-template-rows:auto 1fr auto;gap:14px}
+.slide::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 40% at 100% 0%,rgb(151 204 225 / .2),transparent 70%),radial-gradient(50% 35% at 0% 100%,rgb(217 101 68 / .16),transparent 70%)}
+.top{display:grid;gap:9px}
+.brand{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.brand img{width:30px;height:30px;border-radius:50%}
+.brand span{margin-left:auto;color:var(--dim)}
+h1{font-family:"Unbounded",sans-serif;font-weight:500;font-size:23px;line-height:1.18;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(95deg,#FFFFFF 0%,var(--sky-hi) 40%,var(--sky) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top p{font-size:13.5px;color:#D2DCE3;line-height:1.45}
+
+.rows{display:grid;gap:8px;align-content:start}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 10px 10px 14px}
+.row.hot{border-color:rgb(151 204 225 / .5);background:linear-gradient(150deg,rgb(151 204 225 / .12),transparent 60%),var(--card)}
+.row .txt{display:grid;gap:4px;min-width:0}
+.row .no{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--star-hi)}
+.row h3{font-family:"Unbounded",sans-serif;font-weight:500;font-size:14.5px;line-height:1.2;letter-spacing:-.01em}
+.row p{font-size:12.3px;line-height:1.4;color:var(--mut)}
+
+.viz{height:76px;border-radius:11px;background:#111B22;border:1px solid var(--line);overflow:hidden;position:relative;display:grid;gap:4px;padding:7px;align-content:start}
+.viz.pic{padding:0;background:center 60%/cover}
+.viz.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(13 20 25 / .92),transparent 75%)}
+.viz.pic b{position:absolute;left:8px;top:9px;z-index:1;font-family:"Unbounded",sans-serif;font-weight:500;font-size:8.5px;line-height:1.2;width:78px}
+.viz.pic b i{font-style:normal;color:var(--sky)}
+.viz.pic .bt{position:absolute;left:8px;bottom:9px;z-index:1;width:60px;height:11px;border-radius:4px;background:var(--star)}
+.ln{display:block;height:5px;border-radius:3px;background:#33495A}
+.ln.w{background:#E5EDF2}
+.ln.s{background:var(--sky)}
+.ln.o{background:var(--star)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr;align-content:stretch;gap:4px;padding:0;background:none;border:0;height:76px}
+.cards span{border-radius:7px;background:var(--card2) center/cover;position:relative;overflow:hidden}
+.cards span::after{content:"";position:absolute;left:4px;right:4px;bottom:4px;height:12px;border-radius:3px;background:rgb(13 20 25 / .8)}
+.cards span i{position:absolute;left:7px;bottom:7px;width:22px;height:5px;border-radius:2px;background:var(--star);z-index:1}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.days span{display:grid;gap:3px;background:var(--card2);border-radius:6px;padding:5px}
+.days span b{font-family:"Unbounded",sans-serif;font-weight:500;font-size:7px;color:var(--sky);white-space:nowrap}
+.form{display:grid;gap:4px}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.form .two span{height:15px;border-radius:4px;background:var(--card2);border:1px solid #33495A}
+.form .two span.on{background:var(--sky);border-color:var(--sky)}
+.form .btn{height:15px;border-radius:5px;background:linear-gradient(95deg,var(--star-hi),var(--star))}
+.thumbs{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:1fr;align-content:stretch;gap:3px;padding:0;background:none;border:0;height:76px}
+.thumbs span{border-radius:7px;background:center/cover}
+.bub{display:grid;gap:4px}
+.bub span{display:block;height:20px;border-radius:9px 9px 9px 3px;background:var(--card2);border:1px solid #33495A;width:90%}
+.bub span:nth-child(2){width:72%;margin-left:auto;border-radius:9px 9px 3px 9px;background:rgb(151 204 225 / .18);border-color:rgb(151 204 225 / .4)}
+.cup{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:center}
+.cup b{font-family:"Unbounded",sans-serif;font-weight:600;font-size:17px;color:var(--star-hi)}
+.faq{display:grid;gap:4px}
+.faq span{display:flex;justify-content:space-between;align-items:center;height:14px;border-radius:4px;background:var(--card2);padding:0 5px}
+.faq span::after{content:"+";font-size:9px;color:var(--sky)}
+
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--dim);font-weight:600;letter-spacing:.04em}
+.foot b{color:var(--mut)}
+
+/* слайд 3 */
+.see{display:grid;gap:10px;align-content:start}
+.msg{background:#1F2A5A;border:1px solid #33427F;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:13.5px;line-height:1.5;white-space:pre-line}
+.msg b{display:block;color:#AFC0FF;font-size:12px;margin-bottom:3px}
+.chan{display:flex;gap:6px;flex-wrap:wrap}
+.chan span{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.chan span.on{background:var(--sky);border-color:var(--sky);color:#0D1419}
+.pts{display:grid;gap:8px}
+.pt{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+.pt i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgb(217 101 68 / .16);color:var(--star-hi);font-weight:700;font-size:14px}
+.pt b{display:block;font-size:13.5px;margin-bottom:2px}
+.pt span{font-size:12.3px;line-height:1.4;color:var(--mut)}
+</style>
+</head>
+<body>
+
+<div class="slide">
+  <div class="top">
+    <div class="brand"><img src="img/logo.png" alt="">Вдохновляй<span>Структура 1/3</span></div>
+    <h1>Страница-расписание: <em>первые четыре блока</em></h1>
+    <p>Девушка видит все поездки с&nbsp;датами и&nbsp;ценой, читает программу и&nbsp;бронирует место сама, без вопросов в&nbsp;директ.</p>
+  </div>
+  <div class="rows">
+    <div class="row hot"><div class="txt"><span class="no">01</span><h3>Первый экран</h3><p>«Каждую неделю новая поездка и&nbsp;новые подруги», фото из&nbsp;Осетии, ближайший девичник и&nbsp;кнопка брони</p></div>
+      <div class="viz pic" style="background-image:url(img/osetiya-podrugi.jpg)"><b>Каждую неделю <i>новая поездка</i></b><span class="bt"></span></div></div>
+    <div class="row"><div class="txt"><span class="no">02</span><h3>Расписание</h3><p>Девичник 18–20 декабря, «Новый год, новая ты» 4–6 января, Осетия, Домбай. Даты, цена, свободные места</p></div>
+      <div class="viz cards"><span style="background-image:url(img/devichnik-dekabr.jpg)"><i></i></span><span style="background-image:url(img/yoga-kupol.jpg)"><i></i></span><span style="background-image:url(img/osetiya-zakat.jpg)"><i></i></span></div></div>
+    <div class="row"><div class="txt"><span class="no">03</span><h3>Страница поездки</h3><p>Программа по&nbsp;дням, что входит в&nbsp;23&nbsp;500&nbsp;₽, что взять с&nbsp;собой и&nbsp;откуда выезд</p></div>
+      <div class="viz"><div class="days"><span><b>ДЕНЬ 1</b><i class="ln w"></i><i class="ln"></i></span><span><b>ДЕНЬ 2</b><i class="ln w"></i><i class="ln"></i></span><span><b>ДЕНЬ 3</b><i class="ln w"></i><i class="ln"></i></span></div><i class="ln s" style="width:60%;margin-top:4px"></i></div></div>
+    <div class="row"><div class="txt"><span class="no">04</span><h3>Бронь места</h3><p>Поездка, имя и&nbsp;телефон. Заявка приходит вам в&nbsp;Max или на&nbsp;почту</p></div>
+      <div class="viz form"><div class="two"><span class="on"></span><span></span></div><div class="two"><span></span><span></span></div><div class="btn"></div></div></div>
+  </div>
+  <div class="foot"><span>Ваши цвета: голубой и&nbsp;коралловый, как в&nbsp;логотипе</span><b>FOR.MI</b></div>
+</div>
+
+<div class="slide">
+  <div class="top">
+    <div class="brand"><img src="img/logo.png" alt="">Вдохновляй<span>Структура 2/3</span></div>
+    <h1>Ещё четыре блока: <em>доверие и&nbsp;вопросы</em></h1>
+    <p>Отвечают на&nbsp;то, о&nbsp;чём спрашивают перед оплатой: как это выглядит, кто едет и&nbsp;что, если поехать одной.</p>
+  </div>
+  <div class="rows">
+    <div class="row"><div class="txt"><span class="no">05</span><h3>Как это было</h3><p>Домбай, Осетия, йога под куполом: фото и&nbsp;видео с&nbsp;прошлых поездок под каждым туром</p></div>
+      <div class="viz thumbs"><span style="background-image:url(img/dombay-gruppa.jpg);background-position:center 30%"></span><span style="background-image:url(img/osetiya-zakat.jpg)"></span><span style="background-image:url(img/osetiya-kon.jpg)"></span></div></div>
+    <div class="row"><div class="txt"><span class="no">06</span><h3>Отзывы и&nbsp;дружба</h3><p>Слова участниц из&nbsp;хайлайтс «Вы 🤍» и&nbsp;«Дружба»: ехала одна, вернулась с&nbsp;подругами</p></div>
+      <div class="viz bub"><span></span><span></span><span></span></div></div>
+    <div class="row"><div class="txt"><span class="no">07</span><h3>Акции</h3><p>−10% за&nbsp;отметку в&nbsp;сторис и&nbsp;«Дарим тур». Сейчас они в&nbsp;хайлайтс, на&nbsp;сайте рядом с&nbsp;кнопкой брони</p></div>
+      <div class="viz"><div class="cup"><b>−10%</b><span><i class="ln w" style="display:block;margin-bottom:4px"></i><i class="ln" style="display:block"></i></span></div><i class="ln o" style="width:70%;margin-top:6px"></i></div></div>
+    <div class="row"><div class="txt"><span class="no">08</span><h3>Вопросы</h3><p>Можно&nbsp;ли поехать одной, нужен&nbsp;ли опыт в&nbsp;йоге, предоплата и&nbsp;возврат, место сбора</p></div>
+      <div class="viz faq"><span></span><span></span><span></span><span></span></div></div>
+  </div>
+  <div class="foot"><span>Внизу Telegram, Instagram и&nbsp;телефон</span><b>FOR.MI</b></div>
+</div>
+
+<div class="slide">
+  <div class="top">
+    <div class="brand"><img src="img/logo.png" alt="">Вдохновляй<span>Структура 3/3</span></div>
+    <h1>Что видите вы: <em>заявка уже с&nbsp;поездкой</em></h1>
+    <p>Не&nbsp;нужно переспрашивать, куда и&nbsp;на&nbsp;какие даты. Всё в&nbsp;одном сообщении.</p>
+  </div>
+  <div class="see">
+    <div class="msg"><b>Бронь с&nbsp;сайта «Вдохновляй»</b>• Йога-девичник, 18–20 декабря, 23&nbsp;500&nbsp;₽
+• Анна, +7 978 …
+• Пришла с&nbsp;сайта, хочет узнать про предоплату</div>
+    <div class="chan"><span class="on">Max</span><span>Почта</span><span>ВКонтакте</span></div>
+    <div class="pts">
+      <div class="pt"><i>1</i><div><b>Одна ссылка на&nbsp;всё</b><span>В&nbsp;шапку Instagram и&nbsp;в&nbsp;Telegram-канал. Подруге пересылают её, а&nbsp;не&nbsp;пять постов</span></div></div>
+      <div class="pt"><i>2</i><div><b>Меньше одинаковых вопросов</b><span>Программа, цена и&nbsp;что входит уже на&nbsp;странице. В&nbsp;директ пишут те, кто готов ехать</span></div></div>
+      <div class="pt"><i>3</i><div><b>Видно, на&nbsp;что записываются</b><span>Каждая заявка с&nbsp;названием поездки и&nbsp;датой</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Набросок: тексты и&nbsp;фото поменяем по&nbsp;вашим материалам</span><b>FOR.MI</b></div>
+</div>
+
+</body>
+</html>

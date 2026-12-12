@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Разбор для «Вдохновляй»: что уже сильное, где теряются записи, кто ещё продаёт йога-туры и поездки по Крыму, задачи сайта и вопросы">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Сайт для «Вдохновляй»: рынок и конкуренты">
+<meta property="og:description" content="Сильные стороны, где остывает запись, пять конкурентов и что должен делать сайт">
+<meta property="og:image" content="https://mmaemi77-ctrl.github.io/vdokhnovlyay-krym/og-analiz.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D1419">
+<title>Вдохновляй · разбор</title>
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+/* Разбор-документ в одну колонку в цветах «Вдохновляй»: голубой фон логотипа и коралловая звезда. Шапка как долина в Осетии */
+:root{
+  --bg:#0D1419;--bg2:#111B22;--surface:#16232C;--surface2:#1D2D38;--ink:#F3F6F8;--muted:#A9B8C4;--dim:#7C8D9A;--line:#26394A;
+  --sky:#97CCE1;--sky-hi:#C4E5F2;--sky-tint:#15293A;--sky-line:#2E5770;--star:#D96544;--star-hi:#F08360;
+  --font:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:"Unbounded","Inter Tight",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16.5px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(clamp(16px,4vw,32px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,4vw,32px),env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.top{position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--line)}
+.top::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/osetiya-podrugi.jpg) 70% 62%/cover}
+.top::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(13 20 25 / .97) 0%,rgb(13 20 25 / .86) 50%,rgb(13 20 25 / .35) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 40%)}
+.top .wrap{padding-block:clamp(34px,7vw,72px) clamp(36px,6vw,60px);display:grid;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:58px;height:58px;border-radius:50%}
+.brand b{font-family:var(--display);font-weight:500;font-size:19px;letter-spacing:-.01em;line-height:1.2;display:block}
+.brand small{font-size:13px;color:var(--muted)}
+.top h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,4.6vw,48px);line-height:1.12;letter-spacing:-.025em;max-width:16ch}
+.top h1 em{font-style:normal;background:linear-gradient(95deg,#FFFFFF 0%,var(--sky-hi) 40%,var(--sky) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top p{max-width:56ch;font-size:clamp(17px,1.8vw,19px);color:#D6DFE6}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{display:inline-flex;align-items:center;gap:8px;background:rgb(255 255 255 / .06);border:1px solid rgb(255 255 255 / .14);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;backdrop-filter:blur(4px)}
+.pills span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--star-hi);box-shadow:0 0 10px 2px rgb(240 131 96 / .5)}
+
+section{padding-block:clamp(34px,5vw,54px);border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(23px,3.1vw,32px);line-height:1.18;letter-spacing:-.02em;margin:8px 0 20px}
+h3{font-size:17px;font-weight:700;line-height:1.3}
+.lead{color:var(--muted);max-width:62ch;margin:-6px 0 22px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
+.list li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--star);margin:9px 0 0 9px}
+.list.plus li::before{content:"✓";width:24px;height:24px;border-radius:50%;background:var(--sky-tint);color:var(--sky);font-weight:800;font-size:13px;display:grid;place-items:center;margin:2px 0 0}
+.list b{font-weight:700}
+.list span{color:#DCE4EA}
+
+.key{display:grid;counter-reset:k;background:var(--surface);border-radius:22px;border:1px solid var(--line);overflow:hidden}
+.key div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.key div:last-child{border-bottom:0}
+.key div::before{counter-increment:k;content:counter(k);font-family:var(--display);font-weight:500;font-size:26px;line-height:1.1;color:var(--sky)}
+.key b{font-weight:700}
+@media (max-width:600px){.key div{grid-template-columns:26px minmax(0,1fr);padding:16px}.key div::before{font-size:21px}}
+
+.gal{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:10px;margin-top:24px}
+.gal figure{margin:0;position:relative;border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.gal figure:first-child{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.gal figure:first-child img{aspect-ratio:auto}
+.gal figcaption{position:absolute;left:8px;right:8px;bottom:8px;font-size:12.5px;line-height:1.35;color:var(--ink);background:rgb(13 20 25 / .74);backdrop-filter:blur(6px);border-radius:10px;padding:6px 9px}
+.cap{font-size:13.5px;color:var(--dim);margin-top:10px}
+@media (max-width:640px){.gal{grid-template-columns:1fr 1fr}.gal figure:first-child{grid-column:span 2;grid-row:auto}.gal figure:first-child img{aspect-ratio:4/3.4}}
+
+.quote{margin-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.quote img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.quote p{font-size:15px;color:#DCE4EA}
+.quote small{display:block;color:var(--dim);font-size:13px;margin-top:4px}
+
+.aud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:680px){.aud{grid-template-columns:1fr}}
+.aud>div{display:grid;gap:8px;align-content:start}
+.aud h3{margin-bottom:4px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 14px;font-weight:500;font-size:15px}
+.season{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:26px}
+.season div{padding:14px 14px 0 0;display:grid;gap:4px;align-content:start}
+.season b{font-family:var(--display);font-weight:500;font-size:16px}
+.season span{font-size:14px;color:var(--muted)}
+@media (max-width:600px){.season{grid-template-columns:1fr;gap:10px}}
+
+.comp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:680px){.comp{grid-template-columns:1fr}}
+.cc{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;gap:8px;align-content:start;min-width:0}
+.cc .where{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cc a{font-size:14px;font-weight:600;color:var(--sky);text-underline-offset:3px;word-break:break-all}
+.cc p{font-size:15px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tags span{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
+.small{font-size:13.5px;color:var(--dim);margin-top:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+@media (max-width:680px){.two{grid-template-columns:1fr}}
+.box{border-radius:20px;padding:20px;display:grid;gap:12px;align-content:start}
+.box.norm{background:var(--surface);border:1px solid var(--line)}
+.box.gap{background:var(--sky-tint);border:1px solid var(--sky-line)}
+.box h3{font-family:var(--display);font-weight:500;font-size:16px}
+.box ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+
+.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+@media (max-width:680px){.tasks{grid-template-columns:1fr}}
+.tasks div{border-top:2px solid var(--star);padding-top:12px;display:grid;gap:4px}
+.tasks p{font-size:15px;color:var(--muted)}
+
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:680px){.ba{grid-template-columns:1fr}}
+.chat{background:#0F181E;border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:8px;align-content:start}
+.chat .lbl{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.acc{font-size:12px;font-weight:700;color:var(--sky);margin-top:6px}
+.acc:first-of-type{margin-top:0}
+.b{max-width:88%;padding:8px 12px;border-radius:14px;font-size:14.5px;line-height:1.45;white-space:pre-line}
+.b.in{justify-self:start;background:var(--surface2);border-bottom-left-radius:4px}
+.b.out{justify-self:end;background:#3A2A24;border-bottom-right-radius:4px}
+.b.mx{justify-self:stretch;max-width:none;background:#1F2A5A;border:1px solid #33427F;border-bottom-left-radius:4px;display:grid;gap:4px}
+.b.mx b{display:block;font-size:12.5px;color:#AFC0FF}
+.chat .foot{font-size:13px;color:var(--muted);margin-top:6px}
+
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:680px){.ideas{grid-template-columns:1fr}}
+.ideas div{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:4px;align-content:start}
+.ideas p{font-size:15px;color:var(--muted)}
+
+.qlist{margin:0;padding-left:24px;display:grid;gap:10px}
+.qlist li{padding-left:4px;color:#DCE4EA}
+.qlist li::marker{font-weight:800;color:var(--sky)}
+
+footer{background:#091015;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-block:22px;font-size:13.5px;color:var(--muted)}
+footer b{font-weight:800;letter-spacing:.06em;color:var(--ink)}
+.sign{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rnd{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);color:var(--ink)}
+.rnd:hover{background:var(--ink);color:var(--bg)}
+.rnd svg{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <div class="brand"><img src="img/logo.png" alt="" width="58" height="58"><span><b>Вдохновляй</b><small>туры по&nbsp;Крыму и&nbsp;Кавказу, мероприятия каждую неделю</small></span></div>
+    <div class="eyebrow">Разбор для «Вдохновляй» · 12&nbsp;декабря 2026</div>
+    <h1>Сайт для «Вдохновляй»: рынок и&nbsp;<em>конкуренты</em></h1>
+    <p>Посмотрела ваш Instagram и&nbsp;тех, кто продаёт йога-туры и&nbsp;поездки по&nbsp;Крыму в&nbsp;интернете. Ниже: что у&nbsp;вас уже сильное, где остывает запись и&nbsp;что должна делать страница-расписание.</p>
+    <div class="pills"><span>Йога-девичники</span><span>Домбай и&nbsp;Осетия</span><span>Катер, Ай-Петри, мастер-классы</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <div class="eyebrow">Коротко</div>
+    <h2>Главное в&nbsp;пяти пунктах</h2>
+    <div class="key">
+      <div><p><b>У&nbsp;вас ритм настоящего клуба.</b> «Мероприятия каждую неделю» прямо в&nbsp;шапке, в&nbsp;ленте два девичника подряд: 18–20 декабря и&nbsp;«Новый год, новая ты» 4–6 января. Плюс выезды на&nbsp;Кавказ: Домбай и&nbsp;Северная Осетия.</p></div>
+      <div><p>Записаться можно только через директ: «Для записи пишите Direct ✨». Цена девичника есть на&nbsp;афише, а&nbsp;программа и&nbsp;что входит в&nbsp;23&nbsp;500&nbsp;₽ видны в&nbsp;посте или в&nbsp;ответе в&nbsp;личке. Пока девушка ждёт ответа, решение остывает.</p></div>
+      <div><p>Те, кто продаёт йога-туры и&nbsp;выходные в&nbsp;Крыму через сайты и&nbsp;площадки (YouTravel, Большая Страна, Клуб Гидов, horosho-tam), показывают в&nbsp;карточке даты, цену, программу и&nbsp;кнопку брони. Покупатель к&nbsp;этому уже привык.</p></div>
+      <div><p>Одна страница-расписание закрывает разрыв. Все поездки с&nbsp;датами и&nbsp;ценой, у&nbsp;каждой своя программа, а&nbsp;бронь места приходит вам в&nbsp;Max или на&nbsp;почту уже с&nbsp;названием поездки и&nbsp;телефоном.</p></div>
+      <div><p>Сайт делается примерно за&nbsp;8&nbsp;рабочих дней. Когда появится бюджет, его можно успеть к&nbsp;весенним поездкам и&nbsp;майским праздникам. Ссылка встанет в&nbsp;шапку Instagram и&nbsp;в&nbsp;Telegram-канал.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Ваши сильные стороны</div>
+    <h2>Что у&nbsp;вас уже сильное</h2>
+    <ul class="list plus">
+      <li><span><b>Поездки каждую неделю.</b> Девичники, катер, перегон лошадей, Ай-Петри, мастер-классы. Такой ассортимент сам по&nbsp;себе просится в&nbsp;расписание.</span></li>
+      <li><span><b>Не&nbsp;только Крым.</b> Домбай в&nbsp;горнолыжный сезон и&nbsp;Северная Осетия «за&nbsp;вайбом из&nbsp;сумерек». Пост про Осетию от&nbsp;9&nbsp;ноября собрал 32&nbsp;лайка и&nbsp;10&nbsp;репостов, а&nbsp;рилс с&nbsp;подругами в&nbsp;долине ещё 11&nbsp;репостов.</span></li>
+      <li><span><b>Атмосфера дружбы.</b> Хайлайтс «Дружба» и&nbsp;«Вы 🤍», групповые фото, где все дурачатся на&nbsp;снегу. Подпись в&nbsp;шапке «вдохновляй и&nbsp;вдохновляйся 🤍» звучит как приглашение в&nbsp;компанию.</span></li>
+      <li><span><b>Свои акции.</b> 10% скидки за&nbsp;отметку в&nbsp;сторис и&nbsp;розыгрыш «Дарим тур» с&nbsp;билетом на&nbsp;путешествие. Это готовые блоки для сайта.</span></li>
+      <li><span><b>Узнаваемый стиль.</b> Круглый голубой логотип с&nbsp;коралловой звездой, рукописные шрифты на&nbsp;обложках. 974&nbsp;публикации и&nbsp;6&nbsp;742&nbsp;подписчика.</span></li>
+      <li><span><b>Участницы снимают сами.</b> Совместные посты с&nbsp;теми, кто ездил, и&nbsp;второй аккаунт vdoxnovly.travel. Отзывы на&nbsp;сайт есть откуда взять.</span></li>
+    </ul>
+    <div class="gal">
+      <figure><img src="img/osetiya-podrugi.jpg" alt="Две подруги бегут по долине в Северной Осетии"><figcaption>Осетия: рилс с&nbsp;подругами, 11&nbsp;репостов</figcaption></figure>
+      <figure><img src="img/dombay-gruppa.jpg" alt="Девушки на снегу в Домбае"><figcaption>Домбай, закрытие сезона</figcaption></figure>
+      <figure><img src="img/yoga-kupol.jpg" alt="Йога в зале под деревянным куполом"><figcaption>«Новый год, новая ты», 4–6&nbsp;января</figcaption></figure>
+      <figure><img src="img/osetiya-zakat.jpg" alt="Закат в горах Северной Осетии"><figcaption>Осетия «за&nbsp;вайбом из&nbsp;сумерек»</figcaption></figure>
+      <figure><img src="img/osetiya-kon.jpg" alt="Лошадь на фоне снежных гор"><figcaption>По&nbsp;дороге в&nbsp;горы</figcaption></figure>
+    </div>
+    <div class="quote"><img src="img/dombay-gruppa.jpg" alt=""><p>«Мы закрыли горнолыжный сезон в&nbsp;этом году. Следующие туры на&nbsp;горнолыжку будут уже в&nbsp;следующем году, давайте посмотрим, как это было!»<small>Ваша сторис в&nbsp;хайлайтс «Домбай», 14&nbsp;марта</small></p></div>
+    <p class="cap">Фото из&nbsp;вашего Instagram @vdokhnovly.ay и&nbsp;совместных публикаций</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Где остывает запись</div>
+    <h2>Что сейчас мешает</h2>
+    <ul class="list">
+      <li><span>Запись только в&nbsp;директ. Девушка видит афишу девичника, пишет «что входит?» и&nbsp;ждёт. Если ответ пришёл вечером, а&nbsp;она уже посмотрела другой тур, место остаётся пустым.</span></li>
+      <li><span>974&nbsp;публикации. Чтобы понять, куда можно поехать в&nbsp;январе, нужно листать ленту: афиши новых поездок перемешаны с&nbsp;фото прошлых.</span></li>
+      <li><span>Прошлые поездки живут в&nbsp;хайлайтс «Домбай» и&nbsp;«Осетия», а&nbsp;следующих дат там нет. Кто посмотрел «как это было» и&nbsp;загорелся, снова пишет в&nbsp;личку.</span></li>
+      <li><span>Подруге нечего переслать, кроме поста. В&nbsp;посте нет ответа на&nbsp;вопросы «можно одной?», «как предоплата?» и&nbsp;«откуда выезд?».</span></li>
+      <li><span>Отдельной страницы с&nbsp;расписанием, которую можно поставить в&nbsp;шапку Instagram и&nbsp;в&nbsp;Telegram-канал, я&nbsp;не&nbsp;нашла.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="eyebrow">Участницы</div>
+    <h2>Что спрашивают перед записью</h2>
+    <p class="lead">Две группы вопросов. На&nbsp;обе страница отвечает раньше, чем девушка напишет вам.</p>
+    <div class="aud">
+      <div><h3>Поездка и&nbsp;деньги</h3>
+        <div class="q">Что входит в&nbsp;23&nbsp;500?</div>
+        <div class="q">Остались места на&nbsp;18–20 декабря?</div>
+        <div class="q">Как внести предоплату и&nbsp;что, если не&nbsp;смогу поехать?</div>
+        <div class="q">Откуда выезжаем и&nbsp;во&nbsp;сколько?</div>
+      </div>
+      <div><h3>Сама девушка</h3>
+        <div class="q">Можно поехать одной, без подруги?</div>
+        <div class="q">Я ни&nbsp;разу не&nbsp;занималась йогой. Мне подойдёт?</div>
+        <div class="q">С&nbsp;кем буду жить в&nbsp;номере?</div>
+        <div class="q">Что взять с&nbsp;собой в&nbsp;горы?</div>
+      </div>
+    </div>
+    <div class="season">
+      <div><b>Зима</b><span>девичники, Новый год, горнолыжка в&nbsp;Домбае</span></div>
+      <div><b>Весна и&nbsp;осень</b><span>Кавказ: Осетия, горы, майские праздники</span></div>
+      <div><b>Лето</b><span>катер, море, Ай-Петри и&nbsp;мастер-классы</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Рынок</div>
+    <h2>Кто ещё продаёт такие поездки</h2>
+    <div class="comp">
+      <div class="cc">
+        <span class="where">Крым · Новый год</span>
+        <h3>YouTravel.me</h3>
+        <a href="https://youtravel.me/tours/18119/" target="_blank" rel="noopener">youtravel.me</a>
+        <p>Тур «Новый год в&nbsp;Крыму. Йога-тур, 31&nbsp;декабря – 7&nbsp;января». В&nbsp;карточке ретрит-центр, трёхразовое вегетарианское питание, утренние практики, трекинг с&nbsp;проводником и&nbsp;трансфер из&nbsp;Симферополя.</p>
+        <div class="tags"><span>Программа по&nbsp;дням</span><span>Что входит</span><span>Бронь на&nbsp;площадке</span></div>
+      </div>
+      <div class="cc">
+        <span class="where">Крым · январские праздники</span>
+        <h3>Большая Страна</h3>
+        <a href="https://bolshayastrana.com/krym/fitnes-i-joga-tury" target="_blank" rel="noopener">bolshayastrana.com</a>
+        <p>Раздел «Йога-туры в&nbsp;Крым». В&nbsp;выдаче тур на&nbsp;3–9&nbsp;января 2027, 6&nbsp;ночей, 45&nbsp;000&nbsp;₽. Даты и&nbsp;цена видны ещё до&nbsp;того, как открыл карточку.</p>
+        <div class="tags"><span>Даты и&nbsp;цена в&nbsp;списке</span><span>Отзывы</span><span>Онлайн-бронь</span></div>
+      </div>
+      <div class="cc">
+        <span class="where">Крым · выходные</span>
+        <h3>Клуб Гидов</h3>
+        <a href="https://klubgidov.ru/rossiya/krym/tury-vyhodnogo-dnya" target="_blank" rel="noopener">klubgidov.ru</a>
+        <p>Авторские туры выходного дня в&nbsp;Крым от&nbsp;13&nbsp;000&nbsp;₽ за&nbsp;два дня, среди них «Молодёжный тур выходного дня: Крым на&nbsp;максимум». Обещают онлайн-бронь «без наценок и&nbsp;посредников».</p>
+        <div class="tags"><span>Формат выходного дня</span><span>Цена «от»</span><span>Онлайн-бронь</span></div>
+      </div>
+      <div class="cc">
+        <span class="where">Из Симферополя</span>
+        <h3>Хорошо там</h3>
+        <a href="https://horosho-tam.ru/rossiya/simferopol/tury" target="_blank" rel="noopener">horosho-tam.ru</a>
+        <p>Семь туров с&nbsp;выездом из&nbsp;Симферополя от&nbsp;19&nbsp;900&nbsp;₽, расписание открыто на&nbsp;декабрь, январь и&nbsp;февраль. «По&nbsp;горному Крыму с&nbsp;рюкзаками» от&nbsp;23&nbsp;100&nbsp;₽, группа до&nbsp;16&nbsp;человек.</p>
+        <div class="tags"><span>Расписание на&nbsp;3&nbsp;месяца</span><span>Размер группы</span><span>Цена «от»</span></div>
+      </div>
+      <div class="cc">
+        <span class="where">Крым · йога в&nbsp;горах и&nbsp;у&nbsp;моря</span>
+        <h3>OUM.RU</h3>
+        <a href="https://oumtour.ru/" target="_blank" rel="noopener">oumtour.ru</a>
+        <p>Свой сайт с&nbsp;йога-турами в&nbsp;Крым на&nbsp;2026–2027 годы. Даты расписаны больше чем на&nbsp;полгода вперёд, например 11–25&nbsp;июля 2027.</p>
+        <div class="tags"><span>Свой сайт</span><span>Даты на&nbsp;год вперёд</span><span>Йога-формат</span></div>
+      </div>
+      <div class="cc">
+        <span class="where">Instagram · Крым</span>
+        <h3>Женские клубы путешествий</h3>
+        <p>Похожие сообщества девушек в&nbsp;Крыму ведут запись так&nbsp;же, как вы: в&nbsp;директе и&nbsp;в&nbsp;Telegram. Сайта с&nbsp;расписанием и&nbsp;бронью ни&nbsp;у&nbsp;кого из&nbsp;них я&nbsp;не&nbsp;нашла. Кто первым его сделает, тот и&nbsp;будет выглядеть надёжнее.</p>
+        <div class="tags"><span>Запись в&nbsp;директ</span><span>Афиши в&nbsp;ленте</span><span>Без сайта</span></div>
+      </div>
+    </div>
+    <div class="two">
+      <div class="box norm"><h3>Что стало нормой</h3><ul>
+        <li>Даты и&nbsp;цена прямо в&nbsp;карточке тура</li>
+        <li>Программа по&nbsp;дням и&nbsp;список «что входит»</li>
+        <li>Бронь на&nbsp;сайте, без переписки</li>
+        <li>Размер группы и&nbsp;место выезда</li>
+      </ul></div>
+      <div class="box gap"><h3>Чего не&nbsp;встретила</h3><ul>
+        <li>Поездок для девушек из&nbsp;Крыма с&nbsp;расписанием на&nbsp;одной странице</li>
+        <li>Йога-девичников на&nbsp;выходные с&nbsp;ценой и&nbsp;программой на&nbsp;сайте: найденные йога-туры идут по&nbsp;6–7&nbsp;дней</li>
+        <li>Местного организатора, который выезжает каждую неделю и&nbsp;показывает это одной ссылкой</li>
+      </ul></div>
+    </div>
+    <p class="small">По&nbsp;открытым карточкам и&nbsp;поисковой выдаче на&nbsp;12&nbsp;декабря 2026. Цены и&nbsp;даты у&nbsp;площадок могут меняться.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Задачи сайта</div>
+    <h2>Что должна делать страница</h2>
+    <div class="tasks">
+      <div><h3>Показать все поездки сразу</h3><p>Девичник, «Новый год, новая ты», Осетия, Домбай и&nbsp;выезды по&nbsp;Крыму: даты, цена, фото</p></div>
+      <div><h3>Ответить до&nbsp;директа</h3><p>Программа, что входит в&nbsp;цену, можно&nbsp;ли одной, откуда выезд</p></div>
+      <div><h3>Принять бронь места</h3><p>Поездка, имя и&nbsp;телефон. Заявка приходит вам в&nbsp;Max или на&nbsp;почту</p></div>
+      <div><h3>Продавать следующую поездку</h3><p>«Как это было» с&nbsp;Домбая и&nbsp;Осетии рядом с&nbsp;датами нового выезда и&nbsp;кнопкой «узнать первой»</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Было и&nbsp;стало</div>
+    <h2>Как выглядит запись</h2>
+    <div class="ba">
+      <div class="chat">
+        <div class="lbl">Сейчас: директ</div>
+        <div class="b in">Здравствуйте! А&nbsp;что входит в&nbsp;стоимость девичника?</div>
+        <div class="b in">И&nbsp;ещё остались места на&nbsp;18–20?</div>
+        <div class="b out">Добрый вечер! Входит…</div>
+        <p class="foot">Пример. Ответ пришёл через несколько часов, девушка за&nbsp;это время могла передумать или найти другой тур.</p>
+      </div>
+      <div class="chat">
+        <div class="lbl">С&nbsp;сайтом: Max или почта</div>
+        <div class="b mx"><b>Бронь с&nbsp;сайта «Вдохновляй»</b>• Йога-девичник, 18–20 декабря, 23&nbsp;500&nbsp;₽
+• Анна, +7 978 …
+• Пришла с&nbsp;сайта, хочет узнать про предоплату</div>
+        <p class="foot">Программу и&nbsp;что входит она уже прочитала. Вам остаётся подтвердить место.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Идеи</div>
+    <h2>Что можно добавить потом</h2>
+    <div class="ideas">
+      <div><h3>Лист ожидания на&nbsp;Домбай</h3><p>Сезон закрыт, но&nbsp;девушки оставляют телефон заранее. Когда откроете даты, пишете им первыми.</p></div>
+      <div><h3>«Поехали со&nbsp;мной»</h3><p>Кнопка, которая отправляет подруге ссылку на&nbsp;поездку. Девичники часто покупают вдвоём.</p></div>
+      <div><h3>Поездка в&nbsp;подарок</h3><p>Сертификат на&nbsp;девичник к&nbsp;8&nbsp;марта или дню рождения подруги.</p></div>
+      <div><h3>Счётчик мест</h3><p>«Осталось 3&nbsp;места» на&nbsp;карточке поездки. Цифру меняете вы, когда подтверждаете бронь.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Чтобы структура была под вас</div>
+    <h2>Вопросы к&nbsp;вам</h2>
+    <ol class="qlist">
+      <li>Поездки только для девушек или бывают смешанные группы?</li>
+      <li>Что входит в&nbsp;23&nbsp;500&nbsp;₽ на&nbsp;девичнике 18–20 декабря и&nbsp;где он&nbsp;проходит?</li>
+      <li>Откуда обычно выезд и&nbsp;сколько человек в&nbsp;группе?</li>
+      <li>Как вы сейчас принимаете предоплату?</li>
+      <li>Какие поездки уже стоят на&nbsp;весну?</li>
+      <li>Куда удобнее получать заявки: в&nbsp;Max или на&nbsp;почту?</li>
+      <li>Кто ведёт поездки и&nbsp;практики? Этих людей стоит показать на&nbsp;сайте.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Подготовила Анастасия Абдуллаева</span>
+    <span class="sign"><span><b>FOR.MI</b> designed &amp; developed by ABN</span><a class="rnd" href="https://t.me/abanev_dev" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 4.3 2.9 11.5c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.5c.2.6.4.8.9.8s.6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L22.8 5.8c.3-1.3-.4-1.9-1.4-1.5zM8.6 14.1l9.6-6c.5-.3.9-.1.5.2l-7.8 7.1-.3 3.3-2-4.6z"/></svg></a></span>
+  </div>
+</footer>
+
+</body>
+</html>

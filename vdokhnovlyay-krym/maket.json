@@ -1,0 +1,22 @@
+{
+  "page": "index.html",
+  "eyebrow": "Вдохновляй · главный экран",
+  "title": "Все поездки на&nbsp;одной странице, <em>бронь без&nbsp;директа</em>",
+  "chips": ["Девичник 18–20 декабря", "Домбай и Осетия", "Бронь в Max или на почту"],
+  "bg": "#0D1419",
+  "ink": "#F3F6F8",
+  "label": "#97CCE1",
+  "accent": "#D96544",
+  "accentText": "#C4E5F2",
+  "emGradient": "linear-gradient(95deg,#FFFFFF 0%,#C4E5F2 45%,#97CCE1 100%)",
+  "photo": "",
+  "backdrop": "radial-gradient(60% 40% at 82% 60%,rgb(151 204 225 / .28),transparent 70%),radial-gradient(45% 32% at 10% 78%,rgb(217 101 68 / .2),transparent 70%),#0D1419",
+  "logo": "img/logo.png",
+  "fontsUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@600;700&display=swap",
+  "titleFont": "Unbounded,sans-serif",
+  "titleWeight": 500,
+  "titleSize": 23,
+  "titleTracking": "-.02em",
+  "emStyle": "normal",
+  "uiFont": "\"Inter Tight\",sans-serif"
+}
