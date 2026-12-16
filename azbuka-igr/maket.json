@@ -1,0 +1,26 @@
+{
+  "page": "index.html",
+  "eyebrow": "Азбука игр · главный экран",
+  "title": "Мама сразу видит <em>праздник под&nbsp;возраст ребёнка</em>",
+  "chips": [
+    "Программы по возрасту",
+    "Новогодняя афиша",
+    "Заявка на дату"
+  ],
+  "bg": "#170D1A",
+  "ink": "#F6F1EA",
+  "label": "#5FD4DE",
+  "accent": "#E3245B",
+  "accentText": "#5FD4DE",
+  "emGradient": "linear-gradient(95deg,#FFD0DD 0%,#FF7FA3 50%,#F0386C 100%)",
+  "photo": "",
+  "backdrop": "radial-gradient(60% 40% at 82% 60%,rgb(227 36 91 / .34),transparent 70%),radial-gradient(45% 32% at 10% 75%,rgb(95 212 222 / .16),transparent 70%),#170D1A",
+  "logo": "img/logo.png",
+  "fontsUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@600;700&display=swap",
+  "titleFont": "Unbounded,sans-serif",
+  "titleWeight": 500,
+  "titleSize": 23,
+  "titleTracking": "-.02em",
+  "emStyle": "normal",
+  "uiFont": "\"Inter Tight\",sans-serif"
+}
