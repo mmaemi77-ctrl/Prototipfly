@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Созвон: S.SHAROV, Ялта</title>
+<meta name="claude:search" content="Шпаргалка на телефоне для 15-минутного созвона с мебельщиком о сайте: таймер, этапы разговора, фразы, которые произносишь, поля для ответов, расчёт окупаемости, три варианта цены, ответы на возражения и готовые сообщения после звонка. Тёмный графит с шампанским, как у главного экрана кухонь.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<style>
+/* Шпаргалка созвона S.SHAROV: цвета и шрифты главного экрана клиента (графит, шампанское, Unbounded и Inter Tight).
+   Одна колонка, липкий таймер и этапы, поля ответов сохраняются в хранилище страницы (коллекция otvety). */
+:root{color-scheme:light dark;
+  --bg:light-dark(#EFEBE5,#111214); --card:light-dark(#FFFFFF,#1A1B1D); --ink:light-dark(#171615,#F2EDE5); --muted:light-dark(#625C54,#A9A298);
+  --line:light-dark(#DCD4C9,#2C2D30); --soft:light-dark(#F6F3EE,#222326);
+  --act:light-dark(#2A2724,#E2C29A); --act-ink:light-dark(#FFFFFF,#16140F);
+  --say:light-dark(#F3E8D8,#2A241C); --say-ink:light-dark(#7A5A33,#E8CBA2);
+  --gold:light-dark(#8C6A43,#E2C29A); --gold-soft:light-dark(#F1E6D6,#2E271E);
+  --ok:light-dark(#1F7048,#6BC99A); --ok-soft:light-dark(#DDF0E5,#173327);
+  --warn:light-dark(#8A520F,#E8B46E); --warn-soft:light-dark(#F8ECDA,#33270F);
+  --bad:light-dark(#A3302A,#F08A80);
+  --f:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --f-h:"Unbounded","Inter Tight",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.5;overflow-x:clip;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 60px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto}
+header.top{padding-block:calc(20px + env(safe-area-inset-top,0px)) 8px;display:grid;gap:10px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--gold)}
+h1{margin:0;font-family:var(--f-h);font-weight:600;font-size:clamp(28px,7vw,38px);line-height:1.08;letter-spacing:-.02em}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted)}
+.meta b{color:var(--ink)}
+.goal{background:var(--card);border-radius:16px;padding:14px;font-size:15px;display:grid;gap:8px}
+.goal p{margin:0}
+.goal b{color:var(--gold)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;display:grid;gap:8px}
+.timer{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:8px 8px 8px 14px}
+.timer output{font-family:var(--f-h);font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;min-width:82px}
+.timer .hint{flex:1;font-size:13px;color:var(--muted);line-height:1.3}
+.timer button{border:0;border-radius:10px;padding:11px 14px;font:inherit;font-weight:700;font-size:14px;background:var(--act);color:var(--act-ink);cursor:pointer;min-height:44px}
+.timer button.stop{background:var(--soft);color:var(--ink)}
+.timer.late output{color:var(--warn)}
+nav.steps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+nav.steps::-webkit-scrollbar{display:none}
+nav.steps a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13.5px;font-weight:600;white-space:nowrap}
+nav.steps a small{color:var(--muted);font-weight:500;margin-left:4px;font-variant-numeric:tabular-nums}
+section{padding-top:22px;scroll-margin-top:124px}
+h2{margin:0 0 6px;font-family:var(--f-h);font-weight:600;font-size:20px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 small{font-family:var(--f);font-size:13.5px;color:var(--muted);font-weight:600;letter-spacing:0}
+.lead{margin:0 0 10px;color:var(--muted);font-size:14.5px}
+.stack{display:grid;gap:8px}
+.card{background:var(--card);border-radius:16px;padding:12px 14px;display:grid;gap:8px}
+.say{background:var(--say);border-radius:12px;padding:10px 12px;display:grid;gap:4px}
+.say::before{content:"Говоришь";font-size:11.5px;font-weight:800;color:var(--say-ink)}
+.say p{margin:0;font-size:17px;line-height:1.42;font-weight:500}
+.why{font-size:14px;color:var(--muted);margin:0}
+.why b{color:var(--ink);font-weight:600}
+.pause{background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:14.5px;font-weight:600}
+.pause b{color:var(--warn)}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+textarea,input.num{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1.5px solid var(--line);border-radius:10px;padding:9px 10px}
+textarea{resize:vertical;min-height:44px}
+textarea:focus,input.num:focus{outline:none;border-color:var(--gold)}
+textarea::placeholder,input.num::placeholder{color:var(--muted)}
+.chk{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:15.5px}
+.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--ok)}
+.chk.done>span{color:var(--muted)}
+.chk.done>span>b:first-child{text-decoration:line-through}
+.chk small{display:block;color:var(--muted);font-size:14px}
+.q{display:grid;gap:6px}
+.q .chk{font-weight:700}
+.vars{display:grid;gap:8px}
+.var{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.var b{font-size:16px}
+.var p{margin:0;font-size:14.5px;color:var(--muted);grid-column:1/2}
+.var .price{font-family:var(--f-h);font-size:20px;font-weight:600;grid-row:1/3;grid-column:2;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.var.hi{border-color:var(--gold)}
+.var .mark{display:inline-block;font-size:11.5px;font-weight:800;color:var(--act-ink);background:var(--act);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.choice{display:flex;flex-wrap:wrap;gap:6px}
+.choice button{font:inherit;font-size:14.5px;font-weight:600;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 13px;cursor:pointer;min-height:44px}
+.choice button[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+details.faq{background:var(--card);border-radius:16px}
+details.faq summary{list-style:none;cursor:pointer;padding:13px 40px 13px 14px;font-weight:700;position:relative;min-height:44px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";position:absolute;right:14px;top:10px;font-size:20px;color:var(--muted);font-weight:500}
+details.faq[open] summary::after{content:"−"}
+details.faq .in{padding:0 14px 14px;display:grid;gap:8px}
+.risk{background:var(--card);border-radius:16px;padding:12px 14px;display:grid;gap:6px;border-left:4px solid var(--bad)}
+.risk h3{margin:0;font-size:16px}
+.risk p{margin:0;font-size:15px}
+.copybox{background:var(--card);border-radius:14px;padding:10px 12px;display:grid;gap:8px}
+.copybox p{margin:0;white-space:pre-wrap;font-size:15.5px}
+.copy{justify-self:start;font:inherit;font-size:14px;font-weight:700;border:0;border-radius:10px;padding:10px 14px;background:var(--act);color:var(--act-ink);cursor:pointer;min-height:44px}
+.copy.done{background:var(--ok);color:var(--card)}
+ol.plain,ul.plain{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.calc{background:var(--card);border-radius:16px;padding:14px;display:grid;gap:12px}
+.calc .ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.calc label{font-size:13.5px;color:var(--muted);display:grid;gap:4px;font-weight:600}
+.calc .res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.calc .r{background:var(--gold-soft);border-radius:12px;padding:10px 12px}
+.calc .r small{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.calc .r output{font-family:var(--f-h);font-size:clamp(20px,6vw,28px);font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.status{font-size:13px;color:var(--muted);margin-top:22px}
+a{color:var(--gold)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:440px){.calc .ins{grid-template-columns:1fr 1fr}.calc .ins label:last-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:no-preference){.copy,.choice button{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">FOR.MI · созвон с клиентом</div>
+  <h1>S.SHAROV, кухни на заказ в Ялте</h1>
+  <div class="meta"><span><b>Завтра, 17 декабря, 12:00</b></span><span>Сергей, руководитель</span><span>+7 978 853-31-81</span></div>
+  <div class="goal">
+    <p>Цель: <b>собрать настоящие факты для страницы, назвать цену и договориться о варианте</b>. 15 минут, максимум 20.</p>
+    <p>Кухни от 60 000 до 75 000 ₽ за метр, дорогой сегмент. Заказчики приходят по рекомендации, смотреть работы Сергей отправляет в Telegram-канал на 174 подписчика. Старый сайт mebel-yalta.ru не работает: домен на Reg.ru без хостинга. Структуру из 9 блоков он видел, ответ: «Нормально откликается».</p>
+    <p>Сергей отвечает коротко и стикерами. Не заполняйте его паузы длинными объяснениями: короткий вопрос, ждёте ответ.</p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="timer" id="timer"><output id="clock">00:00</output><span class="hint" id="hint">Нажмите, когда начнётся звонок</span><button type="button" id="tbtn">Начать</button></div>
+  <nav class="steps" aria-label="Этапы">
+    <a href="#pered">Перед звонком</a><a href="#nachalo">Начало<small>1 мин</small></a><a href="#voprosy">Вопросы<small>6</small></a><a href="#raschet">Окупаемость</a><a href="#struktura">Структура<small>3</small></a><a href="#cena">Цена<small>3</small></a><a href="#vybor">Если выбрал</a><a href="#faq">Возражения</a><a href="#riski">Если не так</a><a href="#posle">После</a>
+  </nav>
+</div>
+
+<section id="pered">
+  <h2>Перед звонком</h2>
+  <p class="lead">Всё это до 12:00, чтобы на звонке ничего не искать.</p>
+  <div class="card stack">
+    <label class="chk"><input type="checkbox" id="p-kartinka"><span><b>В 11:30 картинка первого экрана Сергею</b><small>Сначала картинка, потом сообщение ниже.</small></span></label>
+    <label class="chk"><input type="checkbox" id="p-naushniki"><span><b>Наушники или громкая связь</b><small>Звоните из Telegram и держите эту страницу открытой. Ответы печатайте коротко, дописать можно сразу после звонка.</small></span></label>
+    <label class="chk"><input type="checkbox" id="p-ceny"><span><b>Цены: 25 000 / 40 000 / 45 000</b><small>Ниже 25 000 сайт не делаем. Просит дешевле: убираем блоки или начинаем с карточки на Картах за 10 000. Ниже 10 000 никогда.</small></span></label>
+    <label class="chk"><input type="checkbox" id="p-hosting"><span><b>Хостинг SpaceWeb, тариф «Взлёт»</b><small>249 ₽ в месяц при оплате за год, около 3 000 ₽ в год, домен в подарок. Помесячно 311 ₽. Оплачивает клиент, отдельно от работы.</small></span></label>
+    <label class="chk"><input type="checkbox" id="p-srok"><span><b>Сроки по договору</b><small>Структура и первый экран 2 рабочих дня, все блоки 5, запуск 1. Оплатит 17–18 декабря: старт 18-го, запуск около 29 декабря, до Нового года.</small></span></label>
+    <label class="chk"><input type="checkbox" id="p-dogovor"><span><b>Договор под рукой</b><small><a href="https://claude.ai/artifact/GHbUGvViRjaMr9BqugbjDR" target="_blank" rel="noopener">Шаблон договора</a>. Отправить в течение часа после «да».</small></span></label>
+    <label class="chk"><input type="checkbox" id="p-primer"><span><b>Ссылка на свой пример сайта</b><small>Сайт с квизом, который вы сдали в ноябре. Понадобится, если спросит про ваши работы.</small></span></label>
+    <label class="chk"><input type="checkbox" id="p-zaryad"><span><b>Телефон заряжен, тихое место</b></span></label>
+  </div>
+  <div class="copybox" style="margin-top:8px"><span class="why"><b>В 11:30</b>, после картинки</span>
+    <p id="msg-pered">Сергей, добрый день! Перед звонком собрала первый экран на вашей кухне, чтобы было нагляднее 🙂 Созваниваемся в 12:00, как договорились.</p>
+    <button class="copy" type="button" data-src="msg-pered">Скопировать</button>
+  </div>
+  <div class="copybox" style="margin-top:8px"><span class="why"><b>Если в 12:10 не на связи</b></span>
+    <p id="msg-wait">Сергей, я на связи. Как освободитесь, наберите или напишите, во сколько удобно 🙂</p>
+    <button class="copy" type="button" data-src="msg-wait">Скопировать</button>
+  </div>
+</section>
+
+<section id="nachalo">
+  <h2>Начало <small>1 минута</small></h2>
+  <div class="stack">
+    <div class="say"><p>Сергей, добрый день! Это Анастасия. Удобно сейчас говорить?</p></div>
+    <div class="say"><p>Предлагаю так: задам несколько вопросов про ваши кухни, коротко расскажу, как вижу страницу, и в конце скажу сроки и стоимость. Минут пятнадцать, хорошо?</p></div>
+    <div class="card q">
+      <div class="say"><p>Успели посмотреть картинку с первым экраном? Как вам?</p></div>
+      <textarea id="a-ekran" rows="1" placeholder="Что сказал про первый экран"></textarea>
+      <p class="why"><b>Понравилось:</b> «Это ваша кухня с обложки на Картах, заголовок я взяла из ваших слов про рекомендации». <b>Не смотрел:</b> «Гляньте после звонка, это ваша кухня с деревянным столом».</p>
+    </div>
+    <p class="why"><b>Спрашивает цену сразу:</b> «Скажу в конце, когда уточню, что вам нужно, так будет видно, за что цифра. Для такой страницы это от 25 до 45 тысяч».</p>
+  </div>
+</section>
+
+<section id="voprosy">
+  <h2>Вопросы <small>6 минут</small></h2>
+  <p class="lead">Один вопрос за раз. После ответа одна фраза реакции, потом следующий. Отмеченные «важно» задайте обязательно, остальные по времени.</p>
+  <div class="stack">
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q1"><span>Опыт и производство<span class="tag">важно</span></span></label>
+      <div class="say"><p>Сколько лет вы уже делаете мебель? Производство у вас своё?</p></div>
+      <p class="why"><b>Зачем:</b> это пойдёт в блок «Почему выбирают нас» вместо «Качество, Надёжность, Индивидуальный подход». Свой цех и годы работы убеждают лучше общих слов.</p>
+      <textarea id="a-q1" rows="1" placeholder="Годы, своё производство или нет"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q2"><span>Что кроме кухонь<span class="tag">важно</span></span></label>
+      <div class="say"><p>Что ещё делаете, кроме кухонь: шкафы-купе, гардеробные, двери? И что приносит больше всего?</p></div>
+      <p class="why"><b>Зачем:</b> на логотипе у него «мебель и двери». Ответ решает, что попадёт в блок «Мебель для вашего интерьера» и что поставить первым.</p>
+      <textarea id="a-q2" rows="1" placeholder="Направления, что выгоднее"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q3"><span>Цена и что входит<span class="tag">важно</span></span></label>
+      <div class="say"><p>В карточке на Картах у вас кухня 60 и 75 тысяч за метр. Чем они отличаются? И что входит в метр: фасады, столешница, фурнитура, установка?</p></div>
+      <p class="why"><b>Зачем:</b> это блок «Стоимость» и расчёт кухни. После ответа: «Отлично, тогда на сайте человек сразу поймёт, во что обойдётся его кухня, и придёт к вам уже готовым».</p>
+      <textarea id="a-q3" rows="1" placeholder="Чем 60 отличается от 75, что входит в метр"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q4"><span>Сколько кухонь в месяц<span class="tag">важно</span></span></label>
+      <div class="say"><p>Сколько кухонь примерно делаете в месяц? И есть запас взять ещё одну-две?</p></div>
+      <p class="why"><b>Зачем:</b> впишите в «Окупаемость». <b>Загружен под завязку:</b> «Тогда сайт поможет выбирать заказы: люди будут видеть цену заранее, и звонить будут те, кому она подходит. И в тихие месяцы будет запас».</p>
+      <textarea id="a-q4" rows="1" placeholder="Кухонь в месяц, есть ли запас"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q5"><span>Материалы</span></label>
+      <div class="say"><p>С какими фасадами и фурнитурой работаете? Что обычно советуете заказчикам?</p></div>
+      <p class="why"><b>Зачем:</b> в структуре стоят EGGER, Blum и FGV, их подставил ChatGPT. На сайт идут только марки, с которыми он правда работает.</p>
+      <textarea id="a-q5" rows="1" placeholder="Фасады, фурнитура, столешницы"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q6"><span>Как проходит заказ</span></label>
+      <div class="say"><p>Как у вас проходит заказ: замер, проект, изготовление? Сколько обычно делаете кухню и какая гарантия? Замер платный?</p></div>
+      <p class="why"><b>Зачем:</b> блок «Как проходит работа». Бесплатный замер и гарантия выносятся в полосу под первым экраном.</p>
+      <textarea id="a-q6" rows="1" placeholder="Этапы, срок, гарантия, замер"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q7"><span>Фото и отзывы</span></label>
+      <div class="say"><p>Фото готовых кухонь у вас есть в хорошем качестве, не из канала? И благодарности от заказчиков, может, в переписках?</p></div>
+      <p class="why"><b>Зачем:</b> в структуре сейчас заглушка «Анна, Ялта», её заменим настоящими отзывами. На Картах у него 7 оценок: можно попросить 3–4 довольных заказчиков оставить отзыв.</p>
+      <textarea id="a-q7" rows="1" placeholder="Есть ли фото в оригинале, отзывы"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q8"><span>Номер и заявки<span class="tag">важно</span></span></label>
+      <div class="say"><p>Какой номер ставим на сайт: ваш или второй, 835-98-98? И куда вам удобнее получать заявки: ВКонтакте, в Max или на почту?</p></div>
+      <p class="why"><b>Не обещайте Telegram:</b> с российского хостинга заявки туда не уходят. Спросит, почему: ответ в «Возражениях».</p>
+      <textarea id="a-q8" rows="1" placeholder="Номер, канал для заявок"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q9"><span>Старый сайт и домен</span></label>
+      <div class="say"><p>Кто делал старый сайт mebel-yalta.ru? Доступ к Reg.ru, где лежит адрес, у вас есть?</p></div>
+      <p class="why"><b>Зачем:</b> адрес ещё оплачен, его подключим к новому сайту, и ссылка в канале заработает. Доступа нет: восстановим или возьмём новый адрес, он идёт в подарок к хостингу.</p>
+      <textarea id="a-q9" rows="1" placeholder="Кто делал, есть ли доступ"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q10"><span>Срок</span></label>
+      <div class="say"><p>К какому сроку хотели бы запуститься?</p></div>
+      <p class="why"><b>Если «до Нового года»:</b> реально, если оплата и материалы придут 17–18 декабря.</p>
+      <textarea id="a-q10" rows="1" placeholder="Срок"></textarea>
+    </div>
+  </div>
+</section>
+
+<section id="raschet">
+  <h2>Окупаемость <small>для себя</small></h2>
+  <p class="lead">Впишите его цифры. Итоговую фразу скажете перед ценой или если он замолчит после цены.</p>
+  <div class="calc">
+    <div class="ins">
+      <label>Длина кухни, м<input class="num" id="c-dlina" type="number" inputmode="decimal" min="0" step="0.1" placeholder="3,5"></label>
+      <label>Цена за метр, ₽<input class="num" id="c-metr" type="number" inputmode="numeric" min="0" placeholder="65000"></label>
+      <label>Сайт, ₽<input class="num" id="c-sait" type="number" inputmode="numeric" min="0" placeholder="45000"></label>
+    </div>
+    <div class="res">
+      <div class="r"><small>Средняя кухня</small><output id="r-kuhnya">—</output></div>
+      <div class="r"><small>Сайт от одной кухни</small><output id="r-dolya">—</output></div>
+    </div>
+    <div class="say"><p id="r-fraza">Средняя кухня у вас около … Вся страница стоит меньше одного погонного метра вашей кухни.</p></div>
+    <p class="why">Пустые поля считаются по серым примерам: 3,5 метра и 65 000 за метр. Вслух называйте только его цифры.</p>
+  </div>
+</section>
+
+<section id="struktura">
+  <h2>Структура <small>3 минуты</small></h2>
+  <p class="lead">Картинка структуры у него в чате с 15 декабря, первый экран пришёл в 11:30. Демонстрация экрана не нужна.</p>
+  <div class="stack">
+    <div class="say"><p>Главная мысль такая. Человеку дали ваш номер или ссылку на канал. Он открывает сайт и за минуту видит ваши кухни, цену за метр и что в неё входит. И оставляет заявку уже с размерами, а не пишет «сколько стоит кухня?».</p></div>
+    <div class="card">
+      <ol class="plain">
+        <li><b>Первый экран.</b> Ваша кухня, заголовок про рекомендации, расчёт кухни.</li>
+        <li><b>Наши работы.</b> Только ваши фото, по стилям: классика, современные, угловые.</li>
+        <li><b>Мебель для интерьера.</b> Шкафы-купе, гардеробные, двери: то, что вы назвали.</li>
+        <li><b>Материалы и фурнитура.</b> Только то, с чем вы работаете.</li>
+        <li><b>Стоимость.</b> От 60 000 за метр, что входит, кнопка «Рассчитать».</li>
+        <li><b>Как проходит работа.</b> Замер, проект, изготовление, установка, сроки.</li>
+        <li><b>Почему выбирают.</b> Ваши факты: годы, производство, салон на Южнобережном шоссе.</li>
+        <li><b>Отзывы и контакты.</b> Настоящие отзывы, адрес салона, график 9–18.</li>
+        <li><b>Заявка.</b> Короткая форма внизу.</li>
+      </ol>
+    </div>
+    <div class="say"><p>Картинки в структуре я брала для примера. На сайте будут только ваши кухни, как на первом экране.</p></div>
+    <div class="say"><p>Заявка придёт вам ВКонтакте, в Max или на почту, а кнопка «Позвонить» сразу набирает ваш номер. И ссылка в канале снова заработает.</p></div>
+    <div class="card q">
+      <div class="say"><p>Что бы вы добавили или убрали? Что поставить первым?</p></div>
+      <textarea id="a-struktura" rows="2" placeholder="Что добавить, что убрать, что первым"></textarea>
+    </div>
+  </div>
+</section>
+
+<section id="cena">
+  <h2>Цена <small>3 минуты</small></h2>
+  <div class="stack">
+    <div class="say"><p>Теперь по стоимости. Считаю по блокам: блок это одна часть страницы, например первый экран или цены. В структуре их девять.</p></div>
+    <div class="vars">
+      <div class="var"><b>Короткая страница, 5 блоков</b><span class="price">25 000 ₽</span><p>Первый экран с заявкой, работы, стоимость, отзывы с контактами, заявка внизу.</p></div>
+      <div class="var"><b>Вся структура, 9 блоков</b><span class="price">40 000 ₽</span><p>Всё как на картинке, заявка обычной формой. Для тех, кто обсуждает цену только по телефону.</p></div>
+      <div class="var hi"><b>Вся структура и расчёт кухни<span class="mark">советую</span></b><span class="price">45 000 ₽</span><p>9 блоков и расчёт: человек выбирает форму, длину и стиль, видит примерную цену, вам приходит заявка с размерами. Плюс 30 дней сопровождения после запуска и отчёт, сколько людей зашло и сколько оставило заявку.</p></div>
+    </div>
+    <div class="say"><p>Для сравнения: вся страница стоит меньше одного погонного метра вашей кухни.</p></div>
+    <div class="say"><p>Хостинг и адрес оформляем на вас, они оплачиваются отдельно: хостинг около трёх тысяч в год, а адрес mebel-yalta.ru у вас уже есть.</p></div>
+    <div class="pause"><b>Пауза 3–5 секунд.</b> Молчите. Не объясняйте и не оправдывайтесь, пусть подумает.</div>
+    <div class="say"><p>Какой вариант вам подходит?</p></div>
+    <p class="why"><b>Молчит долго:</b> фраза из «Окупаемости». <b>Про оплату частями не говорите</b>, пока не выбрал вариант.</p>
+    <div class="card q">
+      <span class="why"><b>Что выбрал</b></span>
+      <div class="choice" id="variant">
+        <button type="button" data-v="25" aria-pressed="false">Короткая, 25 000</button>
+        <button type="button" data-v="40" aria-pressed="false">Вся структура, 40 000</button>
+        <button type="button" data-v="45" aria-pressed="false">С расчётом, 45 000</button>
+        <button type="button" data-v="karty" aria-pressed="false">Только карточка, 10 000</button>
+        <button type="button" data-v="dumaet" aria-pressed="false">Думает</button>
+      </div>
+      <textarea id="a-cena" rows="1" placeholder="Что сказал про цену"></textarea>
+    </div>
+  </div>
+</section>
+
+<section id="vybor">
+  <h2>Если выбрал</h2>
+  <div class="stack">
+    <div class="say"><p>Отлично. Оплату вам удобнее в две части или в три?</p></div>
+    <p class="why">Две части: 50% и 50%, за 45 000 это 22 500 и 22 500. Три части: 30%, 40% и 30%, это 13 500, 18 000 и 13 500. Последняя часть после запуска.</p>
+    <div class="card q">
+      <div class="choice" id="chasti">
+        <button type="button" data-v="2" aria-pressed="false">Две части</button>
+        <button type="button" data-v="3" aria-pressed="false">Три части</button>
+      </div>
+    </div>
+    <div class="say"><p>Сегодня в течение часа пришлю договор и реквизиты. Как придёт первая часть, начинаю. Первый экран и структура у нас уже почти готовы, так что до Нового года сайт заработает.</p></div>
+    <div class="say"><p>От вас понадобится немного: 15–20 фото кухонь в хорошем качестве, что входит в цену, отзывы и доступ к Reg.ru. Список пришлю текстом.</p></div>
+    <div class="card q">
+      <div class="say"><p>Договор оформляю на вас лично или на ИП?</p></div>
+      <textarea id="a-dogovor" rows="1" placeholder="ФИО или ИП, реквизиты пришлёт"></textarea>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Возражения и вопросы</h2>
+  <p class="lead">Нажмите на вопрос, чтобы увидеть ответ. Тон спокойный: вы не уговариваете, вы объясняете.</p>
+  <div class="stack">
+    <details class="faq"><summary>«Дорого» или «я думал тысяч 15–20»</summary><div class="in">
+      <div class="say"><p>Понимаю. Давайте посмотрим так: средняя кухня у вас стоит больше двухсот тысяч, а вся страница меньше одного метра. Если сайт приведёт одну кухню за год, он окупится несколько раз.</p></div>
+      <div class="say"><p>Если хочется начать скромнее, есть короткая страница за 25 000: пять блоков, остальное добавим потом.</p></div>
+      <p class="why">Цену не режем. Не купит за 45, не купит и за 40: дело в ценности, а не в пяти тысячах.</p>
+    </div></details>
+    <details class="faq"><summary>«А скидку?»</summary><div class="in">
+      <div class="say"><p>Могу так: минус 10%, если оплатите сразу целиком. Тогда за 45 000 выйдет 40 500.</p></div>
+      <p class="why">Скидка только в обмен на уступку: полная оплата, меньше блоков или рекомендация. Просто так никогда.</p>
+    </div></details>
+    <details class="faq"><summary>«Мне хватает рекомендаций» или «заказов и так много»</summary><div class="in">
+      <div class="say"><p>Рекомендации лучший канал, это правда. Сайт его не заменяет, он его усиливает. Человеку дали ваш номер, он ищет вас в интернете. Сейчас по ссылке в канале он видит ошибку хостинга. А мог бы увидеть ваши кухни и цену, и позвонить уже готовым.</p></div>
+      <div class="say"><p>И когда заказов много, сайт помогает выбирать: звонят те, кому ваша цена подходит, и меньше времени уходит на «сколько стоит кухня».</p></div>
+    </div></details>
+    <details class="faq"><summary>«У меня есть Telegram-канал, этого хватает»</summary><div class="in">
+      <div class="say"><p>Канал хороший, в нём видно работы. Но это лента: чтобы понять цену и что в неё входит, человеку нужно долго листать. Сайт собирает всё на одной странице: кухни, цену за метр, расчёт и заявку. А канал остаётся, просто ссылка в нём снова будет работать.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Был у меня сайт, толку не было»</summary><div class="in">
+      <div class="say"><p>А что с ним было не так, как думаете?</p></div>
+      <p class="why">Выслушайте. Обычно сайт делали «чтобы был», и к нему никто не вёл людей.</p>
+      <div class="say"><p>Тогда сделаем иначе. На странице будут ваши настоящие кухни, цена и расчёт. Вести на неё будут канал, карточка на Картах и ваши рекомендации. А через 30 дней покажу отчёт: сколько людей зашло и сколько оставило заявку.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Сколько будет заявок? Гарантируете?»</summary><div class="in">
+      <div class="say"><p>Число обещать не буду, это было бы нечестно. Оно зависит от того, сколько людей приходит на сайт. Сайт делает так, что из тех, кто уже пришёл по рекомендации, из канала или с Карт, больше людей звонит и оставляет заявку. Через 30 дней покажу цифры по Метрике.</p></div>
+    </div></details>
+    <details class="faq"><summary>«А заявки в Telegram можно?»</summary><div class="in">
+      <div class="say"><p>С российского хостинга Telegram заявки не принимает, это ограничение, обойти его нельзя. Поэтому заявки придут ВКонтакте, в Max или на почту, а кнопка «Позвонить» сразу набирает ваш номер.</p></div>
+      <p class="why">WhatsApp тоже не обещаем.</p>
+    </div></details>
+    <details class="faq"><summary>«Мне некогда этим заниматься, писать тексты»</summary><div class="in">
+      <div class="say"><p>Тексты пишу я, по вашим ответам с этого звонка, из канала и карточки. От вас нужны фото, пара уточнений и проверить готовое. Это пара часов за всё время.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Можно я сам буду менять фото и цены?»</summary><div class="in">
+      <div class="say"><p>Первые 30 дней после запуска правки делаю я, это входит в вариант с расчётом. Дальше можно по сообщению: обслуживание 5 000 в месяц, или разово, когда понадобится.</p></div>
+      <p class="why">Обслуживание 3 000 в месяц, если выбрал вариант за 25 000.</p>
+    </div></details>
+    <details class="faq"><summary>«Можно сделать на Тильде» или «Яндекс даёт сайт бесплатно»</summary><div class="in">
+      <div class="say"><p>Можно, это лучше, чем ничего. Разница в том, что я делаю всё за вас: тексты, расчёт кухни, заявки, подключение к Яндексу и адрес. Вам остаётся принимать заказы.</p></div>
+    </div></details>
+    <details class="faq"><summary>«А покажите ваши работы»</summary><div class="in">
+      <div class="say"><p>Конечно, пришлю ссылку на сайт с квизом, который сдала в ноябре. А как я работаю, вы уже видите: структуру и первый экран на вашей кухне я сделала до оплаты.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Структура как из нейросети»</summary><div class="in">
+      <div class="say"><p>Да, картинки в структуре я брала для примера, чтобы было видно блоки. На сайте будут только ваши кухни. Первый экран уже собран на вашем фото.</p></div>
+    </div></details>
+    <details class="faq"><summary>«А гарантии? Если не понравится?»</summary><div class="in">
+      <div class="say"><p>Работаем по договору, оплата частями, последнюю часть платите после запуска. В каждый этап входят два круга правок, а ошибки в первые 30 дней после запуска исправляю без доплаты.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Сделайте, потом оплачу»</summary><div class="in">
+      <div class="say"><p>Структуру и первый экран вы уже видите до оплаты. Дальше работаю по договору с оплатой частями, последняя часть после запуска.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Подумаю» или «посоветуюсь»</summary><div class="in">
+      <div class="say"><p>Конечно. Что хотите обдумать: цену, сроки или сам вариант?</p></div>
+      <p class="why">Часто за «подумаю» стоит один конкретный вопрос. Ответьте на него.</p>
+      <div class="say"><p>Если хотите, чтобы я оставила за вами время и запустила сайт до Нового года, можно внести бронь 5 000, она входит в стоимость. Или скажите, в какой день мне вернуться с вопросом: в пятницу или в понедельник?</p></div>
+      <textarea id="a-dumaet" rows="1" placeholder="Что хочет обдумать, когда вернуться"></textarea>
+    </div></details>
+    <details class="faq"><summary>«Давайте после Нового года»</summary><div class="in">
+      <div class="say"><p>Можно. Тогда давайте закрепим цену и дату: бронь 5 000, она входит в стоимость, и я начинаю сразу после праздников. Или запускаемся сейчас, и в январе сайт уже будет работать.</p></div>
+      <p class="why">После Нового года начинается сезон ремонтов: страница, запущенная в декабре, встретит его готовой.</p>
+    </div></details>
+    <details class="faq"><summary>«Сайт будет мой? Сколько платить потом?»</summary><div class="in">
+      <div class="say"><p>Да, хостинг и адрес оформляем на вас. Хостинг SpaceWeb: 249 рублей в месяц при оплате за год, около трёх тысяч в год. Адрес mebel-yalta.ru продлевается раз в год, это несколько сотен рублей.</p></div>
+      <div class="say"><p>Если захотите, чтобы фото и цены меняла я, это обслуживание 5 000 в месяц. Можно и без него.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Успеете до Нового года?»</summary><div class="in">
+      <div class="say"><p>Да, если оплата и фото придут до 18 декабря. По договору это около восьми рабочих дней, запуск примерно 29 декабря.</p></div>
+      <p class="why">Срок идёт со следующего рабочего дня после первой оплаты и материалов. Задержка фото сдвигает срок.</p>
+    </div></details>
+    <details class="faq"><summary>«А карточку на Картах поправите?»</summary><div class="in">
+      <div class="say"><p>Да, это отдельная работа за 10 000: рубрика «Мебель для кухни», подписанный прайс, фото, синяя галочка. Удобно делать вместе с сайтом, фото и цены одни и те же.</p></div>
+    </div></details>
+    <details class="faq"><summary>«А реклама? Чтобы в Яндексе быть первым?»</summary><div class="in">
+      <div class="say"><p>Рекламу в Яндекс Директе я настраиваю сама. Начать лучше после запуска: рекламе нужно, куда вести людей. Бюджет на показы платите Яндексу напрямую, а настройку посчитаю отдельно.</p></div>
+      <p class="why">Первое место в поиске без рекламы не обещаем.</p>
+    </div></details>
+    <details class="faq"><summary>«Нужен каталог всех кухонь» или «двери отдельной страницей»</summary><div class="in">
+      <div class="say"><p>Можно. Каждый дополнительный блок 4–5 тысяч. Давайте сначала запустим основную страницу, а потом добавим, что понадобится.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Как платить? Нужен чек?»</summary><div class="in">
+      <div class="say"><p>Работаю как самозанятая: договор, оплата переводом на карту, чек из «Мой налог» в тот же день. Если платите от ИП, чек выбью на него.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Зачем расчёт, цену всё равно скажем на замере»</summary><div class="in">
+      <div class="say"><p>Точную цену скажете вы, на замере. Расчёт даёт человеку ориентир, чтобы он не боялся звонить. Звонят те, кому цена подходит, а вам заявка приходит сразу с размерами и формой кухни.</p></div>
+    </div></details>
+  </div>
+</section>
+
+<section id="riski">
+  <h2>Если пойдёт не так</h2>
+  <div class="stack">
+    <div class="risk"><h3>Отвечает одним словом</h3>
+      <p>Это его стиль, не холодность. Спрашивайте с вариантами: «Своё производство или заказываете в цеху?» На них проще ответить.</p></div>
+    <div class="risk"><h3>Он в салоне, его отвлекают</h3>
+      <p>«Вижу, вы заняты. Давайте я наберу через 20 минут или в 15:00?» Лучше перенести, чем говорить о цене на бегу.</p></div>
+    <div class="risk"><h3>«Пришлите всё текстом»</h3>
+      <p>Соглашайтесь: «Хорошо, пришлю сегодня». Задайте два вопроса (что кроме кухонь, что входит в метр) и напишите в сессию: соберу сообщение с ценой, оно закончится вопросом «Какой вариант вам подходит?».</p></div>
+    <div class="risk"><h3>Решает не один</h3>
+      <p>Спросите: «Кто ещё принимает решение?» Предложите 10 минут вместе с партнёром. Не соглашайтесь на «я перескажу»: перескажет как сможет.</p></div>
+    <div class="risk"><h3>Цена шокирует</h3>
+      <p>Не спорьте. Короткая страница за 25 000 или карточка на Картах за 10 000 как первый шаг. Ниже 10 000 нет.</p></div>
+    <div class="risk"><h3>Связь рвётся</h3>
+      <p>Перезвоните обычным звонком на +7 978 853-31-81.</p></div>
+    <div class="risk"><h3>Прошло 20 минут</h3>
+      <p>Сокращайте: цена и вариант сейчас, мелочи списком в переписке.</p></div>
+  </div>
+</section>
+
+<section id="posle">
+  <h2>После звонка</h2>
+  <div class="stack">
+    <div class="card">
+      <ul class="plain">
+        <li>Выбрал: в течение часа договор и реквизиты. <a href="https://claude.ai/artifact/GHbUGvViRjaMr9BqugbjDR" target="_blank" rel="noopener">Шаблон договора</a></li>
+        <li>Напишите в сессию «созвонились»: я прочитаю ответы с этой страницы, заполню договор и обновлю трекер.</li>
+      </ul>
+    </div>
+    <div class="copybox"><span class="why"><b>Договорились</b></span>
+      <p id="msg-da">Сергей, спасибо за разговор! Как договорились: вся структура с расчётом кухни за 45 000 ₽, оплата в две части. Ниже договор и реквизиты. Как придёт первая часть, начинаю 🙂</p>
+      <button class="copy" type="button" data-src="msg-da">Скопировать</button>
+      <p class="why">Поменяйте вариант, сумму и число частей, если выбрал другое.</p>
+    </div>
+    <div class="copybox"><span class="why"><b>Думает</b></span>
+      <p id="msg-dumaet">Сергей, спасибо за разговор! Если появятся вопросы, пишите. Вернусь к вам в пятницу, хорошо?</p>
+      <button class="copy" type="button" data-src="msg-dumaet">Скопировать</button>
+    </div>
+    <div class="copybox"><span class="why"><b>Материалы</b>, после оплаты</span>
+      <p id="msg-mat">Чтобы начать, пришлите, пожалуйста:
+1. 15–20 фото готовых кухонь в хорошем качестве, разных стилей
+2. Что входит в цену за метр и чем отличаются кухни за 60 и 75 тысяч
+3. С какими фасадами и фурнитурой работаете
+4. Отзывы: скриншоты благодарностей из переписок
+5. Номер для сайта и куда присылать заявки: ВКонтакте, Max или почта
+6. Доступ к Reg.ru для mebel-yalta.ru или контакт того, кто делал старый сайт
+Если чего-то нет, не страшно, начну с того, что есть 🙂</p>
+      <button class="copy" type="button" data-src="msg-mat">Скопировать</button>
+    </div>
+    <div class="card q">
+      <span class="why"><b>Итог звонка</b></span>
+      <textarea id="a-itog" rows="3" placeholder="О чём договорились, что дальше"></textarea>
+    </div>
+  </div>
+</section>
+
+<p class="status" id="status">Ответы сохраняются на этом телефоне.</p>
+</div>
+
+<script>
+{
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  const LS="zvonok-sharov-yalta";
+  let local={};try{local=JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){}
+  let db=null;const timers={};
+  const rub=n=>Math.round(n).toLocaleString("ru-RU")+" ₽";
+  const raz=n=>n+(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?" раза":" раз");
+
+  function calc(){
+    const v=(id,def)=>{const x=parseFloat(String($("#"+id).value).replace(",","."));return isFinite(x)&&x>0?x:def};
+    const d=v("c-dlina",3.5),m=v("c-metr",65000),s=v("c-sait",45000);
+    const k=d*m,p=k>0?s/k*100:0,metr=s<m;
+    $("#r-kuhnya").textContent=rub(k);
+    $("#r-dolya").textContent=p?Math.round(p)+"%":"—";
+    $("#r-fraza").textContent="Средняя кухня у вас около "+Math.round(k/1000)+" тысяч. Вся страница стоит "+(metr?"меньше одного погонного метра вашей кухни":"примерно "+Math.round(p)+"% одной кухни")+". Если сайт приведёт хотя бы одну кухню за год, он окупится "+(k>=s*2?"в "+raz(Math.floor(k/s)):"с запасом")+".";
+  }
+
+  function apply(k,v){
+    const el=document.getElementById(k);
+    if(!el)return;
+    if(el.type==="checkbox"){el.checked=!!v;el.closest(".chk")?.classList.toggle("done",!!v);return}
+    if(el.tagName==="TEXTAREA"||el.tagName==="INPUT"){if(document.activeElement!==el)el.value=v||"";if(el.classList.contains("num"))calc();if(el.tagName==="TEXTAREA")fitOne(el);return}
+    if(el.classList.contains("choice"))[...el.children].forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)));
+  }
+  function fitOne(t){t.style.height="auto";t.style.height=Math.min(t.scrollHeight+2,260)+"px"}
+  function save(k,v,delay){
+    local[k]=v;try{localStorage.setItem(LS,JSON.stringify(local))}catch(e){}
+    if(!db)return;
+    clearTimeout(timers[k]);
+    timers[k]=setTimeout(()=>{db.doc("otvety/"+k).set({v:v,t:Date.now()}).catch(()=>{$("#status").textContent="Не сохранилось в общем хранилище, ответ есть только на этом телефоне."})},delay||0);
+  }
+  Object.entries(local).forEach(([k,v])=>apply(k,v));
+  calc();
+
+  $$("input[type=checkbox]").forEach(c=>c.addEventListener("change",()=>{c.closest(".chk")?.classList.toggle("done",c.checked);save(c.id,c.checked)}));
+  $$("textarea").forEach(t=>{t.addEventListener("input",()=>{fitOne(t);save(t.id,t.value,700)});setTimeout(()=>fitOne(t),0)});
+  $$("input.num").forEach(i=>i.addEventListener("input",()=>{calc();save(i.id,i.value,700)}));
+  $$(".choice").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+    const on=b.getAttribute("aria-pressed")!=="true";[...g.children].forEach(x=>x.setAttribute("aria-pressed",String(on&&x===b)));save(g.id,on?b.dataset.v:"")}));
+
+  function copyText(text,btn){
+    const ok=()=>{const o=btn.textContent;btn.textContent="Скопировано";btn.classList.add("done");setTimeout(()=>{btn.textContent=o;btn.classList.remove("done")},1400)};
+    const fb=()=>{const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){}ta.remove()};
+    try{navigator.clipboard.writeText(text).then(ok,fb)}catch(e){fb()}
+  }
+  $$(".copy").forEach(b=>b.addEventListener("click",()=>copyText(document.getElementById(b.dataset.src).textContent,b)));
+
+  let start=0,iv=null;
+  const tick=()=>{const s=Math.floor((Date.now()-start)/1000),m=Math.floor(s/60);
+    $("#clock").textContent=String(m).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+    $("#timer").classList.toggle("late",m>=15);
+    $("#hint").textContent=m<1?"Начало: удобно ли говорить, план, картинка":m<7?"Вопросы: производство, что кроме кухонь, цена за метр, номер":m<10?"Структура: что добавить, что первым":m<13?"Цена: три варианта, пауза, «Какой вариант подходит?»":m<15?"Выбор варианта и оплата частями":"15 минут прошло, переходите к выбору"};
+  $("#tbtn").addEventListener("click",()=>{
+    if(iv){clearInterval(iv);iv=null;$("#tbtn").textContent="Заново";$("#tbtn").classList.remove("stop");return}
+    start=Date.now();iv=setInterval(tick,1000);tick();$("#tbtn").textContent="Стоп";$("#tbtn").classList.add("stop");
+    try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{})}catch(e){}
+  });
+
+  if(window.claude&&window.claude.use){
+    claude.use("db").then(d=>{
+      if(!d)return;db=d;
+      d.collection("otvety").onSnapshot(snap=>{
+        snap.docs.forEach(doc=>{const x=doc.data();if(x){local[doc.id]=x.v;apply(doc.id,x.v)}});
+        try{localStorage.setItem(LS,JSON.stringify(local))}catch(e){}
+        $("#status").textContent="Ответы сохраняются, я прочитаю их после звонка.";
+      },()=>{});
+    }).catch(()=>{});
+  }
+}
+</script>
+</body>
+</html>
