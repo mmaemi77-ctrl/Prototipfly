@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Агентство «Вариант» · структура</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<style>
+/* Слайды структуры 4:5 для чата: 540×675 CSS, снимаются в 2x = 1080×1350.
+   Цвета из фирменного салатового «Варианта» (ВК #A9D401, сайт #B4D243) на тёмном графите. */
+:root{--bg:#0F130E;--bg2:#131911;--surface:#171E15;--surface2:#1E271B;--surface3:#2A3526;--ink:#F3F6EC;--muted:#AEB8A6;--dim:#7E897A;--line:#222C1F;--line2:#33402E;--lime:#A9D401;--lime-hi:#C4E43C;--lime-tint:#1E2A0B}
+*{box-sizing:border-box}
+body{margin:0;background:#000;display:grid;gap:20px;justify-content:center;padding:20px;font-family:"Inter Tight",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+.slide{width:540px;height:675px;position:relative;overflow:hidden;background:var(--bg);isolation:isolate;padding:24px 24px 18px;display:grid;grid-template-rows:auto 1fr auto;gap:14px}
+.slide::before{content:"";position:absolute;inset:-20px;z-index:-2;background:url(img/olga-aleksandr-gorod.jpg) 50% 20%/cover;opacity:.17;filter:blur(3px)}
+.slide::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(15 19 14 / .45) 0%,var(--bg) 36%)}
+.top{display:grid;gap:9px}
+.br{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lime-hi)}
+.br img{width:30px;height:30px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--lime)}
+.br span{margin-left:auto;color:var(--muted)}
+h1{font-family:Unbounded,sans-serif;font-weight:700;font-size:23px;line-height:1.14;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--lime-hi)}
+.top p{font-size:13.5px;color:#D6DCCF;line-height:1.45}
+
+.rows{display:grid;gap:8px;align-content:start}
+.r{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:9px 9px 9px 14px}
+.r .t{display:grid;gap:3px}
+.r .no{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--lime)}
+.r h3{font-weight:700;font-size:17.5px;line-height:1.15}
+.r p{font-size:12.5px;line-height:1.38;color:var(--muted)}
+.v{height:84px;border-radius:11px;background:var(--bg2);border:1px solid var(--line);padding:7px;display:grid;gap:4px;align-content:start;overflow:hidden}
+.v>*{min-width:0}
+.ln{display:block;height:5px;border-radius:3px;background:#3B4637}
+.ln.w{background:#E4EADB}
+.pl{display:block;height:13px;border-radius:5px;background:var(--surface3)}
+.pl.g{background:var(--lime)}
+.ph{border-radius:6px;background:var(--surface3) center/cover}
+.tag{display:inline-block;font-size:8.5px;font-weight:800;line-height:1;padding:3px 5px;border-radius:4px;background:var(--lime);color:#18200A;white-space:nowrap}
+.tag.c{display:block;text-align:center;font-size:7.5px;padding:3px 1px}
+.tag.o{background:var(--surface3);color:#D6DCCF}
+.big{font-family:Unbounded,sans-serif;font-weight:700;font-size:15px;line-height:1;color:var(--lime-hi)}
+.stars{color:var(--lime-hi);font-size:10px;letter-spacing:1px;line-height:1}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--dim);font-weight:600;letter-spacing:.04em}
+.foot b{color:var(--muted);font-weight:700}
+
+/* слайд 3 */
+.mail{background:#F4F6EF;color:#1C2219;border-radius:16px;padding:12px 14px;display:grid;gap:7px;box-shadow:0 0 0 1px var(--line2)}
+.mail .hd{display:flex;align-items:center;gap:8px;font-size:11px;color:#6A7364;font-weight:600}
+.mail .hd i{width:22px;height:22px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:11px;color:#18200A}
+.mail .hd span{margin-left:auto}
+.mail b{font-size:14.5px}
+.mail dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:13px;line-height:1.35}
+.mail dt{color:#6A7364}
+.mail dd{margin:0;font-weight:600}
+.hub{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:8px;align-items:center}
+.hub .src{display:grid;gap:5px}
+.hub .src span{font-size:12px;font-weight:600;background:var(--surface2);border:1px solid var(--line2);border-radius:8px;padding:5px 9px;color:#D6DCCF}
+.hub .arr{display:grid;gap:5px;justify-items:center}
+.hub .arr i{display:block;width:28px;height:2px;background:repeating-linear-gradient(90deg,var(--lime) 0 5px,transparent 5px 9px)}
+.hub .dst{display:grid;gap:6px;justify-items:center;text-align:center;background:var(--lime-tint);border:1px solid #4A6114;border-radius:12px;padding:12px 8px}
+.hub .dst img{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--lime)}
+.hub .dst b{font-size:13.5px;line-height:1.2}
+.hub .dst small{font-size:11px;color:var(--muted);line-height:1.3}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pts div{border-top:2px solid var(--lime);padding-top:8px;display:grid;gap:2px;align-content:start}
+.pts b{font-size:13.5px}
+.pts span{font-size:11.5px;color:var(--muted);line-height:1.35}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<div class="slide" id="s1">
+  <div class="top">
+    <div class="br"><img src="img/avatar.jpg" alt="">Структура сайта<span>1/3</span></div>
+    <h1>Первым делом <em>подбор жилья</em></h1>
+    <p>Все объекты на&nbsp;сайт не&nbsp;выкладываем. Сайт показывает, что выбор большой, и&nbsp;за&nbsp;минуту доводит человека до&nbsp;заявки на&nbsp;подбор.</p>
+  </div>
+  <div class="rows">
+    <div class="r"><div class="t"><span class="no">01</span><h3>Главный экран</h3><p>«Подберём дом, квартиру или участок в&nbsp;Заводоуковске», 1000+ проданных домов и&nbsp;квартир, кнопка «Подобрать жильё»</p></div>
+      <div class="v" style="grid-template-columns:minmax(0,1fr) 50px;gap:6px">
+        <div style="display:grid;gap:4px;align-content:start"><span class="ln w" style="width:95%;height:6px"></span><span class="ln w" style="width:70%;height:6px"></span><span class="big" style="font-size:12px;margin-top:2px">1000+</span><span class="pl g" style="height:14px;width:88%;margin-top:2px"></span></div>
+        <div class="ph" style="background-image:url(img/olga.jpg);background-position:42% 20%"></div>
+      </div></div>
+    <div class="r"><div class="t"><span class="no">02</span><h3>Что есть в&nbsp;базе</h3><p>Дома, квартиры, участки: по&nbsp;одной карточке с&nbsp;ценой «от» вместо длинного каталога</p></div>
+      <div class="v" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:4px">
+        <div style="display:grid;gap:4px;align-content:start"><div class="ph" style="height:44px"></div><span class="tag c">дома</span><span class="ln" style="width:80%"></span></div>
+        <div style="display:grid;gap:4px;align-content:start"><div class="ph" style="height:44px;background-image:url(img/para-kvartira.jpg);background-position:0% 30%"></div><span class="tag c">квартиры</span><span class="ln" style="width:75%"></span></div>
+        <div style="display:grid;gap:4px;align-content:start"><div class="ph" style="height:44px"></div><span class="tag c">участки</span><span class="ln" style="width:70%"></span></div>
+      </div></div>
+    <div class="r"><div class="t"><span class="no">03</span><h3>Подбор за&nbsp;минуту</h3><p>Что ищете, бюджет, ипотека или маткапитал. Заявка сразу приходит вам на&nbsp;почту</p></div>
+      <div class="v" style="gap:5px">
+        <div style="display:flex;gap:3px;flex-wrap:wrap"><span class="tag">дом</span><span class="tag o">квартира</span><span class="tag o">участок</span></div>
+        <div style="display:flex;gap:3px;flex-wrap:wrap"><span class="tag o">до 3 млн</span><span class="tag">3–5 млн</span><span class="tag o">5+</span></div>
+        <div style="display:flex;gap:3px;flex-wrap:wrap"><span class="tag">ипотека</span><span class="tag">маткапитал</span></div>
+        <span class="pl g" style="height:12px;margin-top:1px"></span>
+      </div></div>
+    <div class="r"><div class="t"><span class="no">04</span><h3>Ипотека и&nbsp;сделка</h3><p>Партнёры Сбербанка и&nbsp;Газпромбанка, маткапитал, военная ипотека, сопровождение до&nbsp;ключей</p></div>
+      <div class="v" style="gap:6px;align-content:center">
+        <div style="display:flex;gap:4px"><span class="tag">СберБанк</span><span class="tag">Газпромбанк</span></div>
+        <div style="display:grid;grid-template-columns:10px minmax(0,1fr);gap:4px 6px;align-items:center">
+          <span style="color:var(--lime);font-size:10px;font-weight:800">✓</span><span class="ln" style="width:85%"></span>
+          <span style="color:var(--lime);font-size:10px;font-weight:800">✓</span><span class="ln" style="width:70%"></span>
+          <span style="color:var(--lime);font-size:10px;font-weight:800">✓</span><span class="ln" style="width:78%"></span>
+        </div>
+      </div></div>
+  </div>
+  <div class="foot"><span>Набросок для&nbsp;<b>агентства «Вариант»</b> · Заводоуковск</span><span>FOR.MI</span></div>
+</div>
+
+<!-- 2 -->
+<div class="slide" id="s2">
+  <div class="top">
+    <div class="br"><img src="img/avatar.jpg" alt="">Структура сайта<span>2/3</span></div>
+    <h1>Дальше продавцы <em>и&nbsp;стройка</em></h1>
+    <p>Человек пришёл за&nbsp;подбором и&nbsp;листает дальше: здесь продают, строят и&nbsp;работают с&nbsp;2000 года. Строительство идёт вторым, как вы и&nbsp;хотели.</p>
+  </div>
+  <div class="rows">
+    <div class="r"><div class="t"><span class="no">05</span><h3>Продадим за&nbsp;28 дней</h3><p>Ваше обещание с&nbsp;нынешнего сайта. Собственник оставляет адрес и&nbsp;телефон, и&nbsp;база растёт сама</p></div>
+      <div class="v" style="gap:5px;align-content:center">
+        <span class="big">28 дней</span>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px"><span class="pl" style="height:13px"></span><span class="pl" style="height:13px"></span></div>
+        <span class="pl g" style="height:12px"></span>
+      </div></div>
+    <div class="r"><div class="t"><span class="no">06</span><h3>Строим дома под&nbsp;ключ</h3><p>Типовые проекты и&nbsp;дома на&nbsp;участке заказчика. Фото готовых домов добавим после праздников</p></div>
+      <div class="v" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:4px">
+        <div style="display:grid;gap:4px;align-content:start"><div class="ph" style="height:48px;background-image:url(img/aleksandr-dom.jpg);background-position:0% 40%"></div><span class="ln w" style="width:85%"></span><span class="pl g" style="height:8px;width:65%"></span></div>
+        <div style="display:grid;gap:4px;align-content:start"><div class="ph" style="height:48px"></div><span class="ln w" style="width:80%"></span><span class="pl g" style="height:8px;width:65%"></span></div>
+        <div style="display:grid;gap:4px;align-content:start"><div class="ph" style="height:48px"></div><span class="ln w" style="width:75%"></span><span class="pl g" style="height:8px;width:65%"></span></div>
+      </div></div>
+    <div class="r"><div class="t"><span class="no">07</span><h3>С&nbsp;2000 года</h3><p>Ольга, Александр и&nbsp;команда, 1000+ сделок, отзывы клиентов с&nbsp;фото</p></div>
+      <div class="v" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:6px;padding:5px">
+        <div class="ph" style="background-image:url(img/olga-aleksandr-gorod.jpg);background-position:70% 25%"></div>
+        <div style="display:grid;gap:4px;align-content:center"><span class="big" style="font-size:13px">2000</span><span class="stars">★★★★★</span><span class="ln" style="width:90%"></span><span class="ln" style="width:70%"></span></div>
+      </div></div>
+    <div class="r"><div class="t"><span class="no">08</span><h3>Контакты</h3><p>Офис на&nbsp;Первомайской,&nbsp;7 на&nbsp;карте, телефоны, группа ВК и&nbsp;форма заявки</p></div>
+      <div class="v" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;padding:5px">
+        <div style="position:relative;border-radius:7px;background:var(--surface2);overflow:hidden">
+          <svg viewBox="0 0 60 70" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="M0 22 L60 14 M0 48 L60 40 M18 0 L24 70 M42 0 L38 70" stroke="#33402E" stroke-width="3"/><circle cx="31" cy="30" r="6" fill="#A9D401"/><circle cx="31" cy="30" r="2.4" fill="#0F130E"/></svg>
+        </div>
+        <div style="display:grid;gap:4px;align-content:center"><span class="ln w" style="width:90%"></span><span class="ln" style="width:75%"></span><span class="pl" style="height:12px"></span><span class="pl g" style="height:12px"></span></div>
+      </div></div>
+  </div>
+  <div class="foot"><span>Набросок для&nbsp;<b>агентства «Вариант»</b> · Заводоуковск</span><span>FOR.MI</span></div>
+</div>
+
+<!-- 3 -->
+<div class="slide" id="s3">
+  <div class="top">
+    <div class="br"><img src="img/avatar.jpg" alt="">Что видите вы<span>3/3</span></div>
+    <h1>Заявка приходит <em>на&nbsp;почту готовой</em></h1>
+    <p>Человек ответил на&nbsp;три вопроса, и&nbsp;вы ещё до&nbsp;звонка знаете, что подбирать. Пример, имя условное.</p>
+  </div>
+  <div class="rows" style="gap:12px">
+    <div class="mail">
+      <div class="hd"><i>В</i>Почта · сайт «Варианта»<span>сейчас</span></div>
+      <b>Новая заявка на&nbsp;подбор</b>
+      <dl>
+        <dt>Ищет</dt><dd>дом с&nbsp;участком</dd>
+        <dt>Где</dt><dd>Заводоуковск</dd>
+        <dt>Бюджет</dt><dd>3–5 млн ₽</dd>
+        <dt>Оплата</dt><dd>ипотека + маткапитал</dd>
+        <dt>Контакт</dt><dd>Марина, +7&nbsp;9…</dd>
+      </dl>
+    </div>
+    <div class="hub">
+      <div class="src"><span>Группа ВК, 1,1 тыс.</span><span>Объявления</span><span>Карты</span><span>Сарафан и&nbsp;визитки</span></div>
+      <div class="arr"><i></i><i></i><i></i></div>
+      <div class="dst"><img src="img/avatar.jpg" alt=""><b>Один сайт</b><small>одна ссылка во&nbsp;все каналы</small></div>
+    </div>
+    <div class="pts">
+      <div><b>Без каталога</b><span>объекты не&nbsp;нужно выкладывать и&nbsp;обновлять</span></div>
+      <div><b>Тёплые заявки</b><span>бюджет и&nbsp;способ оплаты известны заранее</span></div>
+      <div><b>Сразу на&nbsp;почту</b><span>письмо приходит в&nbsp;ту&nbsp;же минуту</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Набросок для&nbsp;<b>агентства «Вариант»</b> · Заводоуковск</span><span>FOR.MI</span></div>
+</div>
+
+</body>
+</html>
