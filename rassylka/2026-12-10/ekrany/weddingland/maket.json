@@ -1,0 +1,26 @@
+{
+  "page": "index.html",
+  "eyebrow": "Weddingland Decor · главный экран",
+  "title": "Невеста видит свой зал <em>в&nbsp;вашем декоре</em>",
+  "chips": [
+    "Выбор площадки",
+    "Прайс без переписки",
+    "Команда WD"
+  ],
+  "bg": "#151118",
+  "ink": "#F6F1EA",
+  "label": "#EBC9E4",
+  "accent": "#7E4A8C",
+  "accentText": "#EBC9E4",
+  "emGradient": "linear-gradient(95deg,#F8E9F5 0%,#EBC9E4 50%,#C996C2 100%)",
+  "photo": "",
+  "backdrop": "radial-gradient(60% 40% at 82% 60%,rgb(162 103 174 / .34),transparent 70%),radial-gradient(45% 32% at 10% 75%,rgb(235 201 228 / .16),transparent 70%),#151118",
+  "logo": "img/logo.png",
+  "fontsUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@600;700&display=swap",
+  "titleFont": "Unbounded,sans-serif",
+  "titleWeight": 500,
+  "titleSize": 23,
+  "titleTracking": "-.02em",
+  "emStyle": "normal",
+  "uiFont": "\"Inter Tight\",sans-serif"
+}

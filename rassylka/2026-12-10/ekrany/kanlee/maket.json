@@ -1,0 +1,26 @@
+{
+  "page": "index.html",
+  "eyebrow": "KanLee Art · главный экран",
+  "title": "Пара видит ваши свадьбы <em>до&nbsp;первого сообщения</em>",
+  "chips": [
+    "Два города",
+    "Этапы подготовки",
+    "Обсудить свадьбу"
+  ],
+  "bg": "#150E10",
+  "ink": "#F6F1EA",
+  "label": "#E2C48E",
+  "accent": "#6E1F2B",
+  "accentText": "#E2C48E",
+  "emGradient": "linear-gradient(95deg,#F7EACB 0%,#E2C48E 50%,#C39E5C 100%)",
+  "photo": "",
+  "backdrop": "radial-gradient(60% 40% at 82% 60%,rgb(142 46 60 / .36),transparent 70%),radial-gradient(45% 32% at 10% 75%,rgb(226 196 142 / .18),transparent 70%),#150E10",
+  "logo": "img/logo.png",
+  "fontsUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@600;700&display=swap",
+  "titleFont": "Unbounded,sans-serif",
+  "titleWeight": 500,
+  "titleSize": 23,
+  "titleTracking": "-.02em",
+  "emStyle": "normal",
+  "uiFont": "\"Inter Tight\",sans-serif"
+}

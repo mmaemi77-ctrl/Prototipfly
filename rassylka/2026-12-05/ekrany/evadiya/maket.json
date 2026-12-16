@@ -1,0 +1,26 @@
+{
+  "page": "index.html",
+  "eyebrow": "Евадия · главный экран",
+  "title": "Точная смета <em>на&nbsp;первом экране</em>",
+  "chips": [
+    "Смета до рубля",
+    "Образцы на дом",
+    "4 города"
+  ],
+  "bg": "#101712",
+  "ink": "#F6F1EA",
+  "label": "#E3CFA0",
+  "accent": "#3F6B4A",
+  "accentText": "#E3CFA0",
+  "emGradient": "linear-gradient(95deg,#F4E9CC 0%,#E3CFA0 55%,#C9AE72 100%)",
+  "photo": "",
+  "backdrop": "radial-gradient(60% 40% at 82% 60%,rgb(95 143 103 / .4),transparent 70%),radial-gradient(45% 32% at 10% 75%,rgb(227 207 160 / .2),transparent 70%),#101712",
+  "logo": "img/logo.png",
+  "fontsUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@600;700&display=swap",
+  "titleFont": "Unbounded,sans-serif",
+  "titleWeight": 500,
+  "titleSize": 23,
+  "titleTracking": "-.02em",
+  "emStyle": "normal",
+  "uiFont": "\"Inter Tight\",sans-serif"
+}

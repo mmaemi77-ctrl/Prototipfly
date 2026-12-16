@@ -1,0 +1,26 @@
+{
+  "page": "index.html",
+  "eyebrow": "Закон Авто · главный экран",
+  "title": "Ваш чистый кредит <em>виден с&nbsp;первого экрана</em>",
+  "chips": [
+    "Кредит без допуслуг",
+    "Подбор по бюджету",
+    "Китай и Корея"
+  ],
+  "bg": "#140C0D",
+  "ink": "#F6F1EA",
+  "label": "#E0BE7A",
+  "accent": "#6E1F26",
+  "accentText": "#E0BE7A",
+  "emGradient": "linear-gradient(95deg,#F5E2B8 0%,#E0BE7A 55%,#C49A4F 100%)",
+  "photo": "",
+  "backdrop": "radial-gradient(60% 40% at 82% 60%,rgb(124 62 140 / .42),transparent 70%),radial-gradient(45% 32% at 10% 75%,rgb(224 190 122 / .18),transparent 70%),#140C0D",
+  "logo": "img/logo.png",
+  "fontsUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@600;700&display=swap",
+  "titleFont": "Unbounded,sans-serif",
+  "titleWeight": 500,
+  "titleSize": 23,
+  "titleTracking": "-.02em",
+  "emStyle": "normal",
+  "uiFont": "\"Inter Tight\",sans-serif"
+}

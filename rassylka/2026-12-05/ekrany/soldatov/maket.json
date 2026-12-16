@@ -1,0 +1,26 @@
+{
+  "page": "index.html",
+  "eyebrow": "Солдатов · главный экран",
+  "title": "Видно, что за&nbsp;кухню <em>отвечаете вы&nbsp;сами</em>",
+  "chips": [
+    "Фото со сдачи",
+    "Расчёт кухни",
+    "Муром и Н. Новгород"
+  ],
+  "bg": "#121416",
+  "ink": "#F6F1EA",
+  "label": "#E4C79C",
+  "accent": "#8C6A43",
+  "accentText": "#E4C79C",
+  "emGradient": "linear-gradient(95deg,#F6E3C4 0%,#E2B985 55%,#C2935E 100%)",
+  "photo": "",
+  "backdrop": "radial-gradient(60% 40% at 82% 60%,rgb(150 180 186 / .32),transparent 70%),radial-gradient(45% 32% at 10% 75%,rgb(228 199 156 / .18),transparent 70%),#121416",
+  "logo": "img/logo.png",
+  "fontsUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@600;700&display=swap",
+  "titleFont": "Unbounded,sans-serif",
+  "titleWeight": 500,
+  "titleSize": 23,
+  "titleTracking": "-.02em",
+  "emStyle": "normal",
+  "uiFont": "\"Inter Tight\",sans-serif"
+}
