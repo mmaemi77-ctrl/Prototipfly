@@ -22,6 +22,8 @@ const cfg=Object.assign({
   photo:'',
   logo:'',
   phoneWait:0,
+  // положение ноутбука и телефона в рамке 540×675 и цвет текста на первой плашке
+  lapLeft:22,lapTop:150,lapWidth:430,phoneRight:22,phoneTop:262,phoneWidth:156,chipInk:'#fff',
   // шрифты рамки: по умолчанию Lora + Onest, можно заменить (пример: goodstore-crimea/maket.json)
   fontsUrl:'https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,700;1,700&family=Onest:wght@600;700;800&display=swap',
   titleFont:'Lora,serif',
@@ -89,16 +91,16 @@ ${cfg.photo?`.s::after{content:"";position:absolute;inset:0;z-index:-1;backgroun
 h1{margin:0;font-family:${cfg.titleFont};font-weight:${cfg.titleWeight};font-size:${cfg.titleSize}px;line-height:1.15;letter-spacing:${cfg.titleTracking}}
 h1 em{color:${cfg.accentText};font-style:${cfg.emStyle}}
 ${cfg.emGradient?`h1 em{background:${cfg.emGradient};-webkit-background-clip:text;background-clip:text;color:transparent}`:''}
-.lap{position:absolute;left:22px;top:150px;width:430px}
+.lap{position:absolute;left:${cfg.lapLeft}px;top:${cfg.lapTop}px;width:${cfg.lapWidth}px}
 .scr{background:#0B0F0C;border-radius:14px 14px 0 0;padding:9px 9px 10px;box-shadow:0 30px 60px -20px rgb(0 0 0 / .8)}
 .scr img{display:block;width:100%;border-radius:3px}
 .base{height:12px;margin:0 -26px;background:linear-gradient(#C9CCC9,#8E928F);border-radius:0 0 14px 14px;position:relative}
 .base::before{content:"";position:absolute;left:50%;top:0;width:70px;height:5px;transform:translateX(-50%);background:#7A7E7B;border-radius:0 0 6px 6px}
-.ph{position:absolute;right:22px;top:262px;width:156px;background:#0B0F0C;border-radius:26px;padding:6px;box-shadow:0 30px 60px -16px rgb(0 0 0 / .85),0 0 0 1.5px rgb(255 255 255 / .12)}
+.ph{position:absolute;right:${cfg.phoneRight}px;top:${cfg.phoneTop}px;width:${cfg.phoneWidth}px;background:#0B0F0C;border-radius:26px;padding:6px;box-shadow:0 30px 60px -16px rgb(0 0 0 / .85),0 0 0 1.5px rgb(255 255 255 / .12)}
 .ph img{display:block;width:100%;border-radius:20px}
 .chips{position:absolute;left:26px;right:26px;bottom:24px;display:flex;flex-wrap:wrap;gap:6px}
 .chips span{font-size:11.5px;font-weight:700;background:rgb(255 255 255 / .1);border:1px solid rgb(255 255 255 / .2);border-radius:999px;padding:5px 11px}
-.chips span.c{background:${cfg.accent};border-color:${cfg.accent};color:#fff}
+.chips span.c{background:${cfg.accent};border-color:${cfg.accent};color:${cfg.chipInk}}
 </style></head><body>
 <div class="s" id="m">
   <div class="top"><div class="br">${logo}${esc(cfg.eyebrow)}</div><h1>${cfg.title}</h1></div>

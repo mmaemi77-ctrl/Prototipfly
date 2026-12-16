@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Агентство недвижимости «Вариант», Заводоуковск</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#CDD0D9; --bg2:#C3C5CF; --ink:#22242B; --muted:#4D505B;
+  --lime:#A9D401; --lime2:#C4E43C; --line:rgb(34 36 43 / .12);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* шапка */
+.top{position:relative;z-index:3;display:flex;align-items:center;gap:40px;height:84px;padding:0 88px}
+.logo img{display:block;height:46px;width:auto}
+.nav{display:flex;gap:28px;margin-left:12px;font-weight:500;font-size:16px;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:22px}
+.tel{font-weight:600;font-size:17px;white-space:nowrap}
+.btn-sm{display:inline-flex;align-items:center;height:46px;padding:0 22px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;white-space:nowrap}
+
+/* первый экран */
+.hero{position:relative;min-height:calc(100vh - 84px);display:flex;flex-direction:column;overflow:hidden}
+.photo{position:absolute;right:0;bottom:118px;width:61%;top:0;z-index:0}
+.photo img{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(0deg,transparent 0,#000 16%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(0deg,transparent 0,#000 16%);mask-composite:intersect}
+.tag{position:absolute;z-index:2;display:flex;flex-direction:column;padding:10px 16px;border-radius:14px;background:rgb(255 255 255 / .82);backdrop-filter:blur(8px);box-shadow:0 10px 30px -12px rgb(34 36 43 / .35);font-size:14px;line-height:1.3;color:var(--muted)}
+.tag b{font-weight:600;font-size:15px;color:var(--ink)}
+.tag-o{left:9%;top:19%}
+.tag-a{right:3%;top:16%}
+
+.copy{position:relative;z-index:1;margin:auto 0;padding:0 88px 56px;max-width:720px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--lime)}
+h1{margin:22px 0 0;font:600 44px/1.15 Unbounded,sans-serif;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--lime2) 58%,var(--lime2) 92%,transparent 92%);padding:0 .06em}
+.sub{margin:24px 0 0;font-size:20px;line-height:1.5;color:var(--muted);max-width:560px}
+.cta{display:flex;align-items:center;gap:22px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:64px;padding:0 36px;border-radius:16px;background:var(--lime);color:var(--ink);font-weight:700;font-size:19px;box-shadow:0 14px 30px -12px rgb(120 150 0 / .7)}
+.btn svg{width:20px;height:20px}
+.cta-note{font-size:15px;line-height:1.4;color:var(--muted)}
+.cta-note b{display:block;color:var(--ink);font-weight:600;font-size:16px}
+
+/* полоса доверия */
+.trust{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);background:#fff}
+.trust div{padding:24px 0 26px 88px;border-right:1px solid var(--line)}
+.trust div:last-child{border-right:0}
+.trust b{display:block;font:600 22px/1.2 Unbounded,sans-serif;letter-spacing:-.01em}
+.trust span{display:block;margin-top:6px;font-size:15px;line-height:1.35;color:var(--muted)}
+.trust div+div{padding-left:36px}
+
+@media (max-width:1100px){
+  .nav{display:none}
+}
+@media (max-width:760px){
+  .top{height:64px;padding:0 18px;gap:12px}
+  .logo img{height:34px}
+  .tel{display:none}
+  .btn-sm{height:40px;padding:0 14px;font-size:14px;border-radius:10px}
+  .hero{min-height:0}
+  .photo{position:relative;width:100%;height:320px;bottom:auto}
+  .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;
+    -webkit-mask-image:linear-gradient(0deg,transparent 0,#000 34%);mask-image:linear-gradient(0deg,transparent 0,#000 34%);-webkit-mask-composite:source-over;mask-composite:add}
+  .tag{padding:7px 11px;border-radius:11px;font-size:12px}
+  .tag b{font-size:13px}
+  .tag-o{left:10px;top:18px;max-width:122px}
+  .tag-a{right:10px;top:16px}
+  .copy{padding:0 20px;margin:-56px 0 0;max-width:none}
+  .eyebrow{font-size:12.5px;letter-spacing:.03em}
+  h1{margin-top:14px;font-size:29px}
+  .sub{margin-top:14px;font-size:17px}
+  .cta{flex-direction:column;align-items:stretch;gap:12px;margin-top:22px}
+  .btn{height:58px;font-size:18px}
+  .cta-note{text-align:center}
+  .cta-note b{display:inline}
+  .trust{grid-template-columns:1fr 1fr;margin-top:26px}
+  .trust div,.trust div+div{padding:16px 18px;border-right:0}
+  .trust div:nth-child(odd){border-right:1px solid var(--line)}
+  .trust div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .trust b{font-size:17px}
+  .trust span{font-size:13px;margin-top:4px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#"><img src="img/logo.png" alt="Агентство недвижимости «Вариант»"></a>
+  <nav class="nav">
+    <a href="#podbor">Подбор</a><a href="#uslugi">Услуги</a><a href="#ipoteka">Ипотека</a><a href="#doma">Строим дома</a><a href="#o-nas">О нас</a><a href="#kontakty">Контакты</a>
+  </nav>
+  <div class="top-right">
+    <a class="tel" href="tel:+73454221053">8 (34542) 2-10-53</a>
+    <a class="btn-sm" href="#podbor">Подобрать жильё</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="photo">
+    <img src="img/olga-aleksandr.jpg" alt="Ольга Петрова и юрист Александр, агентство «Вариант»">
+    <div class="tag tag-o"><b>Ольга Петрова</b>эксперт по&nbsp;недвижимости</div>
+    <div class="tag tag-a"><b>Александр</b>юрист, ведёт каждую сделку</div>
+  </div>
+
+  <div class="copy">
+    <div class="eyebrow">Агентство недвижимости · Заводоуковск</div>
+    <h1>Знаем город, <em>понимаем&nbsp;людей!</em></h1>
+    <p class="sub">Подберём дом, квартиру или участок из&nbsp;нашей базы. Ответьте на&nbsp;3&nbsp;вопроса, и&nbsp;мы пришлём подходящие варианты</p>
+    <div class="cta">
+      <a class="btn" href="#podbor">Подобрать жильё
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+      </a>
+      <div class="cta-note">или позвоните <b>8 (34542) 2-10-53</b></div>
+    </div>
+  </div>
+
+  <div class="trust">
+    <div><b>С 2000 года</b><span>работаем в&nbsp;Заводоуковске</span></div>
+    <div><b>1000+ сделок</b><span>дома, квартиры, участки</span></div>
+    <div><b>Свой юрист</b><span>проверяет документы и&nbsp;ведёт сделку</span></div>
+    <div><b>Ипотека</b><span>партнёры Сбербанка и&nbsp;Газпромбанка</span></div>
+  </div>
+</section>
+</body>
+</html>
