@@ -29,6 +29,24 @@ K = {
    glow="rgb(226 194 154 / .26)", glow2="rgb(140 106 67 / .2)")),
 }
 
+# светлый вариант после созвона 17.12: Сергей попросил светлее; факты из звонка (32 года, своё производство, замер бесплатно, гарантия 2 года)
+K["svetlyi"] = dict(K["sharov-yalta"],
+  file="svetlyi.html", maketfile="maket-svetlyi.json", out="svetlyi-maket.png", light=True,
+  nav=["Работы", "Кухни", "Санузлы", "Гардеробные", "Контакты"],
+  eb="Мебель на&nbsp;заказ в&nbsp;Ялте",
+  h1="32 года обставляем<br><em>квартиры в&nbsp;Ялте</em>",
+  lead="Кухни, санузлы, гардеробные и&nbsp;двери под ваши размеры. Плиты Egger, фурнитура Blum, всё делаем на&nbsp;своём производстве.",
+  formp="Форма и&nbsp;длина, перезвоним с&nbsp;ценой",
+  nums=[("Замер бесплатно", "приедем, обмерим, сделаем проект"), ("Гарантия 2&nbsp;года", "и&nbsp;обслуживание после установки"),
+        ("Кухня от&nbsp;60&nbsp;000&nbsp;₽", "за&nbsp;погонный метр, цена открыто"), ("Салон в&nbsp;Ялте", "Южнобережное шоссе, 43И")],
+  photo="img/kuhnya-belaya.jpg", pos="58% 60%", mpos="62% 60%",
+  casecss=".case{display:none}",
+  c=dict(K["sharov-yalta"]["c"], bg="#F4EFE8", em="linear-gradient(95deg,#B98C5C 0%,#8C6A43 60%,#6E5232 100%)"),
+  maket=dict(K["sharov-yalta"]["maket"],
+   title="Светлый вариант: сразу видно <em>32&nbsp;года и&nbsp;своё производство</em>",
+   chips=["Светлый, как вы просили", "Факты из нашего звонка", "Заявки в Max"],
+   bg="#121314", glow="rgb(194 154 98 / .2)", glow2="rgb(140 106 67 / .14)"))
+
 PHONE = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>'
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
@@ -207,6 +225,32 @@ h1{font-size:44px;line-height:1.16;letter-spacing:-.02em;margin:18px 0 20px}
 """
 
 
+# светлая тема поверх split + v2: фон крем, текст графит, форма белой карточкой
+LIGHT = """
+body{color:var(--ink)}
+header .who img{border-color:rgb(26 25 24 / .12)}
+.who span{opacity:.6}
+.tg{background:#fff;border-color:rgb(26 25 24 / .14);color:var(--ink)}
+.eb{color:var(--a1)}
+.lead{color:rgb(26 25 24 / .76)}
+.calc{background:#fff;backdrop-filter:none;border:1px solid #E6DED2;color:var(--ink);box-shadow:0 30px 60px -32px rgb(70 50 30 / .4)}
+.calc p{color:var(--muted)}
+.seg span{background:#F7F3ED;border-color:#E6DED2;color:var(--ink)}
+.seg input:checked+span{background:var(--ink);border-color:var(--ink);color:#F4EFE8}
+.f{background:#F7F3ED;border-color:#E6DED2}
+.f small{color:var(--muted)}
+.f input,.f select{color:var(--ink)}
+.go{background:linear-gradient(95deg,var(--a1) 0%,var(--a2) 100%);color:#fff;box-shadow:0 16px 36px -14px rgb(140 106 67 / .7)}
+.nums{border-top-color:rgb(26 25 24 / .14)}
+.nums div+div{border-left-color:rgb(26 25 24 / .12)}
+.nums b{color:var(--ink)}
+.nums span{color:var(--muted)}
+@media (max-width:700px){
+ header{background:linear-gradient(180deg,rgb(244 239 232 / .9),transparent)}
+}
+"""
+
+
 def page(k, d):
     c = dict(d["c"]); c.update(glow=d["maket"]["glow"], glow2=d["maket"]["glow2"], pos=d["pos"], mpos=d["mpos"], ipos=d["case"].get("ipos", "50% 50%"))
     css = CSS % c
@@ -223,6 +267,8 @@ def page(k, d):
             css += PRODUCT.replace("GLOW2", d["maket"]["glow2"]).replace("GLOW", d["maket"]["glow"])
         if d.get("v2"):
             css += V2.replace("14 13 12", rgb)
+        if d.get("light"):
+            css += LIGHT
         if d.get("casecss"):
             css += d["casecss"]
     if d.get("wide"):
@@ -282,10 +328,10 @@ def page(k, d):
 def maket(d):
     m = d["maket"]; c = d["c"]
     return {
-        "page": "index.html", "eyebrow": m["eyebrow"], "title": m["title"], "chips": m["chips"],
-        "bg": c["bg"], "ink": "#F6F1EA", "label": c["gold"], "accent": m.get("accent", c["a1"]), "accentText": c["gold"],
+        "page": d.get("file", "index.html"), "out": d.get("out", "glavnyi-maket.png"), "eyebrow": m["eyebrow"], "title": m["title"], "chips": m["chips"],
+        "bg": m.get("bg", c["bg"]), "ink": "#F6F1EA", "label": c["gold"], "accent": m.get("accent", c["a1"]), "accentText": c["gold"],
         "emGradient": c["em"], "photo": "",
-        "backdrop": f"radial-gradient(60% 40% at 82% 60%,{m['glow']},transparent 70%),radial-gradient(45% 32% at 10% 75%,{m['glow2']},transparent 70%),{c['bg']}",
+        "backdrop": f"radial-gradient(60% 40% at 82% 60%,{m['glow']},transparent 70%),radial-gradient(45% 32% at 10% 75%,{m['glow2']},transparent 70%),{m.get('bg', c['bg'])}",
         "logo": d["logo"], "fontsUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@600;700&display=swap",
         "titleFont": "Unbounded,sans-serif", "titleWeight": 500, "titleSize": 23, "titleTracking": "-.02em",
         "emStyle": "normal", "uiFont": "\"Inter Tight\",sans-serif",
@@ -294,6 +340,6 @@ def maket(d):
 
 if __name__ == "__main__":
     for k, d in K.items():
-        open(os.path.join(HERE, "index.html"), "w").write(page(k, d))
-        json.dump(maket(d), open(os.path.join(HERE, "maket.json"), "w"), ensure_ascii=False, indent=2)
+        open(os.path.join(HERE, d.get("file", "index.html")), "w").write(page(k, d))
+        json.dump(maket(d), open(os.path.join(HERE, d.get("maketfile", "maket.json")), "w"), ensure_ascii=False, indent=2)
         print("собрано:", k)

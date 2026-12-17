@@ -1,0 +1,27 @@
+{
+  "page": "svetlyi.html",
+  "out": "svetlyi-maket.png",
+  "eyebrow": "S.SHAROV · главный экран",
+  "title": "Светлый вариант: сразу видно <em>32&nbsp;года и&nbsp;своё производство</em>",
+  "chips": [
+    "Светлый, как вы просили",
+    "Факты из нашего звонка",
+    "Заявки в Max"
+  ],
+  "bg": "#121314",
+  "ink": "#F6F1EA",
+  "label": "#E2C29A",
+  "accent": "#8C6A43",
+  "accentText": "#E2C29A",
+  "emGradient": "linear-gradient(95deg,#B98C5C 0%,#8C6A43 60%,#6E5232 100%)",
+  "photo": "",
+  "backdrop": "radial-gradient(60% 40% at 82% 60%,rgb(194 154 98 / .2),transparent 70%),radial-gradient(45% 32% at 10% 75%,rgb(140 106 67 / .14),transparent 70%),#121314",
+  "logo": "img/logo.png",
+  "fontsUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@600;700&display=swap",
+  "titleFont": "Unbounded,sans-serif",
+  "titleWeight": 500,
+  "titleSize": 23,
+  "titleTracking": "-.02em",
+  "emStyle": "normal",
+  "uiFont": "\"Inter Tight\",sans-serif"
+}
