@@ -36,6 +36,9 @@ new = []
 for r in Z:
     rec = {k: v for k, v in r.items() if not k.startswith('_')}
     if rec['id'] in byid:
+        if r.get('_bez_ekrana'):
+            for k in ('screen', 'photos', 'img'):
+                byid[rec['id']].pop(k, None)
         byid[rec['id']].update(rec)
     else:
         new.append(rec)
