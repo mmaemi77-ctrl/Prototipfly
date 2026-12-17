@@ -1,0 +1,27 @@
+{
+  "page": "pervyi.html",
+  "out": "pervyi-maket.png",
+  "eyebrow": "S.SHAROV · главный экран",
+  "title": "Человек по рекомендации сразу видит <em>32&nbsp;года и&nbsp;ваши работы</em>",
+  "chips": [
+    "Светлый, как вы просили",
+    "Заявка с пожеланиями",
+    "Приходит в Max"
+  ],
+  "bg": "#3A312B",
+  "ink": "#F5EFE7",
+  "label": "#D8C2A3",
+  "accent": "#9C7A57",
+  "accentText": "#E2C9A4",
+  "emGradient": "linear-gradient(95deg,#F2E2C9 0%,#DCBE95 55%,#BC9670 100%)",
+  "photo": "",
+  "backdrop": "radial-gradient(60% 40% at 80% 58%,rgb(220 190 149 / .22),transparent 70%),radial-gradient(45% 32% at 10% 78%,rgb(156 122 87 / .2),transparent 70%),#3A312B",
+  "logo": "img/logo.png",
+  "fontsUrl": "https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Inter+Tight:wght@600;700&display=swap",
+  "titleFont": "Jost,sans-serif",
+  "titleWeight": 400,
+  "titleSize": 25,
+  "titleTracking": "-.01em",
+  "emStyle": "normal",
+  "uiFont": "\"Inter Tight\",sans-serif"
+}
