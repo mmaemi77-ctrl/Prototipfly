@@ -24,7 +24,7 @@ a{color:inherit;text-decoration:none}
 .nav a:hover{color:var(--ink)}
 .top-right{margin-left:auto;display:flex;align-items:center;gap:22px}
 .tel{font-weight:600;font-size:17px;white-space:nowrap}
-.btn-sm{display:inline-flex;align-items:center;height:46px;padding:0 22px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;white-space:nowrap}
+.btn-sm{display:inline-flex;align-items:center;height:46px;padding:0 22px;border-radius:12px;background:var(--lime);color:var(--ink);font-weight:700;font-weight:600;font-size:15px;white-space:nowrap}
 
 /* первый экран */
 .hero{position:relative;min-height:calc(100vh - 84px);display:flex;flex-direction:column;overflow:hidden}
@@ -44,8 +44,9 @@ h1{margin:22px 0 0;font:600 44px/1.15 Unbounded,sans-serif;letter-spacing:-.02em
 h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--lime2) 58%,var(--lime2) 92%,transparent 92%);padding:0 .06em}
 .sub{margin:24px 0 0;font-size:20px;line-height:1.5;color:var(--muted);max-width:560px}
 .cta{display:flex;align-items:center;gap:22px;margin-top:36px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:64px;padding:0 36px;border-radius:16px;background:var(--lime);color:var(--ink);font-weight:700;font-size:19px;box-shadow:0 14px 30px -12px rgb(120 150 0 / .7)}
-.btn svg{width:20px;height:20px}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:22px;height:78px;min-width:340px;padding:0 14px 0 34px;border-radius:20px;background:var(--lime);color:var(--ink);font-weight:700;font-size:22px;letter-spacing:-.01em;box-shadow:0 0 0 6px rgb(169 212 1 / .28),0 18px 36px -12px rgb(100 130 0 / .85)}
+.btn i{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--ink);color:var(--lime2)}
+.btn svg{width:22px;height:22px}
 .cta-note{font-size:15px;line-height:1.4;color:var(--muted)}
 .cta-note b{display:block;color:var(--ink);font-weight:600;font-size:16px}
 
@@ -66,7 +67,7 @@ h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--lime2) 
   .tel{display:none}
   .btn-sm{height:40px;padding:0 14px;font-size:14px;border-radius:10px}
   .hero{min-height:0}
-  .photo{position:relative;width:100%;height:320px;bottom:auto}
+  .photo{position:relative;width:100%;height:300px;bottom:auto}
   .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;
     -webkit-mask-image:linear-gradient(0deg,transparent 0,#000 34%);mask-image:linear-gradient(0deg,transparent 0,#000 34%);-webkit-mask-composite:source-over;mask-composite:add}
   .tag{padding:7px 11px;border-radius:11px;font-size:12px}
@@ -78,7 +79,8 @@ h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--lime2) 
   h1{margin-top:14px;font-size:29px}
   .sub{margin-top:14px;font-size:17px}
   .cta{flex-direction:column;align-items:stretch;gap:12px;margin-top:22px}
-  .btn{height:58px;font-size:18px}
+  .btn{height:66px;min-width:0;font-size:19px;padding:0 9px 0 24px;border-radius:16px;box-shadow:0 0 0 5px rgb(169 212 1 / .28),0 14px 28px -12px rgb(100 130 0 / .85)}
+  .btn i{width:48px;height:48px;border-radius:12px}
   .cta-note{text-align:center}
   .cta-note b{display:inline}
   .trust{grid-template-columns:1fr 1fr;margin-top:26px}
@@ -97,16 +99,16 @@ h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--lime2) 
     <a href="#podbor">Подбор</a><a href="#uslugi">Услуги</a><a href="#ipoteka">Ипотека</a><a href="#doma">Строим дома</a><a href="#o-nas">О нас</a><a href="#kontakty">Контакты</a>
   </nav>
   <div class="top-right">
-    <a class="tel" href="tel:+73454221053">8 (34542) 2-10-53</a>
+    <a class="tel" href="tel:+79028121177">8 (902) 812-11-77</a>
     <a class="btn-sm" href="#podbor">Подобрать жильё</a>
   </div>
 </header>
 
 <section class="hero">
   <div class="photo">
-    <img src="img/olga-aleksandr.jpg" alt="Ольга Петрова и юрист Александр, агентство «Вариант»">
+    <img src="img/olga-aleksandr.jpg" alt="Ольга Петрова и юрист Александр Венцель, агентство «Вариант»">
     <div class="tag tag-o"><b>Ольга Петрова</b>эксперт по&nbsp;недвижимости</div>
-    <div class="tag tag-a"><b>Александр</b>юрист, ведёт каждую сделку</div>
+    <div class="tag tag-a"><b>Александр Венцель</b>юрист, ведёт каждую сделку</div>
   </div>
 
   <div class="copy">
@@ -115,17 +117,17 @@ h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--lime2) 
     <p class="sub">Подберём дом, квартиру или участок из&nbsp;нашей базы. Ответьте на&nbsp;3&nbsp;вопроса, и&nbsp;мы пришлём подходящие варианты</p>
     <div class="cta">
       <a class="btn" href="#podbor">Подобрать жильё
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+        <i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></i>
       </a>
-      <div class="cta-note">или позвоните <b>8 (34542) 2-10-53</b></div>
+      <div class="cta-note">или позвоните <b>8 (902) 812-11-77</b></div>
     </div>
   </div>
 
   <div class="trust">
     <div><b>С 2000 года</b><span>работаем в&nbsp;Заводоуковске</span></div>
     <div><b>1000+ сделок</b><span>дома, квартиры, участки</span></div>
+    <div><b>Ипотека</b><span>партнёры Сбера, ВТБ, Россельхозбанка и&nbsp;других</span></div>
     <div><b>Свой юрист</b><span>проверяет документы и&nbsp;ведёт сделку</span></div>
-    <div><b>Ипотека</b><span>партнёры Сбербанка и&nbsp;Газпромбанка</span></div>
   </div>
 </section>
 </body>
