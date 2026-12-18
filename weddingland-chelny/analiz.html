@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Разбор для Weddingland Decor: сильные стороны, где теряются невесты, декораторы Набережных Челнов, задачи сайта и вопросы">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Сайт для Weddingland Decor: рынок и конкуренты">
+<meta property="og:description" content="Что у вас уже сильное, где теряются невесты, декораторы Челнов и что должен делать сайт">
+<meta property="og:image" content="https://mmaemi77-ctrl.github.io/weddingland-chelny/og-analiz.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#151118">
+<title>Weddingland Decor · разбор</title>
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<style>
+/* Разбор-документ в одну колонку в цветах Weddingland: тёмный вечер, сиреневый логотип WD, свет гирлянд */
+:root{
+  --bg:#151118;--bg2:#1A151D;--surface:#211A25;--surface2:#2C2331;--ink:#F6F1F5;--muted:#BBB0BF;--dim:#8B8090;--line:#342A39;
+  --lil:#EBC9E4;--lil-hi:#F8E9F5;--plum:#A267AE;--plum-d:#7E4A8C;--tint:#2B1F31;--tint-line:#5B4066;
+  --font:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:"Unbounded","Inter Tight",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16.5px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(clamp(16px,4vw,32px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,4vw,32px),env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lil);outline-offset:3px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* шапка */
+.top{position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--line)}
+.top::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/shatry.jpg) 70% 60%/cover}
+.top::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(21 17 24 / .96) 0%,rgb(21 17 24 / .82) 50%,rgb(21 17 24 / .35) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 45%)}
+.top .wrap{padding-block:clamp(34px,7vw,72px) clamp(36px,6vw,60px);display:grid;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:58px;height:58px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgb(255 255 255 / .25)}
+.brand b{font-family:var(--display);font-weight:500;font-size:18px;line-height:1.2;display:block}
+.brand small{font-size:13px;color:var(--muted)}
+.top h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,4.6vw,48px);line-height:1.12;letter-spacing:-.02em;max-width:17ch}
+.top h1 em{font-style:normal;background:linear-gradient(95deg,var(--lil-hi) 0%,var(--lil) 50%,#C996C2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top p{max-width:56ch;font-size:clamp(17px,1.8vw,19px);color:#DDD3DF}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{display:inline-flex;align-items:center;gap:8px;background:rgb(255 255 255 / .06);border:1px solid rgb(255 255 255 / .14);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;backdrop-filter:blur(4px)}
+.pills span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lil);box-shadow:0 0 10px 2px rgb(235 201 228 / .5)}
+
+/* разделы */
+section{padding-block:clamp(34px,5vw,54px);border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(22px,3vw,32px);line-height:1.18;letter-spacing:-.015em;margin:8px 0 20px}
+h3{font-size:17px;font-weight:700;line-height:1.3}
+.lead{color:var(--muted);max-width:62ch;margin:-6px 0 22px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
+.list li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--plum);margin:9px 0 0 9px}
+.list.plus li::before{content:"✓";width:24px;height:24px;border-radius:50%;background:var(--tint);color:var(--lil);font-weight:800;font-size:13px;display:grid;place-items:center;margin:2px 0 0}
+.list b{font-weight:700}
+.list span{color:#E6DDE8}
+
+.key{display:grid;counter-reset:k;background:var(--surface);border-radius:22px;border:1px solid var(--line);overflow:hidden}
+.key div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.key div:last-child{border-bottom:0}
+.key div::before{counter-increment:k;content:counter(k);font-family:var(--display);font-weight:400;font-size:26px;line-height:1.1;color:var(--lil)}
+.key b{font-weight:700}
+@media (max-width:600px){.key div{grid-template-columns:26px minmax(0,1fr);padding:16px}.key div::before{font-size:21px}}
+
+.hl{display:flex;flex-wrap:wrap;gap:16px;margin:4px 0 26px}
+.hl figure{margin:0;display:grid;justify-items:center;gap:6px;width:92px}
+.hl img{width:84px;height:84px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--tint-line)}
+.hl figcaption{font-size:13px;color:var(--muted);text-align:center;line-height:1.3}
+
+.gal{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:auto auto;gap:10px;margin-top:24px}
+.gal figure{margin:0;position:relative;border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.gal figure:first-child{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.gal figure:first-child img{aspect-ratio:auto}
+.gal figcaption{position:absolute;left:8px;right:8px;bottom:8px;font-size:12.5px;line-height:1.35;color:var(--ink);background:rgb(21 17 24 / .74);backdrop-filter:blur(6px);border-radius:10px;padding:6px 9px}
+.cap{font-size:13.5px;color:var(--dim);margin-top:10px}
+@media (max-width:640px){.gal{grid-template-columns:1fr 1fr}.gal figure:first-child{grid-column:span 2;grid-row:auto}.gal figure:first-child img{aspect-ratio:4/3.6;object-position:50% 30%}}
+
+.quote{margin-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.quote img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.quote p{font-size:15px;color:#E6DDE8}
+.quote small{display:block;color:var(--dim);font-size:13px;margin-top:4px}
+
+.aud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:680px){.aud{grid-template-columns:1fr}}
+.aud>div{display:grid;gap:8px;align-content:start}
+.aud h3{margin-bottom:4px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 14px;font-weight:500;font-size:15px}
+.season{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:26px}
+.season div{padding:14px 14px 0 0;display:grid;gap:4px;align-content:start}
+.season b{font-family:var(--display);font-weight:500;font-size:16px}
+.season span{font-size:14px;color:var(--muted)}
+@media (max-width:600px){.season{grid-template-columns:1fr;gap:10px}}
+
+.comp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:680px){.comp{grid-template-columns:1fr}}
+.cc{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;gap:8px;align-content:start;min-width:0}
+.cc .where{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cc a{font-size:14px;font-weight:600;color:var(--lil);text-underline-offset:3px;word-break:break-all}
+.cc p{font-size:15px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tags span{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
+.small{font-size:13.5px;color:var(--dim);margin-top:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+@media (max-width:680px){.two{grid-template-columns:1fr}}
+.box{border-radius:20px;padding:20px;display:grid;gap:12px;align-content:start}
+.box.norm{background:var(--surface);border:1px solid var(--line)}
+.box.gap{background:var(--tint);border:1px solid var(--tint-line)}
+.box h3{font-family:var(--display);font-weight:500;font-size:16.5px}
+.box ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+
+.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+@media (max-width:680px){.tasks{grid-template-columns:1fr}}
+.tasks div{border-top:2px solid var(--plum);padding-top:12px;display:grid;gap:4px}
+.tasks p{font-size:15px;color:var(--muted)}
+
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:680px){.ba{grid-template-columns:1fr}}
+.chat{background:#120E14;border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:8px;align-content:start}
+.chat .lbl{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.b{max-width:88%;padding:8px 12px;border-radius:14px;font-size:14.5px;line-height:1.45;white-space:pre-line}
+.b.in{justify-self:start;background:var(--surface2);border-bottom-left-radius:4px}
+.b.out{justify-self:end;background:#3B2843;border-bottom-right-radius:4px}
+.b.req{justify-self:stretch;max-width:none;background:var(--tint);border:1px solid var(--tint-line);border-bottom-left-radius:4px;display:grid;gap:4px}
+.b.req b{display:block;font-size:12.5px;color:var(--lil)}
+.chat .foot{font-size:13px;color:var(--muted);margin-top:6px}
+
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:680px){.ideas{grid-template-columns:1fr}}
+.ideas div{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:4px;align-content:start}
+.ideas p{font-size:15px;color:var(--muted)}
+
+.qlist{margin:0;padding-left:24px;display:grid;gap:10px}
+.qlist li{padding-left:4px;color:#E6DDE8}
+.qlist li::marker{font-weight:800;color:var(--lil)}
+
+footer{background:#0F0C11;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-block:22px;font-size:13.5px;color:var(--muted)}
+footer b{font-weight:800;letter-spacing:.06em;color:var(--ink)}
+.sign{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rnd{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);color:var(--ink)}
+.rnd:hover{background:var(--ink);color:var(--bg)}
+.rnd svg{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <div class="brand"><img src="img/logo.png" alt="" width="58" height="58"><span><b>Weddingland Decor</b><small>свадебный декор в&nbsp;Челнах и&nbsp;по&nbsp;всему Татарстану</small></span></div>
+    <div class="eyebrow">Разбор для Weddingland · 18&nbsp;декабря 2026</div>
+    <h1>Сайт для Weddingland: рынок и&nbsp;<em>конкуренты</em></h1>
+    <p>Посмотрела ваш профиль и&nbsp;декораторов, которые работают в&nbsp;Челнах. Ниже: что у&nbsp;вас уже сильное, где теряются невесты и&nbsp;что должен делать сайт.</p>
+    <div class="pills"><span>Челны и&nbsp;весь Татарстан</span><span>Слобода, Пихта, Бригантина</span><span>Команда из&nbsp;четырёх</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <div class="eyebrow">Коротко</div>
+    <h2>Главное в&nbsp;пяти пунктах</h2>
+    <div class="key">
+      <div><p><b>Площадки вместо общего портфолио.</b> В&nbsp;хайлайтс у&nbsp;вас «Слобода&nbsp;26», «Пихта&nbsp;25», «Бригантина»: невеста видит свой зал в&nbsp;вашем декоре. У&nbsp;декораторов Челнов в&nbsp;каталогах я такого не&nbsp;встретила, там работы без привязки к&nbsp;площадке.</p></div>
+      <div><p><b>Вас советуют.</b> Вы сами написали, что невесты чаще приходят по&nbsp;рекомендации. Такой невесте нужно за&nbsp;пару минут убедиться: посмотреть свою площадку, цену и&nbsp;команду. Сейчас для этого надо листать хайлайтс и&nbsp;писать в&nbsp;чат.</p></div>
+      <div><p>В&nbsp;шапке «Актуальный прайс&nbsp;👇», а&nbsp;по&nbsp;ссылкам портфолио в&nbsp;Telegram, WhatsApp и&nbsp;чат. Прайса там нет, поэтому первым сообщением приходит «сколько стоит». В&nbsp;декабре вы заняты новогодними проектами и&nbsp;отвечаете поздно, а&nbsp;невеста в&nbsp;это время пишет следующему декоратору.</p></div>
+      <div><p>Соседи продают через каталоги. На&nbsp;Gorko 36&nbsp;декораторов Челнов, на&nbsp;Яндекс Услугах 57&nbsp;исполнителей по&nbsp;украшению зала. Цены там «от&nbsp;5&nbsp;000&nbsp;₽» или «от&nbsp;10&nbsp;000&nbsp;₽», без площадки и&nbsp;числа гостей. Своего сайта с&nbsp;декором по&nbsp;площадкам я в&nbsp;выдаче не&nbsp;нашла.</p></div>
+      <div><p>Одна страница закрывает всё это: площадки, прайс под число гостей, команда и&nbsp;заявка, которая приходит с&nbsp;площадкой, датой и&nbsp;гостями. Сайт делается примерно за&nbsp;8&nbsp;рабочих дней, то&nbsp;есть будет готов до&nbsp;весны, пока невесты выбирают декор на&nbsp;лето 2027.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Ваши сильные стороны</div>
+    <h2>Что у&nbsp;вас уже сильное</h2>
+    <div class="hl">
+      <figure><img src="img/hl-sloboda26.jpg" alt=""><figcaption>Слобода&nbsp;26</figcaption></figure>
+      <figure><img src="img/hl-pihta25.jpg" alt=""><figcaption>Пихта&nbsp;25&nbsp;🌿</figcaption></figure>
+      <figure><img src="img/hl-sloboda.jpg" alt=""><figcaption>Слобода</figcaption></figure>
+      <figure><img src="img/hl-pihta.jpg" alt=""><figcaption>Пихта</figcaption></figure>
+    </div>
+    <ul class="list plus">
+      <li><span><b>Хайлайтс по&nbsp;площадкам.</b> Двери с&nbsp;дорожкой из&nbsp;лепестков на&nbsp;причале, свечи и&nbsp;синие гиацинты на&nbsp;столе, торт в&nbsp;арке из&nbsp;белых цветов. Невеста, у&nbsp;которой банкет в&nbsp;«Пихте», сразу видит, как это будет у&nbsp;неё.</span></li>
+      <li><span><b>Площадки, которые любят.</b> У&nbsp;базы «Пихта» на&nbsp;Яндекс Картах 5,0 по&nbsp;478&nbsp;оценкам. Когда ваш декор привязан к&nbsp;такой площадке, её репутация работает и&nbsp;на&nbsp;вас.</span></li>
+      <li><span><b>Выездные свадьбы у&nbsp;воды.</b> Шатры на&nbsp;причале, гирлянды отражаются в&nbsp;реке, выездная регистрация на&nbsp;берегу. Такие кадры сами просятся на&nbsp;первый экран.</span></li>
+      <li><span><b>Команда в&nbsp;лицо.</b> В&nbsp;закрепе четыре декоратора в&nbsp;фиолетовых футболках WD на&nbsp;причале. Невеста понимает, что свадьбу делают люди, а&nbsp;не&nbsp;склад декора.</span></li>
+      <li><span><b>Эмоции, а&nbsp;не&nbsp;только столы.</b> Чёрно-белый кадр: папа ведёт невесту по&nbsp;белой дорожке, жених у&nbsp;арки закрыл лицо рукой. Ради такого момента и&nbsp;заказывают декор.</span></li>
+      <li><span><b>483&nbsp;публикации и&nbsp;2&nbsp;305&nbsp;подписчиков.</b> Портфолио на&nbsp;несколько сезонов уже собрано, на&nbsp;сайт его нужно только разложить по&nbsp;площадкам.</span></li>
+    </ul>
+    <div class="gal">
+      <figure><img src="img/otec.jpg" alt="Папа ведёт невесту к жениху у арки с белым сердцем"><figcaption>Выход с&nbsp;папой у&nbsp;арки-сердца</figcaption></figure>
+      <figure><img src="img/banket.jpg" alt="Банкетный стол с оранжевыми и розовыми цветами под гирляндами"><figcaption>Банкет в&nbsp;цветах под гирляндами</figcaption></figure>
+      <figure><img src="img/yabloki.jpg" alt="Стол со свечами, жёлтыми цветами и зелёными яблоками"><figcaption>Свечи, жёлтые цветы, зелёные яблоки</figcaption></figure>
+      <figure><img src="img/komanda.jpg" alt="Четыре декоратора в футболках WD на причале"><figcaption>Команда WD на&nbsp;причале</figcaption></figure>
+      <figure><img src="img/shatry.jpg" alt="Шатры с гирляндами на причале вечером" style="object-position:58% 60%"><figcaption>Шатры над водой вечером</figcaption></figure>
+    </div>
+    <div class="quote"><img src="img/banket.jpg" alt=""><p>«Когда выбрали не&nbsp;просто банкет, а&nbsp;воспоминание&nbsp;❤️»<small>Подпись к&nbsp;закреплённому посту в&nbsp;@weddinglanddecor</small></p></div>
+    <p class="cap">Фото из&nbsp;вашего Instagram @weddinglanddecor</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Где теряются невесты</div>
+    <h2>Что сейчас мешает</h2>
+    <ul class="list">
+      <li><span>«Актуальный прайс&nbsp;👇» ведёт в&nbsp;портфолио, WhatsApp и&nbsp;чат. Невеста ищет цену, не&nbsp;находит и&nbsp;пишет «сколько стоит». Вы сами первым сообщением спросили у&nbsp;меня цену, невесты делают так&nbsp;же.</span></li>
+      <li><span>Сарафан приводит невесту в&nbsp;профиль с&nbsp;483&nbsp;публикациями. Подруга пишет «вот наш декоратор», а&nbsp;дальше невеста сама ищет свою площадку среди постов.</span></li>
+      <li><span>Хайлайтс смотрят по&nbsp;одной истории. Сравнить «Слободу» и&nbsp;«Пихту» рядом или показать жениху, как оформляли его площадку, неудобно.</span></li>
+      <li><span>В&nbsp;сезон и&nbsp;в&nbsp;декабре на&nbsp;переписку нет времени, ответ уходит ночью. Невеста, которая ждёт цену до&nbsp;утра, успевает написать ещё двум декораторам.</span></li>
+      <li><span>В&nbsp;каталогах соседи видны с&nbsp;ценой «от» и&nbsp;кнопкой заявки. Ссылки, которую можно поставить рядом, с&nbsp;вашими площадками и&nbsp;прайсом, пока нет.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="eyebrow">Невесты</div>
+    <h2>Что спрашивают до&nbsp;заявки</h2>
+    <p class="lead">Две группы вопросов. Сайт отвечает на&nbsp;обе, пока невеста ещё не&nbsp;написала вам.</p>
+    <div class="aud">
+      <div><h3>Цена и&nbsp;даты</h3>
+        <div class="q">Сколько стоит декор на&nbsp;60&nbsp;гостей в&nbsp;«Пихте»?</div>
+        <div class="q">Что входит: церемония, банкет, стол молодых?</div>
+        <div class="q">Свободна суббота 10&nbsp;июля?</div>
+        <div class="q">Какая предоплата, чтобы закрепить дату?</div>
+      </div>
+      <div><h3>Стиль и&nbsp;площадка</h3>
+        <div class="q">Покажете, как оформляли «Слободу»?</div>
+        <div class="q">Можно в&nbsp;наших цветах, светлое с&nbsp;зеленью?</div>
+        <div class="q">Делаете выездную регистрацию у&nbsp;воды?</div>
+        <div class="q">Выезжаете в&nbsp;Елабугу или Нижнекамск?</div>
+      </div>
+    </div>
+    <div class="season">
+      <div><b>Зима и&nbsp;весна</b><span>невесты выбирают декоратора на&nbsp;лето, сравнивают цены и&nbsp;площадки</span></div>
+      <div><b>Лето и&nbsp;сентябрь</b><span>сезон свадеб: выездные регистрации, шатры, банкеты на&nbsp;базах</span></div>
+      <div><b>Ноябрь и&nbsp;декабрь</b><span>новогодние проекты, на&nbsp;переписку с&nbsp;невестами почти нет времени</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Рынок</div>
+    <h2>Кто ещё оформляет свадьбы в&nbsp;Челнах</h2>
+    <div class="comp">
+      <div class="cc">
+        <span class="where">Набережные Челны · ул. Академика Рубаненко,&nbsp;10</span>
+        <h3>Студия дизайна торжеств «Феличита»</h3>
+        <a href="https://nabchel.gorko.ru/%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%82%D0%B5%D0%BB%D0%B8/86679/" target="_blank" rel="noopener">nabchel.gorko.ru</a>
+        <p>Оформляет тканями, живыми и&nbsp;искусственными цветами. Композиции на&nbsp;столы гостей от&nbsp;3&nbsp;000 до&nbsp;45&nbsp;000&nbsp;₽ за&nbsp;штуку.</p>
+        <div class="tags"><span>Ткани и&nbsp;цветы</span><span>Цена за&nbsp;композицию</span><span>Карточка на&nbsp;Gorko</span></div>
+      </div>
+      <div class="cc">
+        <span class="where">Набережные Челны</span>
+        <h3>Green Wedding, студия декора</h3>
+        <a href="https://nabchel.gorko.ru/%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%82%D0%B5%D0%BB%D0%B8/" target="_blank" rel="noopener">nabchel.gorko.ru</a>
+        <p>Украшение зала от&nbsp;5&nbsp;000 до&nbsp;50&nbsp;000&nbsp;₽. Сколько выйдет на&nbsp;конкретную площадку и&nbsp;число гостей, по&nbsp;карточке не&nbsp;понять.</p>
+        <div class="tags"><span>Вилка 5–50&nbsp;тыс.</span><span>Заявка через каталог</span></div>
+      </div>
+      <div class="cc">
+        <span class="where">Набережные Челны</span>
+        <h3>Marmelad, студия декора</h3>
+        <a href="https://nabchel.gorko.ru/%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%82%D0%B5%D0%BB%D0%B8/" target="_blank" rel="noopener">nabchel.gorko.ru</a>
+        <p>Украшение зала от&nbsp;6&nbsp;000&nbsp;₽, портфолио и&nbsp;заявка внутри каталога рядом с&nbsp;тремя десятками других декораторов.</p>
+        <div class="tags"><span>Цена «от»</span><span>Каталог Gorko</span></div>
+      </div>
+      <div class="cc">
+        <span class="where">Набережные Челны · страница ВКонтакте</span>
+        <h3>Adele, студия декора</h3>
+        <a href="https://club134260178.orgs.biz/" target="_blank" rel="noopener">club134260178.orgs.biz</a>
+        <p>Стол молодых, украшение зала, выездные регистрации, фотозоны, полиграфия и&nbsp;цветы. Работает по&nbsp;готовым вариантам и&nbsp;по&nbsp;своему проекту под пару.</p>
+        <div class="tags"><span>Готовые варианты</span><span>Полиграфия</span><span>Только ВКонтакте</span></div>
+      </div>
+      <div class="cc">
+        <span class="where">Набережные Челны · страница ВКонтакте</span>
+        <h3>«Страна Чудес»</h3>
+        <a href="https://stranachydesvadba.orgs.biz/" target="_blank" rel="noopener">stranachydesvadba.orgs.biz</a>
+        <p>Подбирает и&nbsp;сама изготавливает декор и&nbsp;флористику, работает в&nbsp;банкетных залах и&nbsp;на&nbsp;выездных регистрациях.</p>
+        <div class="tags"><span>Своё производство</span><span>Выездные регистрации</span></div>
+      </div>
+      <div class="cc">
+        <span class="where">Набережные Челны · каталог</span>
+        <h3>Яндекс Услуги: украшение зала</h3>
+        <a href="https://uslugi.yandex.ru/236-naberezhnye-chelny/category?text=%D1%83%D0%BA%D1%80%D0%B0%D1%88%D0%B5%D0%BD%D0%B8%D0%B5+%D0%B7%D0%B0%D0%BB%D0%B0+%D0%BD%D0%B0+%D1%81%D0%B2%D0%B0%D0%B4%D1%8C%D0%B1%D1%83" target="_blank" rel="noopener">uslugi.yandex.ru</a>
+        <p>57&nbsp;исполнителей по&nbsp;запросу «украшение зала на&nbsp;свадьбу». Цены от&nbsp;10&nbsp;000&nbsp;₽ за&nbsp;декор банкетного зала, зоны молодожёнов и&nbsp;фотозоны. Невеста видит рейтинг и&nbsp;отзывы рядом с&nbsp;ценой.</p>
+        <div class="tags"><span>Отзывы и&nbsp;рейтинг</span><span>Цена «от»</span><span>57&nbsp;исполнителей</span></div>
+      </div>
+    </div>
+    <p class="small">Описания собраны по&nbsp;открытым карточкам и&nbsp;поисковой выдаче на&nbsp;18&nbsp;декабря 2026. Цены и&nbsp;условия у&nbsp;студий могли измениться.</p>
+    <div class="two">
+      <div class="box norm"><h3>Что стало нормой</h3><ul><li>Цена «от» на&nbsp;украшение зала прямо в&nbsp;карточке</li><li>Список услуг: зал, стол молодых, фотозона, выездная регистрация</li><li>Фото работ и&nbsp;отзывы рядом с&nbsp;ценой</li><li>Заявка в&nbsp;один клик через каталог</li></ul></div>
+      <div class="box gap"><h3>Чего я у&nbsp;них не&nbsp;встретила</h3><ul><li>Своего сайта: в&nbsp;выдаче только каталоги и&nbsp;страницы ВКонтакте</li><li>Декора, разложенного по&nbsp;площадкам Челнов</li><li>Цены под число гостей и&nbsp;сезон</li><li>Команды декораторов в&nbsp;лицо</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Задачи</div>
+    <h2>Что должен делать ваш сайт</h2>
+    <div class="tasks">
+      <div><h3>Показывать площадки</h3><p>«Слобода», «Пихта», «Бригантина» и&nbsp;другие: как вы их уже оформляли, по&nbsp;свадьбе на&nbsp;каждую.</p></div>
+      <div><h3>Называть цену до&nbsp;переписки</h3><p>Пакеты на&nbsp;40, 60 и&nbsp;100&nbsp;гостей. Невеста пишет вам, уже зная примерную сумму.</p></div>
+      <div><h3>Принимать заявку с&nbsp;цифрами</h3><p>Площадка, дата, гости и&nbsp;пакет в&nbsp;одном сообщении. Заявка приходит ВКонтакте, в&nbsp;Max или на&nbsp;почту.</p></div>
+      <div><h3>Знакомить с&nbsp;командой</h3><p>Четыре декоратора, кто за&nbsp;что отвечает и&nbsp;кто на&nbsp;связи в&nbsp;день свадьбы.</p></div>
+      <div><h3>Работать, пока вы заняты</h3><p>В&nbsp;декабре и&nbsp;в&nbsp;разгар сезона сайт отвечает на&nbsp;«сколько стоит» сам, ночью и&nbsp;в&nbsp;выходные.</p></div>
+      <div><h3>Быть ссылкой для сарафана</h3><p>Подруга пересылает одну ссылку, а&nbsp;не&nbsp;профиль. Её&nbsp;же можно дать площадкам, которые вас советуют.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Пример</div>
+    <h2>Было и&nbsp;стало</h2>
+    <p class="lead">Так обычно выглядит путь от&nbsp;первого вопроса до&nbsp;цены, и&nbsp;так он выглядит с&nbsp;сайтом. Имена и&nbsp;даты условные.</p>
+    <div class="ba">
+      <div class="chat">
+        <span class="lbl">Сейчас</span>
+        <div class="b in">Здравствуйте! Сколько стоит декор? Нам вас посоветовала подруга</div>
+        <div class="b out">Здравствуйте! Подскажите площадку, дату и&nbsp;сколько гостей</div>
+        <div class="b in">Пихта, 10&nbsp;июля, человек 60. Хотим светлое с&nbsp;зеленью. А&nbsp;примерно сколько?</div>
+        <p class="foot">Три сообщения, а&nbsp;до&nbsp;цены ещё не&nbsp;дошли. В&nbsp;декабре ответ приходит ночью, и&nbsp;невеста уже пишет другим.</p>
+      </div>
+      <div class="chat">
+        <span class="lbl">С&nbsp;сайтом</span>
+        <div class="b req"><b>Заявка с&nbsp;сайта Weddingland</b>• Площадка: Пихта
+• Суббота, 10&nbsp;июля 2027
+• Гостей: 60
+• Пакет: церемония и&nbsp;банкет
+• Цвета: светлое с&nbsp;зеленью
+• Анна, +7&nbsp;9…</div>
+        <p class="foot">Одно сообщение ВКонтакте, в&nbsp;Max или на&nbsp;почту. Цену невеста уже видела, вам остаётся подтвердить дату.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Идеи</div>
+    <h2>Что можно предложить невестам</h2>
+    <p class="lead">Это варианты на&nbsp;обсуждение, берите то, что подходит.</p>
+    <div class="ideas">
+      <div><h3>Ранняя бронь на&nbsp;лето 2027</h3><p>Кто закрепляет дату до&nbsp;весны, получает цену этого сезона. Субботы июля расходятся первыми, а&nbsp;вы раньше видите загрузку.</p></div>
+      <div><h3>Ссылка для площадок</h3><p>Невесты приходят по&nbsp;рекомендации. Можно попросить «Пихту» и&nbsp;«Слободу» давать парам ссылку на&nbsp;ваш раздел со&nbsp;своей площадкой.</p></div>
+      <div><h3>Новогодние проекты на&nbsp;сайте</h3><p>Декабрь у&nbsp;вас уже занят новогодним оформлением. Отдельный блок приведёт кафе, офисы и&nbsp;частные дома, когда свадеб нет.</p></div>
+      <div><h3>Отзывы с&nbsp;фото площадки</h3><p>Слова невесты из&nbsp;переписки и&nbsp;кадр её зала. Следующая пара с&nbsp;той&nbsp;же площадкой узнаёт себя.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Вопросы</div>
+    <h2>Что нужно уточнить</h2>
+    <ol class="qlist">
+      <li>На&nbsp;каких площадках вы работаете чаще всего, кроме «Слободы», «Пихты» и&nbsp;«Бригантины»? Какие поставить на&nbsp;сайт первыми?</li>
+      <li>Как считаете цену: пакетами, за&nbsp;гостя или под каждую свадьбу? Есть&nbsp;ли минимальная сумма?</li>
+      <li>Что входит в&nbsp;декор: церемония, банкет, стол молодых, welcome-зона, фотозона, монтаж и&nbsp;демонтаж?</li>
+      <li>Сколько свадеб берёте в&nbsp;один день и&nbsp;сколько за&nbsp;сезон? Какая предоплата закрепляет дату?</li>
+      <li>В&nbsp;какие города Татарстана выезжаете и&nbsp;есть&nbsp;ли доплата за&nbsp;выезд?</li>
+      <li>В&nbsp;поиске видна ваша карточка на&nbsp;Gorko с&nbsp;украшением зала от&nbsp;5&nbsp;000&nbsp;₽. Она ещё актуальна?</li>
+      <li>Куда удобнее получать заявки с&nbsp;сайта: ВКонтакте, в&nbsp;Max или на&nbsp;почту?</li>
+      <li>Как зовут четырёх декораторов и&nbsp;кто за&nbsp;что отвечает? Это для блока «Команда».</li>
+      <li>Название ИП для&nbsp;политики конфиденциальности.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Подготовила Анастасия Абдуллаева</span>
+    <span class="sign"><span><b>FOR.MI</b> designed &amp; developed by ABN</span><a class="rnd" href="https://t.me/abanev_dev" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 4.3 2.9 11.5c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.5c.2.6.4.8.9.8s.6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L22.8 5.8c.3-1.3-.4-1.9-1.4-1.5zM8.6 14.1l9.6-6c.5-.3.9-.1.5.2l-7.8 7.1-.3 3.3-2-4.6z"/></svg></a></span>
+  </div>
+</footer>
+
+</body>
+</html>
