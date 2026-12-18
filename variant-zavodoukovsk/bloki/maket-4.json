@@ -1,0 +1,41 @@
+{
+ "page": "sait/index.html",
+ "bg": "#1C1E24",
+ "ink": "#F2F3F6",
+ "label": "#C4E43C",
+ "accent": "#A9D401",
+ "accentText": "#C4E43C",
+ "photo": "",
+ "logo": "img/avatar.jpg",
+ "fontsUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@600;700&display=swap",
+ "titleFont": "Unbounded,sans-serif",
+ "titleWeight": 600,
+ "titleSize": 23,
+ "titleTracking": "-.02em",
+ "emStyle": "normal",
+ "uiFont": "\"Inter Tight\",sans-serif",
+ "backdrop": "radial-gradient(55% 40% at 85% 60%,rgb(169 212 1 / .22),transparent 70%),radial-gradient(50% 35% at 10% 75%,rgb(150 155 190 / .28),transparent 70%),#1C1E24",
+ "lapWidth": 438,
+ "lapTop": 162,
+ "phoneWidth": 148,
+ "phoneTop": 270,
+ "chipInk": "#22242B",
+ "lapLeft": 18,
+ "phoneRight": 18,
+ "eyebrow": "Агентство «Вариант» · блок 4",
+ "title": "Ипотека и&nbsp;сопровождение <em>на&nbsp;матовом стекле</em>",
+ "chips": [
+  "6 услуг без перегруза",
+  "Сбер, ВТБ, Россельхозбанк",
+  "Юрист Александр"
+ ],
+ "laptop": {
+  "scrollTo": "#ipoteka",
+  "offset": 300
+ },
+ "phone": {
+  "scrollTo": "#ipoteka",
+  "offset": 0
+ },
+ "out": "bloki/blok-4.png"
+}

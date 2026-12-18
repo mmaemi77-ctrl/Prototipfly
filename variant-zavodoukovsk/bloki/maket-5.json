@@ -1,0 +1,41 @@
+{
+ "page": "sait/index.html",
+ "bg": "#1C1E24",
+ "ink": "#F2F3F6",
+ "label": "#C4E43C",
+ "accent": "#A9D401",
+ "accentText": "#C4E43C",
+ "photo": "",
+ "logo": "img/avatar.jpg",
+ "fontsUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@600;700&display=swap",
+ "titleFont": "Unbounded,sans-serif",
+ "titleWeight": 600,
+ "titleSize": 23,
+ "titleTracking": "-.02em",
+ "emStyle": "normal",
+ "uiFont": "\"Inter Tight\",sans-serif",
+ "backdrop": "radial-gradient(55% 40% at 85% 60%,rgb(169 212 1 / .22),transparent 70%),radial-gradient(50% 35% at 10% 75%,rgb(150 155 190 / .28),transparent 70%),#1C1E24",
+ "lapWidth": 438,
+ "lapTop": 162,
+ "phoneWidth": 148,
+ "phoneTop": 270,
+ "chipInk": "#22242B",
+ "lapLeft": 18,
+ "phoneRight": 18,
+ "eyebrow": "Агентство «Вариант» · блок 5",
+ "title": "История и&nbsp;команда: <em>с&nbsp;2000 года в&nbsp;Заводоуковске</em>",
+ "chips": [
+  "Слова Ольги",
+  "Лицензия и сертификат ВТБ",
+  "Отзыв про Александра"
+ ],
+ "laptop": {
+  "scrollTo": "#o-nas",
+  "offset": 60
+ },
+ "phone": {
+  "scrollTo": "#o-nas",
+  "offset": 560
+ },
+ "out": "bloki/blok-5.png"
+}
