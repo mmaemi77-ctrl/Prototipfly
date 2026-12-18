@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /send.php
+Disallow: /pochta-test.php
+Disallow: /mailer.php
+Disallow: /data/
+Allow: /
+
+Sitemap: https://variant-zvd.pro/sitemap.xml

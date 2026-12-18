@@ -1,0 +1,5 @@
+config.php
+data/leads.csv
+data/ip_*
+data/*.txt
+data/*.lock

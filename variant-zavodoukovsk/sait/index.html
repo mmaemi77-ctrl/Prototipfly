@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>Агентство недвижимости «Вариант», Заводоуковск</title>
+<meta name="description" content="Агентство недвижимости «Вариант» в Заводоуковске с 2000 года. Подбор квартир, домов и участков, продажа, ипотека, свой юрист, строительство домов под ключ.">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Агентство недвижимости «Вариант», Заводоуковск">
+<meta property="og:description" content="Знаем город, понимаем людей! Подберём дом, квартиру или участок из нашей базы.">
+<meta property="og:image" content="https://variant-zvd.pro/img/olga-aleksandr.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://variant-zvd.pro/">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Сайт агентства «Вариант». Стиль первого экрана, согласованного Ольгой 17.12 (вариант 2) */
+:root{
+  --bg:#CDD0D9; --bg2:#D8DAE1; --ink:#22242B; --muted:#4D505B;
+  --lime:#A9D401; --lime2:#C4E43C;
+  --pill:linear-gradient(180deg,#E6F86E 0%,#BFE21A 55%,#A9D401 100%);
+  --glass:rgb(255 255 255 / .62);
+  --pad:88px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+button,input,textarea{font:inherit;color:inherit}
+section[id]{scroll-margin-top:12px}
+
+/* шапка */
+.top{position:relative;z-index:5;display:flex;align-items:center;gap:28px;height:88px;padding:0 var(--pad)}
+.logo img{display:block;height:46px;width:auto}
+.nav{display:flex;gap:2px;margin-left:8px;padding:5px;border-radius:999px;background:rgb(255 255 255 / .5);border:1px solid rgb(255 255 255 / .75);backdrop-filter:blur(10px);font-weight:500;font-size:15px;color:var(--muted)}
+.nav a{padding:9px 16px;border-radius:999px;transition:background .2s,color .2s}
+.nav a:first-child{background:var(--ink);color:#fff}
+.nav a:not(:first-child):hover{background:rgb(255 255 255 / .8);color:var(--ink)}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:20px}
+.tel{font-weight:600;font-size:17px;white-space:nowrap}
+.btn-sm{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;background:var(--pill);color:var(--ink);white-space:nowrap;font-size:16px;font-weight:700;box-shadow:inset 0 1px 0 rgb(255 255 255 / .7),0 8px 20px -8px rgb(130 170 0 / .8)}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid rgb(255 255 255 / .8);background:rgb(255 255 255 / .55);place-items:center;cursor:pointer}
+.burger i,.burger i::before,.burger i::after{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);content:"";position:relative}
+.burger i::before{position:absolute;top:-6px}.burger i::after{position:absolute;top:6px}
+.menu{display:none}
+
+/* первый экран */
+.hero{position:relative;min-height:calc(100vh - 88px);display:flex;flex-direction:column;overflow:hidden}
+.photo{position:absolute;right:0;bottom:0;width:61%;top:0;z-index:0}
+.photo img{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(0deg,transparent 0,#000 18%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(0deg,transparent 0,#000 18%);mask-composite:intersect}
+
+/* стеклянные плашки */
+.glass{background:var(--glass);border:1px solid rgb(255 255 255 / .85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 34px -16px rgb(34 36 43 / .45)}
+.ico{display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--lime2);flex:none}
+.tag{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 18px 12px;border-radius:18px;font-size:13.5px;line-height:1.3;color:var(--muted)}
+.tag .ico{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:32px;height:32px;box-shadow:0 0 0 4px rgb(255 255 255 / .6)}
+.tag .ico svg{width:16px;height:16px}
+.tag b{font-weight:600;font-size:15px;color:var(--ink)}
+.tag-o{left:2%;top:15%}
+.tag-a{right:3%;top:21%}
+
+.copy{position:relative;z-index:1;margin:auto 0;padding:0 var(--pad) 36px;max-width:720px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--lime)}
+h1{margin:18px 0 0;font-family:Oswald,sans-serif;font-size:66px;line-height:1.04;letter-spacing:.005em;text-transform:uppercase}
+h1 b,h2 b{display:block;font-weight:700}
+h1 span,h2 span{display:block;font-weight:300}
+.sub{margin:22px 0 0;font-size:20px;line-height:1.5;color:var(--muted);max-width:540px}
+.cta{display:flex;align-items:center;gap:22px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;height:76px;min-width:370px;padding:0 11px 0 38px;border:0;border-radius:999px;background:var(--pill);color:var(--ink);font-weight:700;font-size:26px;letter-spacing:-.015em;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .8),inset 0 -2px 0 rgb(120 160 0 / .25),0 0 44px rgb(200 236 40 / .55),0 18px 34px -14px rgb(110 145 0 / .9)}
+.btn .ico{width:54px;height:54px}
+.btn svg{width:22px;height:22px}
+.cta-note{font-size:15px;line-height:1.4;color:var(--muted)}
+.cta-note b{display:block;color:var(--ink);font-weight:600;font-size:16px}
+
+/* аргументы доверия плашками */
+.trust{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 var(--pad) 28px}
+.trust div{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px}
+.trust .ico{width:50px;height:50px;background:var(--pill);color:var(--ink);box-shadow:inset 0 1px 0 rgb(255 255 255 / .7)}
+.trust .ico svg{width:28px;height:28px}
+.trust b{display:block;font:600 23px/1.1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.trust p{margin:0}
+.trust p span{display:block;margin-top:3px;font-size:13.5px;line-height:1.3;color:var(--muted)}
+
+/* общие для блоков */
+.sec{padding:110px var(--pad)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:44px}
+h2{margin:14px 0 0;font-family:Oswald,sans-serif;font-size:54px;line-height:1.05;letter-spacing:.005em;text-transform:uppercase}
+.lead{margin:18px 0 0;font-size:19px;line-height:1.55;color:var(--muted);max-width:560px}
+.sec-head .lead{margin:0;max-width:440px}
+.btn.mid{height:64px;min-width:0;font-size:21px;padding:0 9px 0 30px;gap:20px}
+.btn.mid .ico{width:46px;height:46px}
+.btn.mid svg{width:19px;height:19px}
+
+/* 02 подбор */
+.podbor{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.checks{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px}
+.checks li{display:flex;gap:14px;align-items:flex-start;font-size:17px;line-height:1.45}
+.checks li::before{content:"";flex:none;width:26px;height:26px;margin-top:-1px;border-radius:50%;background:var(--pill) center/14px no-repeat;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2322242B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.5l4 4 8-9'/%3E%3C/svg%3E"),var(--pill);box-shadow:inset 0 1px 0 rgb(255 255 255 / .7)}
+.who{display:flex;align-items:center;gap:16px;margin-top:34px;padding:14px 22px 14px 14px;border-radius:999px;width:max-content;max-width:100%}
+.who img{width:58px;height:58px;border-radius:50%;object-fit:cover;flex:none}
+.who p{margin:0;font-size:14.5px;line-height:1.35;color:var(--muted)}
+.who b{display:block;font-size:16px;color:var(--ink)}
+
+.quiz{position:relative;padding:34px;border-radius:32px;min-height:500px;display:flex;flex-direction:column}
+.q-top{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;font-weight:600;color:var(--muted)}
+.q-prog{display:flex;gap:6px;flex:1;max-width:260px}
+.q-prog i{flex:1;height:6px;border-radius:6px;background:rgb(34 36 43 / .12)}
+.q-prog i.on{background:var(--lime)}
+.q-back{border:0;background:none;padding:6px 0;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer}
+.q-back[hidden]{display:block;visibility:hidden}
+.q-body{flex:1;display:flex;flex-direction:column;justify-content:center;margin:22px 0}
+.q-foot{padding-top:18px;border-top:1px solid rgb(34 36 43 / .1);font-size:15px;color:var(--muted)}
+.q-foot a{font-weight:700;color:var(--ink)}
+.q-h{margin:0 0 22px;font:600 34px/1.1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.005em}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{display:flex;align-items:center;gap:16px;min-height:88px;padding:14px 20px 14px 16px;border:1px solid rgb(255 255 255 / .9);border-radius:22px;background:rgb(255 255 255 / .7);text-align:left;font-weight:600;font-size:19px;line-height:1.25;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
+.opt:hover{background:#fff;transform:translateY(-2px);box-shadow:0 12px 24px -16px rgb(34 36 43 / .5)}
+.opt .ico{width:52px;height:52px}
+.opt .ico svg{width:24px;height:24px}
+.opt small{display:block;margin-top:2px;font-weight:400;font-size:14px;color:var(--muted)}
+.opt.wide{grid-column:1/-1;min-height:68px}
+
+.fields{display:grid;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.inp{display:grid;gap:7px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.inp input,.inp textarea{width:100%;height:56px;padding:0 18px;border:1px solid rgb(34 36 43 / .14);border-radius:16px;background:rgb(255 255 255 / .85);font-size:17px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink)}
+.inp textarea{height:96px;padding:14px 18px;resize:vertical}
+.inp input:focus,.inp textarea:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 4px rgb(196 228 60 / .35)}
+.inp.err input{border-color:#D9534F}
+.hint{font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:#C2413C}
+.agree{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.agree input{width:20px;height:20px;margin:0;accent-color:#86A800}
+.agree a{text-decoration:underline;text-underline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:999px;border:1px solid rgb(34 36 43 / .14);background:rgb(255 255 255 / .7);font-size:15px;font-weight:600;transition:background .15s}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--lime);outline-offset:2px}
+.btn.send{width:100%;min-width:0;height:68px;font-size:22px;padding:0 9px 0 30px;margin-top:4px}
+.btn.send .ico{width:50px;height:50px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.picked{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 16px}
+.picked span{padding:5px 12px;border-radius:999px;background:rgb(34 36 43 / .07);font-size:13.5px;font-weight:600;color:var(--muted)}
+.done{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;flex:1;gap:14px}
+.done .ico{width:64px;height:64px;background:var(--pill);color:var(--ink)}
+.done .ico svg{width:30px;height:30px}
+.done p{margin:0;font-size:17px;color:var(--muted);max-width:440px}
+
+/* 03 услуги */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:26px}
+.card .ico{width:56px;height:56px}
+.card .ico svg{width:26px;height:26px}
+.card h3{margin:6px 0 0;font:600 25px/1.1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.card p{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+.card.hl{background:var(--ink);border-color:var(--ink);color:#fff}
+.card.hl p{color:#C9CCD6}
+.card.hl .ico{background:var(--pill);color:var(--ink)}
+.card .more{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:var(--lime2)}
+.card .more svg{width:18px;height:18px}
+
+/* 04 шаги */
+.steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:0;padding:0;list-style:none}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:96px;right:0;top:40px;height:2px;background:repeating-linear-gradient(90deg,rgb(34 36 43 / .25) 0 8px,transparent 8px 16px)}
+.steps li{position:relative}
+.steps .num{position:relative;display:grid;place-items:center;width:80px;height:80px;border-radius:50%;background:var(--glass);border:1px solid rgb(255 255 255 / .9);backdrop-filter:blur(10px);font:600 30px/1 Oswald,sans-serif;box-shadow:0 12px 26px -16px rgb(34 36 43 / .5)}
+.steps li:first-child .num,.steps li:last-child .num{background:var(--pill);border-color:transparent}
+.steps h3{margin:22px 0 8px;font:600 24px/1.1 Oswald,sans-serif;text-transform:uppercase}
+.steps p{margin:0;font-size:16px;line-height:1.5;color:var(--muted);max-width:230px}
+
+/* 05 ипотека и сделка */
+.deal{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}
+.ph-card{position:relative;border-radius:32px;overflow:hidden;box-shadow:0 30px 60px -34px rgb(34 36 43 / .7)}
+.ph-card img{display:block;width:100%;height:100%;object-fit:cover}
+.ph-card .tag{position:absolute;left:20px;right:auto;bottom:20px;top:auto;align-items:flex-start;text-align:left;padding:14px 18px;font-size:14px}
+.deal .ph-card{aspect-ratio:1/1.02}
+.banks{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.banks span{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px 0 8px;border-radius:999px;font-weight:700;font-size:17px}
+.banks span i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--pill);color:var(--ink)}
+.banks span i svg{width:18px;height:18px}
+.banks span.etc{padding:0 22px;font-weight:600;color:var(--muted)}
+.deal .checks{margin-top:30px}
+.deal .btn{margin-top:36px}
+
+/* 06 о нас */
+.about{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;align-items:center}
+.about .ph-card{aspect-ratio:1024/820}
+.stats{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:12px;margin-top:30px}
+.stats div{padding:20px;border-radius:22px}
+.stats b{display:block;font:700 34px/1 Oswald,sans-serif;text-transform:uppercase;white-space:nowrap}
+.stats span{display:block;margin-top:8px;font-size:14.5px;line-height:1.35;color:var(--muted)}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.team div{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:22px}
+.team .ico{width:46px;height:46px}
+.team .ico svg{width:22px;height:22px}
+.team p{margin:0;font-size:14.5px;line-height:1.35;color:var(--muted)}
+.team b{display:block;font-size:16.5px;color:var(--ink)}
+
+/* 07 строим дома */
+.doma{margin:0 24px;border-radius:40px;background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.doma::before{content:"";position:absolute;right:-180px;top:-220px;width:620px;height:620px;border-radius:50%;background:radial-gradient(closest-side,rgb(196 228 60 / .16),transparent)}
+.doma .inner{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;align-items:center;padding:96px 64px}
+.doma .eyebrow{color:#B9BDC9}
+.doma .lead{color:#C9CCD6}
+.feat{display:grid;gap:12px;margin-top:32px}
+.feat div{display:flex;gap:16px;align-items:center;padding:16px 20px;border-radius:22px;background:rgb(255 255 255 / .06);border:1px solid rgb(255 255 255 / .1)}
+.feat .ico{width:48px;height:48px;background:var(--pill);color:var(--ink)}
+.feat .ico svg{width:24px;height:24px}
+.feat b{display:block;font:600 21px/1.15 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.feat p span{display:block;margin-top:2px;font-size:15px;color:#B9BDC9}
+.form-card{padding:34px;border-radius:30px;background:var(--bg2);color:var(--ink)}
+.form-card h3{margin:0 0 6px;font:600 30px/1.1 Oswald,sans-serif;text-transform:uppercase}
+.form-card .note{margin:0 0 20px;font-size:15.5px;color:var(--muted)}
+.lbl{display:block;margin-bottom:8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+
+/* 08 контакты */
+.contacts{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:stretch}
+.c-info{display:flex;flex-direction:column;gap:26px;padding:40px;border-radius:32px}
+.c-info h2{margin-top:0}
+.c-row{display:flex;gap:16px;align-items:flex-start}
+.c-row .ico{width:48px;height:48px}
+.c-row .ico svg{width:22px;height:22px}
+.c-row p{margin:0;font-size:15px;color:var(--muted)}
+.c-row b{display:block;font-size:20px;line-height:1.3;color:var(--ink)}
+.c-row b.big{font:600 30px/1.15 Oswald,sans-serif}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:rgb(255 255 255 / .8);border:1px solid rgb(34 36 43 / .1);font-weight:600;font-size:15px}
+.links a:hover{background:#fff}
+.c-info .call{margin-top:auto;align-self:flex-start;min-width:280px}
+.contacts .form-card{padding:40px;background:var(--glass);border:1px solid rgb(255 255 255 / .85);backdrop-filter:blur(12px)}
+
+/* подвал */
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;padding:40px var(--pad) 48px;font-size:14px;color:var(--muted)}
+.foot img{height:38px;width:auto}
+.foot .flinks{display:flex;flex-wrap:wrap;gap:8px 24px;margin-left:auto}
+.foot a:hover{color:var(--ink)}
+
+@media (max-width:1240px){
+  :root{--pad:48px}
+  h1{font-size:60px}
+  .steps{grid-template-columns:repeat(3,1fr);row-gap:36px}
+  .steps li::before{display:none}
+  .doma .inner{padding:72px 44px}
+}
+@media (max-width:1100px){
+  .nav{display:none}
+  .burger{display:grid}
+  .menu{position:absolute;z-index:6;left:12px;right:12px;top:calc(100% - 4px);flex-direction:column;padding:8px;border-radius:24px}
+  .menu.open{display:flex}
+  .menu a{padding:14px 18px;border-radius:16px;font-weight:600;font-size:17px}
+  .menu a:active{background:rgb(255 255 255 / .8)}
+  .podbor,.deal,.about,.doma .inner,.contacts{grid-template-columns:1fr;gap:40px}
+  .cards{grid-template-columns:1fr 1fr}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:16px}
+}
+@media (max-width:760px){
+  :root{--pad:18px}
+  .top{height:64px;padding:0 16px;gap:10px}
+  .logo img{height:34px}
+  .tel{display:none}
+  .top-right{gap:8px}
+  .btn-sm{height:40px;padding:0 16px;font-size:15px}
+  .burger{width:40px;height:40px}
+  .hero{min-height:0}
+  .photo{position:relative;width:100%;height:290px}
+  .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;
+    -webkit-mask-image:linear-gradient(0deg,transparent 0,#000 34%);mask-image:linear-gradient(0deg,transparent 0,#000 34%);-webkit-mask-composite:source-over;mask-composite:add}
+  .tag{padding:7px 10px;border-radius:12px;font-size:11.5px;align-items:flex-start;text-align:left}
+  .tag .ico{display:none}
+  .tag b{font-size:12.5px}
+  .tag-o{left:8px;top:12px;max-width:122px}
+  .tag-a{right:8px;top:12px;max-width:156px}
+  .copy{padding:0 18px;margin:-50px 0 0;max-width:none}
+  .eyebrow{font-size:12px;letter-spacing:.03em}
+  h1{margin-top:12px;font-size:42px}
+  .sub{margin-top:12px;font-size:16.5px}
+  .cta{flex-direction:column;align-items:stretch;gap:10px;margin-top:20px}
+  .btn{height:66px;min-width:0;font-size:23px;padding:0 8px 0 26px}
+  .btn .ico{width:48px;height:48px}
+  .cta-note{text-align:center}
+  .cta-note b{display:inline}
+  .trust{grid-template-columns:1fr 1fr;gap:8px;padding:16px 12px 12px}
+  .trust div{align-items:flex-start;gap:7px;padding:11px 9px;border-radius:16px}
+  .trust .ico{width:28px;height:28px}
+  .trust .ico svg{width:17px;height:17px}
+  .trust b{font-size:16px;letter-spacing:0}
+  .trust p span{font-size:12px;margin-top:2px}
+
+  .sec{padding:64px 16px}
+  h2{font-size:36px;margin-top:12px}
+  .lead{font-size:16.5px;margin-top:14px}
+  .sec-head{margin-bottom:28px}
+  .checks{margin-top:22px;gap:12px}
+  .checks li{font-size:16px}
+  .who{margin-top:24px;border-radius:24px;padding:12px 16px 12px 12px}
+  .who img{width:50px;height:50px}
+  .podbor{gap:28px}
+  .quiz{padding:22px 16px;border-radius:26px;min-height:0}
+  .q-h{font-size:27px;margin-bottom:16px}
+  .opts{grid-template-columns:1fr;gap:9px}
+  .opt{min-height:62px;font-size:17px;border-radius:18px}
+  .opt .ico{width:40px;height:40px}
+  .opt .ico svg{width:20px;height:20px}
+  .two{grid-template-columns:1fr}
+  .btn.send{height:62px;font-size:20px}
+  .btn.send .ico{width:46px;height:46px}
+  .btn.mid{height:60px;font-size:19px;width:100%}
+  .cards{grid-template-columns:1fr;gap:10px}
+  .card{padding:20px;border-radius:22px;gap:10px;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .card .ico{width:46px;height:46px}
+  .card .ico svg{width:22px;height:22px}
+  .card h3{margin:0;font-size:21px;flex:1}
+  .card p{flex-basis:100%;font-size:15px}
+  .card .more{flex-basis:100%}
+  .steps{grid-template-columns:1fr;row-gap:0}
+  .steps li{display:grid;grid-template-columns:56px 1fr;column-gap:16px;padding-bottom:22px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:27px;top:60px;bottom:4px;width:2px;background:repeating-linear-gradient(180deg,rgb(34 36 43 / .25) 0 6px,transparent 6px 12px)}
+  .steps .num{width:56px;height:56px;font-size:22px;grid-row:span 2}
+  .steps h3{margin:4px 0 4px;font-size:21px}
+  .steps p{font-size:15px;max-width:none}
+  .deal,.about{gap:28px}
+  .deal .ph-card{aspect-ratio:1/1;border-radius:26px}
+  .about .ph-card{border-radius:26px;order:-1}
+  .ph-card .tag{left:12px;bottom:12px;padding:10px 14px;max-width:none;font-size:12.5px}
+  .ph-card .tag b{font-size:14px}
+  .banks{gap:8px;margin-top:22px}
+  .banks span{height:46px;font-size:15.5px;padding:0 16px 0 6px}
+  .banks span i{width:32px;height:32px}
+  .banks span.etc{padding:0 16px}
+  .stats{grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+  .stats div{padding:14px;border-radius:18px}
+  .stats div:last-child{grid-column:1/-1}
+  .stats b{font-size:26px}
+  .stats span{font-size:13.5px}
+  .team{grid-template-columns:1fr;gap:8px}
+  .doma{margin:0 8px;border-radius:30px}
+  .doma::before{right:-260px;top:-300px;opacity:.6}
+  .c-info .call{align-self:stretch;min-width:0}
+  .q-foot{font-size:14px;padding-top:14px}
+  .doma .inner{padding:56px 18px 18px;gap:32px}
+  .feat{margin-top:24px;gap:8px}
+  .feat div{padding:12px 14px;gap:12px}
+  .feat .ico{width:42px;height:42px}
+  .feat b{font-size:18px}
+  .feat p span{font-size:14px}
+  .form-card{padding:24px 18px;border-radius:24px}
+  .form-card h3{font-size:25px}
+  .contacts{gap:12px}
+  .c-info{padding:28px 20px;border-radius:26px;gap:22px}
+  .contacts .form-card{padding:24px 18px}
+  .c-row b{font-size:18px}
+  .c-row b.big{font-size:26px}
+  .foot{padding:32px 18px 40px;flex-direction:column;align-items:flex-start;gap:14px}
+  .foot .flinks{margin-left:0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#"><img src="img/logo.png" alt="Агентство недвижимости «Вариант»"></a>
+  <nav class="nav">
+    <a href="#podbor">Подбор</a><a href="#uslugi">Услуги</a><a href="#ipoteka">Ипотека</a><a href="#doma">Строим дома</a><a href="#o-nas">О нас</a><a href="#kontakty">Контакты</a>
+  </nav>
+  <div class="top-right">
+    <a class="tel" href="tel:+79028121177">8 (902) 812-11-77</a>
+    <a class="btn-sm" href="#podbor">Подобрать жильё</a>
+    <button class="burger" type="button" aria-label="Меню" aria-expanded="false"><i></i></button>
+  </div>
+  <nav class="menu glass" id="menu">
+    <a href="#podbor">Подбор жилья</a><a href="#uslugi">Услуги</a><a href="#ipoteka">Ипотека и сделка</a><a href="#o-nas">О нас</a><a href="#doma">Строим дома</a><a href="#kontakty">Контакты</a><a href="tel:+79028121177">Позвонить: 8 (902) 812-11-77</a>
+  </nav>
+</header>
+
+<!-- 01. Главный экран -->
+<section class="hero">
+  <div class="photo">
+    <img src="img/olga-aleksandr.jpg" alt="Ольга Петрова и юрист Александр Венцель, агентство «Вариант»">
+    <div class="tag tag-o glass"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><b>Ольга Петрова</b>эксперт по&nbsp;недвижимости</div>
+    <div class="tag tag-a glass"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><b>Александр Венцель</b>юрист, ведёт каждую сделку</div>
+  </div>
+
+  <div class="copy">
+    <div class="eyebrow">Агентство недвижимости · Заводоуковск</div>
+    <h1><b>Знаем город,</b><span>понимаем людей!</span></h1>
+    <p class="sub">Подберём дом, квартиру или участок из&nbsp;нашей базы. Ответьте на&nbsp;3&nbsp;вопроса, и&nbsp;мы пришлём подходящие варианты</p>
+    <div class="cta">
+      <a class="btn" href="#podbor">Подобрать жильё
+        <span class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+      </a>
+      <div class="cta-note">или позвоните <a href="tel:+79028121177"><b>8 (902) 812-11-77</b></a></div>
+    </div>
+  </div>
+
+  <div class="trust">
+    <div class="glass"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><p><b>С 2000 года</b><span>работаем в&nbsp;Заводоуковске</span></p></div>
+    <div class="glass"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg></span><p><b>10&nbsp;000+ сделок</b><span>дома, квартиры, участки</span></p></div>
+    <div class="glass"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/></svg></span><p><b>Ипотека</b><span>партнёры Сбера, ВТБ, Россельхозбанка и&nbsp;других</span></p></div>
+    <div class="glass"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><p><b>Свой юрист</b><span>проверяет документы и&nbsp;ведёт сделку</span></p></div>
+  </div>
+</section>
+
+<!-- 02. Подбор за минуту -->
+<section class="sec" id="podbor">
+  <div class="podbor">
+    <div>
+      <div class="eyebrow">Подбор за минуту</div>
+      <h2><b>Ответьте</b><span>на&nbsp;3&nbsp;вопроса</span></h2>
+      <p class="lead">Расскажите, что ищете и&nbsp;какой у&nbsp;вас бюджет. Мы посмотрим нашу базу и&nbsp;пришлём то, что подходит именно вам.</p>
+      <ul class="checks">
+        <li>Не&nbsp;нужно листать сотни объявлений</li>
+        <li>Большая база домов, квартир и&nbsp;участков на&nbsp;любой вкус</li>
+        <li>Подскажем, как купить в&nbsp;ипотеку или с&nbsp;маткапиталом</li>
+      </ul>
+      <div class="who glass"><img src="img/olga-ava.jpg" alt="Ольга Петрова"><p><b>Заявку получит Ольга Петрова</b>эксперт по&nbsp;недвижимости</p></div>
+    </div>
+
+    <form class="quiz glass" id="quiz" novalidate>
+      <div class="q-top">
+        <button class="q-back" type="button" id="qBack" hidden>← Назад</button>
+        <div class="q-prog" id="qProg"></div>
+        <span id="qStep">Вопрос 1 из 3</span>
+      </div>
+      <div class="q-body" id="qBody"></div>
+      <div class="q-foot">Удобнее голосом? Позвоните: <a href="tel:+79028121177">8 (902) 812-11-77</a></div>
+    </form>
+  </div>
+</section>
+
+<!-- 03. Услуги -->
+<section class="sec" id="uslugi" style="padding-top:20px">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">Чем поможем</div>
+      <h2><b>Любая задача</b><span>с&nbsp;недвижимостью</span></h2>
+    </div>
+    <p class="lead">Купить, продать, обменять, оформить ипотеку или сдать квартиру: всё ведём сами, от&nbsp;первого звонка до&nbsp;ключей.</p>
+  </div>
+  <div class="cards">
+    <a class="card hl" href="#podbor">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+      <h3>Подбор жилья</h3>
+      <p>Квартиры, дома и&nbsp;участки из&nbsp;нашей базы под ваш бюджет и&nbsp;район.</p>
+      <span class="more">Подобрать <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+    </a>
+    <div class="card glass">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 15h6"/></svg></span>
+      <h3>Продажа и&nbsp;обмен</h3>
+      <p>Оценим ваше жильё, найдём покупателя и&nbsp;проведём сделку. Поможем обменять квартиру на&nbsp;дом и&nbsp;наоборот.</p>
+    </div>
+    <div class="card glass">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 20l3-9h8l3 9"/><path d="M12 11V4l5 2-5 2"/></svg></span>
+      <h3>Земельные участки</h3>
+      <p>Продажа и&nbsp;покупка участков под дом, дачу и&nbsp;хозяйство.</p>
+    </div>
+    <div class="card glass">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/></svg></span>
+      <h3>Ипотека</h3>
+      <p>Поможем получить одобрение. Работаем со&nbsp;Сбером, ВТБ, Россельхозбанком и&nbsp;другими банками.</p>
+    </div>
+    <div class="card glass">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span>
+      <h3>Маткапитал и&nbsp;военная ипотека</h3>
+      <p>Подскажем, как вложить материнский капитал или военную ипотеку в&nbsp;покупку.</p>
+    </div>
+    <div class="card glass">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+      <h3>Сопровождение сделки</h3>
+      <p>Наш юрист проверит документы и&nbsp;проведёт сделку до&nbsp;получения ключей.</p>
+    </div>
+    <div class="card glass">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg></span>
+      <h3>Аренда</h3>
+      <p>Сдадим вашу квартиру или найдём жильё в&nbsp;наём.</p>
+    </div>
+    <div class="card glass">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+      <h3>Коммерческая недвижимость</h3>
+      <p>Подберём помещение под магазин, офис или склад.</p>
+    </div>
+    <div class="card glass">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+      <h3>Инвестиции</h3>
+      <p>Подскажем, какой объект купить, чтобы сдавать его или&nbsp;выгодно продать позже.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04. Как проходит подбор -->
+<section class="sec" style="padding-top:40px">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">Как работаем</div>
+      <h2><b>От заявки</b><span>до&nbsp;ключей</span></h2>
+    </div>
+    <p class="lead">Вы всегда знаете, что сейчас происходит и&nbsp;что будет дальше.</p>
+  </div>
+  <ol class="steps">
+    <li><span class="num">01</span><h3>Заявка</h3><p>Ответы на&nbsp;3&nbsp;вопроса на&nbsp;сайте или звонок</p></li>
+    <li><span class="num">02</span><h3>Уточняем</h3><p>Созваниваемся и&nbsp;уточняем район, бюджет и&nbsp;сроки</p></li>
+    <li><span class="num">03</span><h3>Подбираем</h3><p>Присылаем подходящие объекты из&nbsp;нашей базы</p></li>
+    <li><span class="num">04</span><h3>Показы</h3><p>Вместе едем смотреть то, что понравилось</p></li>
+    <li><span class="num">05</span><h3>Сделка</h3><p>Юрист проверяет документы и&nbsp;ведёт сделку до&nbsp;ключей</p></li>
+  </ol>
+</section>
+
+<!-- 05. Ипотека и сделка -->
+<section class="sec" id="ipoteka" style="padding-top:40px">
+  <div class="deal">
+    <div class="ph-card">
+      <img src="img/aleksandr.jpg" alt="Александр Венцель, юрист агентства «Вариант»" loading="lazy">
+      <div class="tag glass"><b>Александр Венцель</b>юрист агентства, отвечает за&nbsp;сопровождение всех сделок</div>
+    </div>
+    <div>
+      <div class="eyebrow">Ипотека и сделка</div>
+      <h2><b>Сделка под&nbsp;присмотром</b><span>своего юриста</span></h2>
+      <p class="lead">Поможем получить ипотеку и&nbsp;проведём сделку так, чтобы вам не&nbsp;пришлось разбираться в&nbsp;документах самим.</p>
+      <div class="banks">
+        <span class="glass"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/></svg></i>Сбер</span>
+        <span class="glass"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/></svg></i>ВТБ</span>
+        <span class="glass"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/></svg></i>Россельхозбанк</span>
+        <span class="glass etc">и&nbsp;другие банки</span>
+      </div>
+      <ul class="checks">
+        <li>Поможем с&nbsp;одобрением ипотеки</li>
+        <li>Материнский капитал и&nbsp;военная ипотека</li>
+        <li>Юрист проверит документы на&nbsp;объект и&nbsp;продавца</li>
+        <li>Проведём сделку до&nbsp;получения ключей</li>
+      </ul>
+      <a class="btn mid" href="#kontakty" data-topic="Ипотека">Спросить про ипотеку
+        <span class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 06. О нас -->
+<section class="sec" id="o-nas" style="padding-top:40px">
+  <div class="about">
+    <div>
+      <div class="eyebrow">О нас</div>
+      <h2><b>С 2000 года</b><span>в&nbsp;Заводоуковске</span></h2>
+      <p class="lead">Мы местное агентство: знаем город, районы и&nbsp;цены. На&nbsp;нашем счету тысячи сделок и&nbsp;масса довольных клиентов.</p>
+      <div class="stats">
+        <div class="glass"><b>2000</b><span>год, когда открылось агентство</span></div>
+        <div class="glass"><b>10&nbsp;000+</b><span>сделок с&nbsp;домами, квартирами и&nbsp;участками</span></div>
+        <div class="glass"><b>Свой юрист</b><span>проверяет документы по&nbsp;каждой сделке</span></div>
+      </div>
+      <div class="team">
+        <div class="glass"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><p><b>Ольга Петрова</b>эксперт по&nbsp;недвижимости</p></div>
+        <div class="glass"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><p><b>Александр Венцель</b>юрист, ведёт сделки</p></div>
+      </div>
+    </div>
+    <div class="ph-card">
+      <img src="img/komanda.jpg" alt="Ольга Петрова и Александр Венцель" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 07. Строим дома -->
+<section class="doma" id="doma">
+  <div class="inner">
+    <div>
+      <div class="eyebrow">Строительство</div>
+      <h2><b>Строим дома</b><span>под&nbsp;ключ</span></h2>
+      <p class="lead">Строим жилые дома в&nbsp;Заводоуковске. Нет участка? Подберём его из&nbsp;нашей базы.</p>
+      <div class="feat">
+        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><p style="margin:0"><b>Типовые проекты</b><span>выберите готовый проект дома</span></p></div>
+        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><p style="margin:0"><b>На&nbsp;вашем участке</b><span>или на&nbsp;участке, который подберём вместе</span></p></div>
+        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><p style="margin:0"><b>Покажем готовые дома</b><span>познакомим с&nbsp;домами, которые уже построили</span></p></div>
+      </div>
+    </div>
+    <form class="form-card lead-form" data-kind="Строительство дома" novalidate>
+      <h3>Обсудить дом</h3>
+      <p class="note">Оставьте телефон, перезвоним и&nbsp;расскажем про проекты и&nbsp;сроки.</p>
+      <div class="fields">
+        <div><span class="lbl">Участок уже есть?</span>
+          <div class="chips"><label><input type="radio" name="topic" value="Участок есть" checked><span>Есть</span></label><label><input type="radio" name="topic" value="Участка нет, нужно подобрать"><span>Нужно подобрать</span></label></div>
+        </div>
+        <div class="two">
+          <label class="inp">Имя<input name="name" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
+          <label class="inp ph">Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7"><span class="hint" hidden>Проверьте номер</span></label>
+        </div>
+        <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <label class="agree"><input type="checkbox" name="ok"><span>Даю <a href="soglasie.html" target="_blank">согласие на&nbsp;обработку персональных данных</a> и&nbsp;принимаю <a href="politika.html" target="_blank">политику конфиденциальности</a></span></label>
+        <span class="hint ok-hint" hidden>Отметьте согласие на&nbsp;обработку данных</span>
+        <button class="btn send" type="submit">Обсудить дом<span class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- 08. Контакты -->
+<section class="sec" id="kontakty">
+  <div class="contacts">
+    <div class="c-info glass">
+      <div><div class="eyebrow">Контакты</div><h2><b>Приходите</b><span>или звоните</span></h2></div>
+      <div class="c-row"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+        <div><p>Ольга Петрова, эксперт по&nbsp;недвижимости</p><a href="tel:+79028121177"><b class="big">8 (902) 812-11-77</b></a></div></div>
+      <div class="c-row"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <div><p>Офис</p><b>г.&nbsp;Заводоуковск, ул.&nbsp;Первомайская,&nbsp;7</b>
+          <div class="links"><a href="https://yandex.ru/maps/?text=%D0%97%D0%B0%D0%B2%D0%BE%D0%B4%D0%BE%D1%83%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%2C%20%D0%9F%D0%B5%D1%80%D0%B2%D0%BE%D0%BC%D0%B0%D0%B9%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%207" target="_blank" rel="noopener">Яндекс Карты</a><a href="https://2gis.ru/tyumen/search/%D0%97%D0%B0%D0%B2%D0%BE%D0%B4%D0%BE%D1%83%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%2C%20%D0%9F%D0%B5%D1%80%D0%B2%D0%BE%D0%BC%D0%B0%D0%B9%D1%81%D0%BA%D0%B0%D1%8F%2C%207" target="_blank" rel="noopener">2ГИС</a></div></div></div>
+      <div class="c-row"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.8 17.5C6.6 17.5 3.1 13.3 3 6.3h3.1c.1 5.1 2.4 7.3 4.2 7.7V6.3h2.9v4.4c1.8-.2 3.7-2.2 4.3-4.4h2.9c-.5 2.7-2.5 4.7-3.9 5.5 1.4.7 3.7 2.4 4.6 5.7h-3.2c-.7-2.2-2.4-3.9-4.7-4.1v4.1h-.4z"/></svg></span>
+        <div><p>Группа ВКонтакте: новые объекты и&nbsp;новости</p><a href="https://vk.ru/variantzvd" target="_blank" rel="noopener"><b>vk.ru/variantzvd</b></a></div></div>
+      <a class="btn mid call" href="tel:+79028121177">Позвонить<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span></a>
+    </div>
+
+    <form class="form-card lead-form" id="vopros" data-kind="Вопрос с сайта" novalidate>
+      <h3>Задать вопрос</h3>
+      <p class="note">Напишите, что нужно, перезвоним и&nbsp;подскажем.</p>
+      <div class="fields">
+        <div><span class="lbl">Тема</span>
+          <div class="chips"><label><input type="radio" name="topic" value="Купить" checked><span>Купить</span></label><label><input type="radio" name="topic" value="Продать"><span>Продать</span></label><label><input type="radio" name="topic" value="Ипотека"><span>Ипотека</span></label><label><input type="radio" name="topic" value="Аренда"><span>Аренда</span></label><label><input type="radio" name="topic" value="Другое"><span>Другое</span></label></div>
+        </div>
+        <div class="two">
+          <label class="inp">Имя<input name="name" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
+          <label class="inp ph">Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7"><span class="hint" hidden>Проверьте номер</span></label>
+        </div>
+        <label class="inp">Комментарий<textarea name="comment" placeholder="Например: хочу продать двухкомнатную квартиру и купить дом"></textarea></label>
+        <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <label class="agree"><input type="checkbox" name="ok"><span>Даю <a href="soglasie.html" target="_blank">согласие на&nbsp;обработку персональных данных</a> и&nbsp;принимаю <a href="politika.html" target="_blank">политику конфиденциальности</a></span></label>
+        <span class="hint ok-hint" hidden>Отметьте согласие на&nbsp;обработку данных</span>
+        <button class="btn send" type="submit">Отправить<span class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="foot">
+  <img src="img/logo.png" alt="Агентство недвижимости «Вариант»">
+  <span>Агентство недвижимости «Вариант»<br>Заводоуковск, с&nbsp;2000 года</span>
+  <span class="flinks"><a href="tel:+79028121177">8 (902) 812-11-77</a><a href="politika.html">Политика конфиденциальности</a><a href="soglasie.html">Согласие на&nbsp;обработку данных</a></span>
+</footer>
+
+<script>
+/* мобильное меню */
+const burger=document.querySelector('.burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
+
+/* телефон в формате +7 (900) 000-00-00 */
+function fmtPhone(v){v=String(v);let d;
+  if(/^\s*\+\s*7/.test(v))d=v.replace(/^\s*\+\s*7/,'').replace(/\D/g,'');else d=v.replace(/\D/g,'');
+  if(!d&&!/^\s*\+/.test(v))return '';
+  if(d.length>=11&&(d[0]==='7'||d[0]==='8'))d=d.slice(1);
+  d=d.slice(0,10);const a=d.slice(0,3),b=d.slice(3,6),c=d.slice(6,8),e=d.slice(8,10);
+  let r='+7';if(a)r+=' ('+a;if(a.length===3)r+=')';if(b)r+=' '+b;if(c)r+='-'+c;if(e)r+='-'+e;return r}
+function phoneField(inp){inp.addEventListener('focus',()=>{if(!inp.value)inp.value='+7 '});
+  inp.addEventListener('input',()=>{inp.value=fmtPhone(inp.value);const w=inp.closest('.inp');w.classList.remove('err');w.querySelector('.hint').hidden=true})}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ARROW='<span class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>';
+const CHECK='<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>';
+
+/* проверка и отправка: заявка уходит в send.php, оттуда письмом Ольге */
+function check(form){const ph=form.querySelector('input[name="phone"]'),phone=fmtPhone(ph.value);
+  if(phone.replace(/\D/g,'').length!==11){const w=ph.closest('.inp');w.classList.add('err');w.querySelector('.hint').hidden=false;ph.focus();return null}
+  if(!form.querySelector('input[name="ok"]').checked){const h=form.querySelector('.ok-hint');h.hidden=false;return null}
+  return phone}
+function send(name,phone,lines,site){
+  if(location.protocol==='file:')return Promise.resolve(true); // просмотр с телефона без сервера
+  const fd=new FormData();fd.append('name',name);fd.append('phone',phone);fd.append('text',lines.join('\n'));fd.append('site',site||'');
+  return fetch('send.php',{method:'POST',body:fd}).then(r=>r.json()).then(j=>!!j.ok).catch(()=>false)}
+const FAIL='Не получилось отправить. Проверьте интернет и попробуйте ещё раз или позвоните: <a href="tel:+79028121177"><b>8 (902) 812-11-77</b></a>';
+function doneHTML(name,t){return `<div class="done">${CHECK}<h3 class="q-h" style="margin:6px 0 0">Заявка отправлена</h3><p>${esc(name&&name!=='Имя не указано'?name+', спасибо!':'Спасибо!')} ${t}</p></div>`}
+
+/* 02. квиз подбора */
+const IC={
+  kv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg>',
+  dom:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
+  uch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 20l3-9h8l3 9"/><path d="M12 11V4l5 2-5 2"/></svg>',
+  kom:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18M9 20v-6h6v6"/></svg>'
+};
+const Q=[
+  {h:'Что ищете?',o:[['Квартиру','kv'],['Дом','dom'],['Участок','uch'],['Коммерческое помещение','kom']]},
+  {h:'Какой бюджет?',o:[['До 3 млн ₽'],['3–5 млн ₽'],['Больше 5 млн ₽'],['Пока не знаю']]},
+  {h:'Как планируете платить?',o:[['Ипотека'],['Ипотека и маткапитал'],['Военная ипотека'],['Свои деньги'],['Пока не решили',0,1]]}
+];
+const qBody=document.getElementById('qBody'),qProg=document.getElementById('qProg'),qStep=document.getElementById('qStep'),qBack=document.getElementById('qBack');
+let ans=[],cur=0;
+function prog(i){qProg.innerHTML=[0,1,2,3].map(k=>`<i class="${k<=i?'on':''}"></i>`).join('');qStep.textContent=i<3?`Вопрос ${i+1} из 3`:'Последний шаг';qBack.hidden=i===0||i>3}
+function ask(i){cur=i;prog(i);const q=Q[i];
+  qBody.innerHTML=`<h3 class="q-h">${q.h}</h3><div class="opts">${q.o.map(([t,ic,wide])=>`<button type="button" class="opt${wide?' wide':''}">${ic?'<span class="ico">'+IC[ic]+'</span>':''}<span>${esc(t)}</span></button>`).join('')}</div>`;
+  qBody.querySelectorAll('.opt').forEach((b,k)=>b.addEventListener('click',()=>{ans[i]=q.o[k][0];i<2?ask(i+1):contacts()}))}
+function contacts(){cur=3;prog(3);
+  qBody.innerHTML=`<h3 class="q-h">Куда прислать варианты?</h3><div class="picked">${ans.map(a=>`<span>${esc(a)}</span>`).join('')}</div>
+  <div class="fields"><div class="two"><label class="inp">Имя<input name="name" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
+  <label class="inp ph">Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7"><span class="hint" hidden>Проверьте номер</span></label></div>
+  <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+  <label class="agree"><input type="checkbox" name="ok"><span>Даю <a href="soglasie.html" target="_blank">согласие на&nbsp;обработку персональных данных</a> и&nbsp;принимаю <a href="politika.html" target="_blank">политику конфиденциальности</a></span></label>
+  <span class="hint ok-hint" hidden>Отметьте согласие на&nbsp;обработку данных</span>
+  <button class="btn send" type="submit">Получить подборку${ARROW}</button></div>`;
+  phoneField(qBody.querySelector('input[name="phone"]'));
+  qBody.querySelector('input[name="ok"]').addEventListener('change',()=>{qBody.querySelector('.ok-hint').hidden=true})}
+qBack.addEventListener('click',()=>{if(cur===3)ask(2);else if(cur>0)ask(cur-1)});
+document.getElementById('quiz').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(cur!==3)return;
+  const phone=check(f);if(!phone)return;const name=(f.querySelector('input[name="name"]').value||'').trim()||'Имя не указано';
+  const lines=['• Подбор: '+ans[0],'• Бюджет: '+ans[1],'• Оплата: '+ans[2],`• ${name}, ${phone}`];
+  const btn=f.querySelector('.send');btn.disabled=true;btn.firstChild.textContent='Отправляю…';
+  send(name,phone,lines,f.querySelector('input[name="site"]').value).then(ok=>{
+    if(ok){qProg.innerHTML=[0,1,2,3].map(()=>'<i class="on"></i>').join('');qStep.textContent='Готово';qBack.hidden=true;
+      qBody.innerHTML=doneHTML(name,'Ольга посмотрит базу и&nbsp;свяжется с&nbsp;вами по&nbsp;номеру '+esc(phone)+', чтобы прислать подходящие варианты.')}
+    else{btn.disabled=false;btn.firstChild.textContent='Получить подборку';let p=f.querySelector('.fail');if(!p){p=document.createElement('p');p.className='hint fail';btn.after(p)}p.innerHTML=FAIL}})});
+ask(0);
+
+/* формы «Обсудить дом» и «Задать вопрос» */
+document.querySelectorAll('.lead-form').forEach(f=>{
+  phoneField(f.querySelector('input[name="phone"]'));
+  f.querySelector('input[name="ok"]').addEventListener('change',()=>{f.querySelector('.ok-hint').hidden=true});
+  f.addEventListener('submit',e=>{e.preventDefault();const phone=check(f);if(!phone)return;
+    const val=n=>{const el=f.querySelector(`[name="${n}"]`);return el?el.value.trim():''};
+    const name=val('name')||'Имя не указано',topic=f.querySelector('input[name="topic"]:checked').value,com=val('comment');
+    const lines=['• '+f.dataset.kind+': '+topic];if(com)lines.push('• '+com);lines.push(`• ${name}, ${phone}`);
+    const btn=f.querySelector('.send'),label=btn.firstChild.textContent;btn.disabled=true;btn.firstChild.textContent='Отправляю…';
+    send(name,phone,lines,val('site')).then(ok=>{
+      if(ok){const box=f.querySelector('.fields');box.innerHTML=doneHTML(name,'Перезвоним по&nbsp;номеру '+esc(phone)+' в&nbsp;рабочее время.');f.querySelector('.note').hidden=true}
+      else{btn.disabled=false;btn.firstChild.textContent=label;let p=f.querySelector('.fail');if(!p){p=document.createElement('p');p.className='hint fail';btn.after(p)}p.innerHTML=FAIL}})})});
+
+/* кнопки с темой: «Спросить про ипотеку» отмечает тему в форме вопроса */
+document.querySelectorAll('[data-topic]').forEach(a=>a.addEventListener('click',()=>{const r=document.querySelector(`#vopros input[value="${a.dataset.topic}"]`);if(r)r.checked=true}));
+</script>
+</body>
+</html>
