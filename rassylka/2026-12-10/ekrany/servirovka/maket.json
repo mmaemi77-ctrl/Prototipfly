@@ -1,0 +1,26 @@
+{
+  "page": "index.html",
+  "eyebrow": "Servirovka PRO · главный экран",
+  "title": "Стол собирается <em>прямо на&nbsp;сайте</em>",
+  "chips": [
+    "Каталог посуды",
+    "Цена за сутки",
+    "Чайный стол под ключ"
+  ],
+  "bg": "#13140F",
+  "ink": "#F6F1EA",
+  "label": "#E3C98E",
+  "accent": "#5E6B3A",
+  "accentText": "#E3C98E",
+  "emGradient": "linear-gradient(95deg,#F6EAC9 0%,#E3C98E 50%,#C4A15A 100%)",
+  "photo": "",
+  "backdrop": "radial-gradient(60% 40% at 82% 60%,rgb(126 140 78 / .32),transparent 70%),radial-gradient(45% 32% at 10% 75%,rgb(227 201 142 / .18),transparent 70%),#13140F",
+  "logo": "img/logo.png",
+  "fontsUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@600;700&display=swap",
+  "titleFont": "Unbounded,sans-serif",
+  "titleWeight": 500,
+  "titleSize": 23,
+  "titleTracking": "-.02em",
+  "emStyle": "normal",
+  "uiFont": "\"Inter Tight\",sans-serif"
+}

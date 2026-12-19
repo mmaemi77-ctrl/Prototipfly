@@ -1,0 +1,26 @@
+{
+  "page": "index.html",
+  "eyebrow": "Мебель Симферополь Online · главный экран",
+  "title": "Витрина переехала <em>в&nbsp;онлайн</em>",
+  "chips": [
+    "Остатки со склада",
+    "Запись на просмотр",
+    "Цены в каталоге"
+  ],
+  "bg": "#14120F",
+  "ink": "#F6F1EA",
+  "label": "#E8D2A8",
+  "accent": "#7A5A35",
+  "accentText": "#E8D2A8",
+  "emGradient": "linear-gradient(95deg,#F8EDD6 0%,#E8D2A8 50%,#C4A26A 100%)",
+  "photo": "",
+  "backdrop": "radial-gradient(60% 40% at 82% 60%,rgb(156 119 72 / .32),transparent 70%),radial-gradient(45% 32% at 10% 75%,rgb(232 210 168 / .16),transparent 70%),#14120F",
+  "logo": "img/logo.png",
+  "fontsUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@600;700&display=swap",
+  "titleFont": "Unbounded,sans-serif",
+  "titleWeight": 500,
+  "titleSize": 23,
+  "titleTracking": "-.02em",
+  "emStyle": "normal",
+  "uiFont": "\"Inter Tight\",sans-serif"
+}
