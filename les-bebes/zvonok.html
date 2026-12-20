@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Созвон: Les bébés, Краснодар</title>
+<meta name="claude:search" content="Шпаргалка на телефоне для 20-минутного созвона с владелицей магазина детской одежды о сайте с каталогом, корзиной и оплатой: таймер, этапы разговора, фразы, поля для ответов, расчёт сэкономленного времени, три варианта цены, ответы на возражения и готовые сообщения после звонка. Молочный фон, коричневый и пудрово-розовый, как у логотипа магазина.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<style>
+/* Шпаргалка созвона Les bébés: цвета логотипа (молочный, коричневый, пудра, золото), Cormorant Garamond и Inter Tight.
+   Одна колонка, липкий таймер и этапы, поля ответов сохраняются в хранилище страницы (коллекция otvety). */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F7F1EA,#17130F); --card:light-dark(#FFFFFF,#221C17); --ink:light-dark(#3E2D21,#F4ECE3); --muted:light-dark(#76665A,#B7A99C);
+  --line:light-dark(#E8DCCF,#3A2F27); --soft:light-dark(#FBF7F2,#2B241E);
+  --act:light-dark(#4A3628,#E8C9A6); --act-ink:light-dark(#FFFFFF,#1B140F);
+  --say:light-dark(#F7E5E4,#3A2628); --say-ink:light-dark(#9A4B57,#F0B9C0);
+  --gold:light-dark(#9C7442,#E3BE8E); --gold-soft:light-dark(#F3E7D7,#33281C);
+  --ok:light-dark(#2D7050,#79C9A0); --ok-soft:light-dark(#DFF0E6,#183327);
+  --warn:light-dark(#8A520F,#E8B46E); --warn-soft:light-dark(#F8ECDA,#33270F);
+  --bad:light-dark(#A3302A,#F08A80);
+  --f:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --f-h:"Cormorant Garamond",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.5;overflow-x:clip;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 60px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto}
+header.top{padding-block:calc(20px + env(safe-area-inset-top,0px)) 8px;display:grid;gap:10px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--gold)}
+h1{margin:0;font-family:var(--f-h);font-weight:700;font-size:clamp(32px,8vw,44px);line-height:1.02;letter-spacing:-.01em}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted)}
+.meta b{color:var(--ink)}
+.goal{background:var(--card);border-radius:16px;padding:14px;font-size:15px;display:grid;gap:8px}
+.goal p{margin:0}
+.goal b{color:var(--gold)}
+.quote{border-left:3px solid var(--say-ink);padding:2px 0 2px 10px;font-style:italic;color:var(--ink)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;display:grid;gap:8px}
+.timer{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:8px 8px 8px 14px}
+.timer output{font-family:var(--f);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;min-width:82px}
+.timer .hint{flex:1;font-size:13px;color:var(--muted);line-height:1.3}
+.timer button{border:0;border-radius:10px;padding:11px 14px;font:inherit;font-weight:700;font-size:14px;background:var(--act);color:var(--act-ink);cursor:pointer;min-height:44px}
+.timer button.stop{background:var(--soft);color:var(--ink)}
+.timer.late output{color:var(--warn)}
+nav.steps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+nav.steps::-webkit-scrollbar{display:none}
+nav.steps a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13.5px;font-weight:600;white-space:nowrap}
+nav.steps a small{color:var(--muted);font-weight:500;margin-left:4px;font-variant-numeric:tabular-nums}
+section{padding-top:22px;scroll-margin-top:124px}
+h2{margin:0 0 6px;font-family:var(--f-h);font-weight:700;font-size:27px;line-height:1.05;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 small{font-family:var(--f);font-size:13.5px;color:var(--muted);font-weight:600}
+.lead{margin:0 0 10px;color:var(--muted);font-size:14.5px}
+.stack{display:grid;gap:8px}
+.card{background:var(--card);border-radius:16px;padding:12px 14px;display:grid;gap:8px}
+.say{background:var(--say);border-radius:12px;padding:10px 12px;display:grid;gap:4px}
+.say::before{content:"Говорите";font-size:11.5px;font-weight:800;color:var(--say-ink)}
+.say p{margin:0;font-size:17px;line-height:1.42;font-weight:500}
+.why{font-size:14px;color:var(--muted);margin:0}
+.why b{color:var(--ink);font-weight:600}
+.pause{background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:14.5px;font-weight:600}
+.pause b{color:var(--warn)}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+textarea,input.num{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1.5px solid var(--line);border-radius:10px;padding:9px 10px}
+textarea{resize:vertical;min-height:44px}
+textarea:focus,input.num:focus{outline:none;border-color:var(--gold)}
+textarea::placeholder,input.num::placeholder{color:var(--muted)}
+.chk{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:15.5px}
+.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--ok)}
+.chk.done>span{color:var(--muted)}
+.chk.done>span>b:first-child{text-decoration:line-through}
+.chk small{display:block;color:var(--muted);font-size:14px}
+.q{display:grid;gap:6px}
+.q .chk{font-weight:700}
+.vars{display:grid;gap:8px}
+.var{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.var b{font-size:16px}
+.var p{margin:0;font-size:14.5px;color:var(--muted);grid-column:1/2}
+.var .price{font-size:20px;font-weight:800;grid-row:1/3;grid-column:2;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.var.hi{border-color:var(--gold)}
+.var .mark{display:inline-block;font-size:11.5px;font-weight:800;color:var(--act-ink);background:var(--act);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.choice{display:flex;flex-wrap:wrap;gap:6px}
+.choice button{font:inherit;font-size:14.5px;font-weight:600;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 13px;cursor:pointer;min-height:44px}
+.choice button[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+details.faq{background:var(--card);border-radius:16px}
+details.faq summary{list-style:none;cursor:pointer;padding:13px 40px 13px 14px;font-weight:700;position:relative;min-height:44px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";position:absolute;right:14px;top:10px;font-size:20px;color:var(--muted);font-weight:500}
+details.faq[open] summary::after{content:"−"}
+details.faq .in{padding:0 14px 14px;display:grid;gap:8px}
+details.faq.main{border:1.5px solid var(--say-ink)}
+.risk{background:var(--card);border-radius:16px;padding:12px 14px;display:grid;gap:6px;border-left:4px solid var(--bad)}
+.risk h3{margin:0;font-size:16px}
+.risk p{margin:0;font-size:15px}
+.copybox{background:var(--card);border-radius:14px;padding:10px 12px;display:grid;gap:8px}
+.copybox p{margin:0;white-space:pre-wrap;font-size:15.5px}
+.copy{justify-self:start;font:inherit;font-size:14px;font-weight:700;border:0;border-radius:10px;padding:10px 14px;background:var(--act);color:var(--act-ink);cursor:pointer;min-height:44px}
+.copy.done{background:var(--ok);color:var(--card)}
+ol.plain,ul.plain{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.calc{background:var(--card);border-radius:16px;padding:14px;display:grid;gap:12px}
+.calc .ins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.calc label{font-size:13.5px;color:var(--muted);display:grid;gap:4px;font-weight:600}
+.calc .res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.calc .r{background:var(--gold-soft);border-radius:12px;padding:10px 12px}
+.calc .r small{display:block;font-size:13px;color:var(--muted);font-weight:600;line-height:1.25}
+.calc .r output{font-size:clamp(19px,5.5vw,26px);font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.status{font-size:13px;color:var(--muted);margin-top:22px}
+a{color:var(--gold)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:440px){.calc .res{grid-template-columns:1fr 1fr}.calc .res .r:last-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:no-preference){.copy,.choice button{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">FOR.MI · созвон с клиентом</div>
+  <h1>Les bébés, детская одежда в Краснодаре</h1>
+  <div class="meta"><span><b>Понедельник, 21 декабря, 13:30</b></span><span>Ксения, владелица</span><span>+7 962 861-94-49</span></div>
+  <div class="goal">
+    <p>Цель: <b>подтвердить структуру, узнать про оплату, доставку и остатки, назвать цену и договориться о варианте.</b> 20 минут, максимум 25.</p>
+    <p>Детская одежда 0–3 года, доставка по России, больше 5 лет работы. 19,4 тыс. подписчиков в Instagram и 2,3 тыс. в Telegram-канале. Заказы только в личке, основной поток через Max. В канале она писала, что один диалог с покупательницей занимает до полутора часов.</p>
+    <p class="quote">«Без сайта уже не смогу вывозить тот объём входящих сообщений. Экранное время уже более 18 часов в сутки. Цель сайта снять нагрузку с ручного оформления заказов: чтобы люди сами могли оформить заказ, а мне приходила только готовая заявка».</p>
+    <p><b>Что она уже сказала, не переспрашивайте:</b> одна страница или минимум категорий (Нарядное, Повседневное, Выписка, Аксессуары), без лишних блоков. Каталог, корзина, оплата на сайте, автоматизация доставки, информация об оплате, доставке, возврате и о магазине. Пример коллег mi-baby.ru: «простое, примитивное для клиентов и лёгкое в корректировке для меня».</p>
+    <p><b>8 октября:</b> вы назвали 35 000 ₽ за каталог с корзиной и формой заказа. Она ответила, что ассортимент уходит за 1–3 часа и вносить правки на сайт долго. Это её главное возражение, ответ готов ниже. Тогда вы обещали заявки в Telegram и домен в цене: теперь заявки в Max или на почту, домен оплачивается отдельно.</p>
+    <p><b>Вчера она написала «я как будто с gpt общаюсь».</b> Поэтому говорите своими словами, фразы ниже только опора. Можно сбиться, засмеяться, сказать «я тоже мама двух погодков». Живой голос сейчас важнее гладкого текста.</p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="timer" id="timer"><output id="clock">00:00</output><span class="hint" id="hint">Нажмите, когда начнётся звонок</span><button type="button" id="tbtn">Начать</button></div>
+  <nav class="steps" aria-label="Этапы">
+    <a href="#pered">Перед звонком</a><a href="#nachalo">Начало<small>2 мин</small></a><a href="#voprosy">Вопросы<small>7</small></a><a href="#vremya">Её время</a><a href="#struktura">Структура<small>4</small></a><a href="#cena">Цена<small>4</small></a><a href="#vybor">Если выбрала</a><a href="#faq">Возражения</a><a href="#riski">Если не так</a><a href="#posle">После</a>
+  </nav>
+</div>
+
+<section id="pered">
+  <h2>Перед звонком</h2>
+  <p class="lead">Всё до 13:30, чтобы на звонке ничего не искать.</p>
+  <div class="card stack">
+    <label class="chk"><input type="checkbox" id="p-kartinki"><span><b>В 13:00 картинки Ксении</b><small>Три слайда структуры по порядку, потом главный экран, потом сообщение ниже. Пусть посмотрит до звонка.</small></span></label>
+    <label class="chk"><input type="checkbox" id="p-platforma"><span><b>Решите, на чём собираете магазин</b><small>От платформы зависит её ежемесячный платёж. Не решили: на звонке говорите «подберу так, чтобы вы добавляли вещи с телефона; платёж за неё на вас, отдельно, сумму пришлю в предложении».</small></span></label>
+    <label class="chk"><input type="checkbox" id="p-ceny"><span><b>Цены: 35 000 / 45 000 / 55 000</b><small>Ниже 35 000 не идём: это цена октября за каталог с корзиной. Просит дешевле: начать с 35 000, оплату и доставку добавить потом.</small></span></label>
+    <label class="chk"><input type="checkbox" id="p-otdelno"><span><b>Что оплачивается отдельно</b><small>Платформа или хостинг, домен около 150–700 ₽ в год, комиссия платёжного сервиса с каждой оплаты. Всё оформляем на неё.</small></span></label>
+    <label class="chk"><input type="checkbox" id="p-srok"><span><b>Сроки по договору</b><small>Структура и первый экран 2 рабочих дня, все блоки 5, запуск 1. Оплата 21–22 декабря: первый экран к 24 декабря, блоки до праздников, запуск в первые рабочие дни января. Онлайн-оплата включается, когда платёжный сервис одобрит подключение.</small></span></label>
+    <label class="chk"><input type="checkbox" id="p-dogovor"><span><b>Договор под рукой</b><small><a href="https://claude.ai/artifact/GHbUGvViRjaMr9BqugbjDR" target="_blank" rel="noopener">Шаблон договора</a>. Отправить в течение часа после «да».</small></span></label>
+    <label class="chk"><input type="checkbox" id="p-primer"><span><b>Пример бутика открыт</b><small>Тот, что вы отправили ей 20 декабря. Понадобится, если снова спросит про готовые магазины.</small></span></label>
+    <label class="chk"><input type="checkbox" id="p-tishina"><span><b>Наушники, тихое место, телефон заряжен</b><small>Эта страница открыта, ответы печатайте коротко, дописать можно сразу после звонка.</small></span></label>
+  </div>
+  <div class="copybox" style="margin-top:8px"><span class="why"><b>В 13:00</b>, после картинок</span>
+    <p id="msg-pered">Ксения, добрый день! Собрала структуру сайта по вашим пожеланиям и первый экран, чтобы на созвоне было нагляднее 🙂 Созваниваемся в 13:30, как договорились.</p>
+    <button class="copy" type="button" data-src="msg-pered">Скопировать</button>
+  </div>
+  <div class="copybox" style="margin-top:8px"><span class="why"><b>Если в 13:40 не на связи</b></span>
+    <p id="msg-wait">Ксения, я на связи. Если сейчас неудобно, напишите, во сколько набрать 🙂</p>
+    <button class="copy" type="button" data-src="msg-wait">Скопировать</button>
+  </div>
+</section>
+
+<section id="nachalo">
+  <h2>Начало <small>2 минуты</small></h2>
+  <div class="stack">
+    <div class="say"><p>Ксения, здравствуйте! Это Анастасия. Удобно сейчас говорить? Дети не отвлекают?</p></div>
+    <p class="why"><b>Зачем про детей:</b> у неё малыши, у вас двое погодков. Одна фраза про это снимает ощущение «робота» лучше любых объяснений.</p>
+    <div class="say"><p>Предлагаю так: я задам несколько вопросов про то, как у вас сейчас проходят заказы, покажу структуру и в конце скажу сроки и стоимость. Минут двадцать, хорошо?</p></div>
+    <div class="card q">
+      <div class="say"><p>Успели посмотреть картинки? Как вам?</p></div>
+      <textarea id="a-kartinki" rows="1" placeholder="Что сказала про структуру и первый экран"></textarea>
+      <p class="why"><b>Понравилось:</b> «Я собирала её по вашему списку: четыре категории и ничего лишнего». <b>Не смотрела:</b> «Ничего, я расскажу, а вы потом глянете спокойно».</p>
+    </div>
+    <div class="card q">
+      <div class="say"><p>Я правильно поняла главное: мама сама выбирает вещь и размер, сама оплачивает, а вам приходит готовая заявка. И вы сами легко добавляете новинки с телефона. Так?</p></div>
+      <textarea id="a-glavnoe" rows="1" placeholder="Что добавила или поправила"></textarea>
+    </div>
+    <p class="why"><b>Спрашивает цену сразу:</b> «Скажу в конце, когда пойму, нужна ли оплата на сайте и как вы отправляете. От этого зависит сумма. В октябре я называла 35 тысяч за каталог с корзиной, с оплатой и доставкой будет больше».</p>
+  </div>
+</section>
+
+<section id="voprosy">
+  <h2>Вопросы <small>7 минут</small></h2>
+  <p class="lead">Один вопрос за раз. После ответа короткая реакция, потом следующий. Отмеченные «важно» задайте обязательно, остальные по времени или текстом после звонка.</p>
+  <div class="stack">
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q1"><span>Как сейчас проходит заказ<span class="tag">важно</span></span></label>
+      <div class="say"><p>Расскажите, как сейчас проходит один заказ. Мама пишет вам в Max, и дальше что? Сколько примерно таких переписок в день?</p></div>
+      <p class="why"><b>Зачем:</b> цифры впишите в «Её время». Слушайте, на чём уходят минуты: «а этот размер есть?», «сколько доставка?», реквизиты, проверка перевода. Каждый такой шаг потом назовите и покажите, какой блок его закрывает.</p>
+      <textarea id="a-q1" rows="1" placeholder="Как идёт заказ, сколько переписок в день, что съедает время"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q2"><span>В наличии или под заказ<span class="tag">важно</span></span></label>
+      <div class="say"><p>Вещи у вас в наличии или часть под заказ? Обычно одна штука каждого размера или несколько?</p></div>
+      <p class="why"><b>Зачем:</b> одна штука на размер: купили, и размер сам пропадает с сайта, две мамы не оплатят одно платье. Под заказ: на карточке метка «под заказ» и срок.</p>
+      <textarea id="a-q2" rows="1" placeholder="Наличие, под заказ, сколько штук на размер"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q3"><span>Как часто новинки<span class="tag">важно</span></span></label>
+      <div class="say"><p>В октябре вы говорили, что коллекция уходит за пару часов. Как часто приходят новинки и сколько вещей обычно одновременно в продаже?</p></div>
+      <p class="why"><b>Зачем:</b> это её главный страх, что сайт отнимет время. После ответа: «Тогда новинку сначала добавляем на сайт, это пара минут с телефона, а в пост и сторис ставите ссылку. Мама переходит и оформляет сама, вопросы про размер уходят». Количество вещей решает, сколько карточек заводить при запуске.</p>
+      <textarea id="a-q3" rows="1" placeholder="Как часто новинки, сколько вещей в продаже"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q4"><span>Оплата и ИП<span class="tag">важно</span></span></label>
+      <div class="say"><p>Как сейчас мамы платят, переводом на карту? И вы оформлены как ИП или как самозанятая?</p></div>
+      <p class="why"><b>Зачем:</b> без статуса оплату на сайте не подключить, тогда честный вариант «Каталог с заявкой». ИП: платёжный сервис даёт облачную кассу, чек покупательнице уходит сам. Самозанятая: сервис, который работает с самозанятыми, чек в «Мой налог». Название сервиса на звонке не обещайте, подберёте после.</p>
+      <textarea id="a-q4" rows="1" placeholder="Как платят сейчас, ИП или самозанятая"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q5"><span>Доставка<span class="tag">важно</span></span></label>
+      <div class="say"><p>Какими службами отправляете? Кто платит доставку, есть бесплатная от какой-то суммы? И самовывоз в Краснодаре бывает?</p></div>
+      <p class="why"><b>Зачем:</b> это её «автоматизация доставки». Отправляет СДЭК по договору: на сайте мама выбирает пункт выдачи, сумма считается сама. Без договора или Почтой: понятная таблица цен в блоке «Доставка».</p>
+      <textarea id="a-q5" rows="1" placeholder="Службы, кто платит, бесплатная от, самовывоз"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q6"><span>Обмен и возврат</span></label>
+      <div class="say"><p>Какие у вас условия обмена и возврата? Например, если размер не подошёл.</p></div>
+      <p class="why"><b>Зачем:</b> блок 07. При продаже через сайт условия должны быть написаны, это спокойствие и для неё, и для мамы.</p>
+      <textarea id="a-q6" rows="1" placeholder="Обмен, возврат, сроки"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q7"><span>Размеры и для кого</span></label>
+      <div class="say"><p>Размеры от какого до какого? И вещи только для девочек или для мальчиков тоже есть?</p></div>
+      <p class="why"><b>Зачем:</b> фильтр по размеру в каталоге. Есть мальчики: обсудите, нужна ли отметка «для мальчиков» внутри четырёх категорий, без пятой.</p>
+      <textarea id="a-q7" rows="1" placeholder="Диапазон размеров, мальчики"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q8"><span>Куда приходят заказы<span class="tag">важно</span></span></label>
+      <div class="say"><p>Куда вам удобнее получать заказы: в Max или на почту? И какой номер ставим на кнопку «Написать в Max» для тех, у кого остался вопрос?</p></div>
+      <p class="why"><b>Не обещайте Telegram:</b> с российского хостинга заявки туда не уходят. Вспомнит про октябрь: ответ в «Возражениях».</p>
+      <textarea id="a-q8" rows="1" placeholder="Max или почта, номер для кнопки"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q9"><span>Фото и первый экран</span></label>
+      <div class="say"><p>Фото вещей снимаете вы сами? Можно брать их из постов? И какое фото вам самой больше всего нравится для первого экрана?</p></div>
+      <p class="why"><b>Зачем:</b> фото из постов годятся для каталога, значит при запуске почти ничего не нужно снимать заново. Её любимое фото на первом экране она будет показывать подругам.</p>
+      <textarea id="a-q9" rows="1" placeholder="Кто снимает, можно ли из постов, фото для первого экрана"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q10"><span>Адрес сайта</span></label>
+      <div class="say"><p>Адрес сайта у вас уже есть? Если нет, подберу что-то вроде les-bebes и проверю, свободен ли.</p></div>
+      <p class="why"><b>Зачем:</b> домен оформляем на неё, оплата отдельно, около 150–700 ₽ в год.</p>
+      <textarea id="a-q10" rows="1" placeholder="Есть ли адрес, какой хочет"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q11"><span>Пример коллег</span></label>
+      <div class="say"><p>Что вам нравится в сайте mi-baby, а что бы вы там убрали?</p></div>
+      <p class="why"><b>Зачем:</b> из него уже взяли одну страницу, метки «новинка» и «последний размер», цену на карточке. Убрали лишние фильтры и двадцать разделов. Её ответ подтвердит или поправит это.</p>
+      <textarea id="a-q11" rows="1" placeholder="Что нравится, что убрать"></textarea>
+    </div>
+    <div class="card q">
+      <label class="chk"><input type="checkbox" id="q12"><span>Срок и кто решает<span class="tag">важно</span></span></label>
+      <div class="say"><p>К какому сроку хотели бы запуститься? И решение принимаете вы, или ещё с кем-то посоветуетесь?</p></div>
+      <p class="why"><b>Зачем:</b> если решает не одна, позовите второго человека на 10 минут, а не «я перескажу». Хочет до Нового года: только каталог с заявкой и при оплате 21–22 декабря, оплата на сайте зависит от одобрения сервиса.</p>
+      <textarea id="a-q12" rows="1" placeholder="Срок, кто ещё решает"></textarea>
+    </div>
+  </div>
+</section>
+
+<section id="vremya">
+  <h2>Её время <small>для себя</small></h2>
+  <p class="lead">Впишите её цифры из первого вопроса. Итоговую фразу скажете перед ценой или если она замолчит после цены.</p>
+  <div class="calc">
+    <div class="ins">
+      <label>Переписок о заказах в день<input class="num" id="c-perepiski" type="number" inputmode="numeric" min="0" placeholder="15"></label>
+      <label>Минут на одну переписку<input class="num" id="c-minuty" type="number" inputmode="numeric" min="0" placeholder="30"></label>
+      <label>Средний заказ, ₽<input class="num" id="c-chek" type="number" inputmode="numeric" min="0" placeholder="4000"></label>
+      <label>Сайт, ₽<input class="num" id="c-sait" type="number" inputmode="numeric" min="0" placeholder="55000"></label>
+    </div>
+    <div class="res">
+      <div class="r"><small>На переписку в день</small><output id="r-den">—</output></div>
+      <div class="r"><small>Вернётся в неделю, если половина заказов через сайт</small><output id="r-nedelya">—</output></div>
+      <div class="r"><small>Сайт стоит как</small><output id="r-zakazy">—</output></div>
+    </div>
+    <div class="say"><p id="r-fraza">Сейчас на переписку о заказах уходит около … часов в день.</p></div>
+    <p class="why">Пустые поля считаются по серым примерам. Вслух называйте только её цифры. Не обещайте «сайт приведёт заказы»: вы обещаете вернуть ей время на тех, кто уже пишет.</p>
+  </div>
+</section>
+
+<section id="struktura">
+  <h2>Структура <small>4 минуты</small></h2>
+  <p class="lead">Картинки у неё в чате с 13:00. Ведите по слайдам: «откройте первую картинку».</p>
+  <div class="stack">
+    <div class="say"><p>Главная мысль такая. Мама видит ваш пост, переходит по ссылке и сразу видит вещи, которые есть в её размере. Кладёт в корзину, выбирает пункт выдачи, оплачивает. А вам приходит уже оплаченная заявка, и не нужно отвечать «а 86 есть?».</p></div>
+    <div class="card">
+      <p class="why"><b>Слайд 1, как мама находит вещь</b></p>
+      <ol class="plain">
+        <li><b>Шапка.</b> Логотип, корзина и кнопка Max, если остался вопрос.</li>
+        <li><b>Первый экран.</b> Фото коллекции и одна кнопка «Смотреть новинки».</li>
+        <li><b>Категории.</b> Нарядное, Повседневное, Выписка, Аксессуары, как вы написали.</li>
+        <li><b>Каталог.</b> Размеры в наличии видны на карточке, проданное пропадает само.</li>
+        <li><b>Карточка вещи.</b> Фото, размер, состав, таблица размеров, «В корзину».</li>
+      </ol>
+      <p class="why"><b>Слайд 2, заказ без переписки</b></p>
+      <ol class="plain" start="6">
+        <li><b>Корзина и оформление.</b> Имя, телефон, пункт выдачи, оплата картой или по СБП.</li>
+        <li><b>Доставка, оплата, возврат.</b> Ответы, которые вы пишете каждый день.</li>
+        <li><b>О магазине.</b> Пара строк о вас и отзывы мам.</li>
+        <li><b>Подвал.</b> Max, Telegram, Instagram, реквизиты.</li>
+      </ol>
+      <p class="why"><b>Слайд 3, что видит она:</b> готовая заявка в Max, новинка за 4 шага с телефона, путь заказа.</p>
+    </div>
+    <div class="say"><p>И ещё одно. Вы писали в канале, что от вашего имени пишут мошенники. Сайт с вашими реквизитами покажет мамам, где настоящий магазин.</p></div>
+    <div class="card q">
+      <div class="say"><p>Что бы вы добавили или убрали? Может, что-то лишнее?</p></div>
+      <textarea id="a-struktura" rows="2" placeholder="Что добавить, что убрать"></textarea>
+      <p class="why"><b>Хочет убрать «О магазине»:</b> можно, слить в подвал. <b>Хочет больше категорий:</b> до шести без доплаты, дальше считаем.</p>
+    </div>
+  </div>
+</section>
+
+<section id="cena">
+  <h2>Цена <small>4 минуты</small></h2>
+  <div class="stack">
+    <div class="say"><p>Теперь по стоимости. В октябре я называла 35 тысяч за каталог с корзиной и заявкой. Сейчас вы хотите ещё оплату на сайте и чтобы доставка считалась сама, это отдельная настройка. Поэтому три варианта.</p></div>
+    <div class="vars">
+      <div class="var"><b>Каталог с заявкой</b><span class="price">35 000 ₽</span><p>9 блоков, четыре категории, размеры в наличии, корзина. Вам в Max или на почту приходит заказ с вещами, размерами и адресом. Оплату присылаете ссылкой, как сейчас.</p></div>
+      <div class="var"><b>Магазин с оплатой</b><span class="price">45 000 ₽</span><p>Всё то же плюс оплата картой или по СБП на сайте: заказ приходит уже оплаченным. Доставка по таблице цен, вещи заводите сами.</p></div>
+      <div class="var hi"><b>Магазин под ключ<span class="mark">советую</span></b><span class="price">55 000 ₽</span><p>Оплата на сайте, доставка считается сама по пункту выдачи. Я сама заведу первые 30 вещей из ваших постов и за 20 минут покажу, как добавлять новинку с телефона. 30 дней сопровождения и отчёт: сколько мам зашло и сколько оформило заказ.</p></div>
+    </div>
+    <p class="why"><b>Кому 35 000:</b> пока нет ИП или самозанятости, или хочется начать проще. <b>Кому 45 000:</b> доставка одной ценой и готова заводить вещи сама. <b>55 000</b> закрывает весь её список целиком, поэтому «советую».</p>
+    <div class="say"><p>Платформа, адрес сайта и комиссия за оплату оформляются на вас и оплачиваются отдельно. Комиссия обычно около трёх процентов с оплаты картой, по СБП меньше, точно скажу по тарифу сервиса.</p></div>
+    <div class="pause"><b>Пауза 3–5 секунд.</b> Молчите. Не объясняйте и не оправдывайтесь, пусть подумает.</div>
+    <div class="say"><p>Какой вариант вам подходит?</p></div>
+    <p class="why"><b>Молчит долго:</b> фраза из «Её время». <b>Про оплату частями не говорите</b>, пока не выбрала вариант.</p>
+    <div class="card q">
+      <span class="why"><b>Что выбрала</b></span>
+      <div class="choice" id="variant">
+        <button type="button" data-v="35" aria-pressed="false">Каталог, 35 000</button>
+        <button type="button" data-v="45" aria-pressed="false">С оплатой, 45 000</button>
+        <button type="button" data-v="55" aria-pressed="false">Под ключ, 55 000</button>
+        <button type="button" data-v="dumaet" aria-pressed="false">Думает</button>
+        <button type="button" data-v="pozzhe" aria-pressed="false">После Нового года</button>
+      </div>
+      <textarea id="a-cena" rows="1" placeholder="Что сказала про цену"></textarea>
+    </div>
+  </div>
+</section>
+
+<section id="vybor">
+  <h2>Если выбрала</h2>
+  <div class="stack">
+    <div class="say"><p>Отлично. Оплату вам удобнее в две части или в три?</p></div>
+    <p class="why">Две части 50/50: 55 000 это 27 500 и 27 500, 45 000 это 22 500 и 22 500, 35 000 это 17 500 и 17 500. Три части 30/40/30: 16 500, 22 000, 16 500 / 13 500, 18 000, 13 500 / 10 500, 14 000, 10 500. Последняя часть после запуска.</p>
+    <div class="card q">
+      <div class="choice" id="chasti">
+        <button type="button" data-v="2" aria-pressed="false">Две части</button>
+        <button type="button" data-v="3" aria-pressed="false">Три части</button>
+      </div>
+    </div>
+    <div class="say"><p>Сегодня в течение часа пришлю договор и реквизиты. Как придёт первая часть, начинаю. Структура у нас уже готова, так что через два рабочих дня покажу первый экран.</p></div>
+    <div class="say"><p>От вас понадобится немного: условия доставки и возврата, номер Max и доступ к платёжному сервису, когда дойдём до оплаты. Фото возьму из ваших постов. Список пришлю текстом.</p></div>
+    <div class="card q">
+      <div class="say"><p>Договор оформляю на вас лично или на ИП?</p></div>
+      <textarea id="a-dogovor" rows="1" placeholder="ФИО или ИП, реквизиты пришлёт"></textarea>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Возражения и вопросы</h2>
+  <p class="lead">Нажмите на вопрос, чтобы увидеть ответ. Тон спокойный: вы не уговариваете, вы объясняете. Первое возражение самое вероятное, она уже говорила его в октябре.</p>
+  <div class="stack">
+    <details class="faq main"><summary>«Ассортимент уходит за пару часов, вносить правки на сайт это время»</summary><div class="in">
+      <div class="say"><p>Да, вы это говорили в октябре, и я сделала сайт под это. Новинка добавляется с телефона в четыре шага: фото, название и цена, размеры, «Опубликовать». Фото то же, что для поста.</p></div>
+      <div class="say"><p>А продажи сайт отмечает сам: мама оплатила последний 86-й, и он пропал с сайта. Вам ничего не нужно убирать руками. Руками только то, что продали в личке, это одна кнопка.</p></div>
+      <div class="say"><p>И главное: сейчас на каждую вещь вы отвечаете десяти мамам. С сайтом вы тратите две минуты на добавление, а дальше мамы оформляют сами.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Мамы привыкли писать в Max, на сайт не пойдут»</summary><div class="in">
+      <div class="say"><p>Кто хочет спросить, пусть пишет, кнопка Max будет на каждом экране. Вы сами в октябре сказали, что мамы, которые готовы оплатить, времени почти не отнимают. Время уходит на «а этот размер есть?» и «сколько доставка?». На это сайт ответит за вас.</p></div>
+      <div class="say"><p>А привыкают быстро, если в посте и сторис стоит ссылка «заказать на сайте». Через месяц покажу цифры: сколько мам оформили сами.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Покажите готовые интернет-магазины»</summary><div class="in">
+      <div class="say"><p>Пример бутика я вам отправляла. А как я работаю, вы уже видите: структуру и первый экран для вас я собрала до оплаты, на ваших вещах и по вашему списку.</p></div>
+      <p class="why">Не называйте сайтом-магазином то, что им не было. Честно и коротко.</p>
+    </div></details>
+    <details class="faq"><summary>«Это как будто с ИИ» или «вы пишете через нейросеть?»</summary><div class="in">
+      <div class="say"><p>Когда переписок много, помощники для текстов выручают, честно. Но разбираюсь в вашей задаче, собираю сайт и отвечаю за него по договору я сама. Вот, разговариваем голосом 🙂</p></div>
+      <p class="why">Не отрицайте и не оправдывайтесь. Шутка про «сама иногда как робот» уже была в переписке, она её приняла.</p>
+    </div></details>
+    <details class="faq"><summary>«Дорого» или «в октябре было 35»</summary><div class="in">
+      <div class="say"><p>Понимаю. 35 тысяч никуда не делись: каталог с корзиной и заявкой стоит столько же. Разница в оплате на сайте и доставке, их можно добавить потом.</p></div>
+      <div class="say"><p>Если посчитать ваше время: сейчас переписка занимает … часов в день. Даже если сайт заберёт половину, это … часов в неделю вам обратно.</p></div>
+      <p class="why">Цену не режем. Не купит за 55, не купит и за 50: дело в ценности. Ниже 35 000 не идём.</p>
+    </div></details>
+    <details class="faq"><summary>«А скидку?»</summary><div class="in">
+      <div class="say"><p>Могу так: минус 10%, если оплатите сразу целиком. Тогда за 55 000 выйдет 49 500.</p></div>
+      <p class="why">Скидка только в обмен на уступку: полная оплата, меньше работы или рекомендация. Просто так никогда.</p>
+    </div></details>
+    <details class="faq"><summary>«А заявки в Telegram? Вы же писали»</summary><div class="in">
+      <div class="say"><p>Да, в октябре я так писала, и потом выяснила на практике: с российского хостинга заявки в Telegram не уходят, обойти это нельзя. Поэтому заказы будут приходить в Max или на почту. У вас основной поток и так в Max, так даже удобнее.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Продаю и в личке, и на сайте: остатки собьются?»</summary><div class="in">
+      <div class="say"><p>Что купили на сайте, сайт спишет сам. Что продали в Max, отмечаете одной кнопкой с телефона. А чем больше мам оформляют на сайте, тем меньше ручного.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Сколько потом платить каждый месяц?»</summary><div class="in">
+      <div class="say"><p>Платформа или хостинг и адрес сайта оформляются на вас, это ваше. Сумму за платформу пришлю в предложении, адрес сайта несколько сотен рублей в год. Комиссия за оплату списывается с каждого заказа, около трёх процентов с карты.</p></div>
+      <div class="say"><p>Новинки вы добавляете сами, поэтому сопровождение не обязательно. Если захотите, чтобы правки делала я, это 5 000 в месяц.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Комиссия с каждой оплаты, ещё и это»</summary><div class="in">
+      <div class="say"><p>Да, около трёх процентов с карты, по СБП меньше. Зато вы не присылаете реквизиты, не проверяете переводы и не ждёте «я оплатила, проверьте». Заказ приходит уже оплаченным.</p></div>
+      <p class="why">Совсем не хочет комиссию: вариант «Каталог с заявкой» за 35 000.</p>
+    </div></details>
+    <details class="faq"><summary>«Нужна онлайн-касса? Это сложно»</summary><div class="in">
+      <div class="say"><p>Если вы ИП, платёжный сервис даёт облачную кассу, и чек уходит маме сам. Если самозанятая, чек формируется в «Мой налог». Подключение я помогу настроить, вам нужно будет только подтвердить данные.</p></div>
+      <p class="why">Точные условия сервиса не обещайте на звонке, уточните после.</p>
+    </div></details>
+    <details class="faq"><summary>«Можно сделать самой на Тильде»</summary><div class="in">
+      <div class="say"><p>Можно. Разница в том, что я делаю всё за вас: каталог, оплату, доставку, тексты про возврат и доставку, документы для сайта. И учу добавлять вещи за две минуты. А у вас и так 18 часов в телефоне.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Почему не Wildberries или Ozon?»</summary><div class="in">
+      <div class="say"><p>Маркетплейс берёт заметную комиссию с каждой продажи, и мама там покупает у маркетплейса, а не у вас. Ваши 19 тысяч подписчиц уже знают вас. Сайт для них: перешла из поста и купила у вас.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Сколько будет заказов? Гарантируете?»</summary><div class="in">
+      <div class="say"><p>Число обещать не буду, это было бы нечестно. Сайт не приводит новых мам сам по себе, он забирает ручную работу с тех, кто уже пишет. Через 30 дней покажу, сколько мам зашло и сколько оформило заказ.</p></div>
+    </div></details>
+    <details class="faq"><summary>«А чтобы сайт находили в Яндексе?»</summary><div class="in">
+      <div class="say"><p>Рекламу в Яндекс Директе я настраиваю сама. Запускать лучше, когда сайт уже работает. Бюджет на показы платите Яндексу напрямую, настройку посчитаю отдельно.</p></div>
+      <p class="why">Первое место в поиске без рекламы не обещаем.</p>
+    </div></details>
+    <details class="faq"><summary>«А гарантии? Если не понравится?»</summary><div class="in">
+      <div class="say"><p>Работаем по договору, оплата частями, последнюю часть платите после запуска. В каждый этап входят два круга правок, а ошибки в первые 30 дней после запуска исправляю без доплаты.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Сделайте, потом оплачу»</summary><div class="in">
+      <div class="say"><p>Структуру и первый экран вы уже видите до оплаты. Дальше работаю по договору с оплатой частями, последняя часть после запуска.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Подумаю» или «посоветуюсь с мужем»</summary><div class="in">
+      <div class="say"><p>Конечно. Что хотите обдумать: цену, сроки или какой вариант?</p></div>
+      <p class="why">Часто за «подумаю» стоит один конкретный вопрос. Ответьте на него. Советуется с мужем: «Давайте я за 10 минут расскажу вам обоим, когда ему удобно?»</p>
+      <div class="say"><p>Если хотите закрепить цену и место в моём графике, можно внести бронь 5 000, она входит в стоимость. Или скажите, в какой день мне вернуться: в среду или в четверг?</p></div>
+      <textarea id="a-dumaet" rows="1" placeholder="Что хочет обдумать, когда вернуться"></textarea>
+    </div></details>
+    <details class="faq"><summary>«Давайте после Нового года»</summary><div class="in">
+      <div class="say"><p>Можно. Тогда давайте закрепим цену: бронь 5 000, она входит в стоимость, и я начинаю сразу после праздников. Или начинаем сейчас, и к весенней коллекции сайт уже работает.</p></div>
+      <p class="why">Напомните её же слова: «без сайта уже не вывожу». Каждая неделя ожидания это ещё неделя по 18 часов в телефоне. Скажите это мягко, один раз.</p>
+    </div></details>
+    <details class="faq"><summary>«Успеете до Нового года?»</summary><div class="in">
+      <div class="say"><p>Каталог с заявкой успеем, если оплата придёт 21–22 декабря. Оплату на сайте включаем, когда платёжный сервис одобрит подключение, на это нужно несколько дней. Честнее запуск в первые рабочие дни января.</p></div>
+      <p class="why">Срок по договору идёт со следующего рабочего дня после первой оплаты и материалов.</p>
+    </div></details>
+    <details class="faq"><summary>«Нужно больше: каталог на сотню вещей, фильтры, личный кабинет»</summary><div class="in">
+      <div class="say"><p>Можно, но тогда это другой объём, посчитаю отдельно. Давайте сначала запустим простую страницу, как вы и хотели, а потом добавим, что правда понадобится.</p></div>
+    </div></details>
+    <details class="faq"><summary>«Как платить вам? Нужен чек?»</summary><div class="in">
+      <div class="say"><p>Работаю как самозанятая: договор, оплата переводом на карту, чек из «Мой налог» в тот же день. Если платите от ИП, чек выбью на него.</p></div>
+    </div></details>
+  </div>
+</section>
+
+<section id="riski">
+  <h2>Если пойдёт не так</h2>
+  <div class="stack">
+    <div class="risk"><h3>Плачет ребёнок, её отвлекают</h3>
+      <p>«Ксения, понимаю как никто. Давайте я наберу, когда малыш уснёт? Во сколько удобно?» Лучше перенести, чем говорить о цене на бегу.</p></div>
+    <div class="risk"><h3>«Пришлите всё текстом»</h3>
+      <p>Соглашайтесь: «Хорошо, пришлю сегодня». Задайте два вопроса (ИП или самозанятая, какими службами отправляет) и напишите в сессию: соберу сообщение с ценой, оно закончится вопросом «Какой вариант вам подходит?».</p></div>
+    <div class="risk"><h3>Нет ни ИП, ни самозанятости</h3>
+      <p>Оплату на сайте не подключить. Предлагайте «Каталог с заявкой» за 35 000, а оплату добавить, когда оформится.</p></div>
+    <div class="risk"><h3>Снова чувствует «робота»</h3>
+      <p>Замедлитесь, задайте личный вопрос: «Сколько вашим малышам?» Расскажите про своих погодков. Потом вернитесь к делу.</p></div>
+    <div class="risk"><h3>Цена шокирует</h3>
+      <p>Не спорьте. «Каталог с заявкой» за 35 000, остальное потом. Ниже 35 000 нет.</p></div>
+    <div class="risk"><h3>Связь рвётся</h3>
+      <p>Перезвоните обычным звонком на +7 962 861-94-49.</p></div>
+    <div class="risk"><h3>Прошло 20 минут</h3>
+      <p>Сокращайте: цена и вариант сейчас, остальные вопросы списком в переписке.</p></div>
+  </div>
+</section>
+
+<section id="posle">
+  <h2>После звонка</h2>
+  <div class="stack">
+    <div class="card">
+      <ul class="plain">
+        <li>Выбрала: в течение часа договор и реквизиты. <a href="https://claude.ai/artifact/GHbUGvViRjaMr9BqugbjDR" target="_blank" rel="noopener">Шаблон договора</a></li>
+        <li>Напишите в сессию «созвонились»: я прочитаю ответы с этой страницы, заполню договор и обновлю трекер.</li>
+      </ul>
+    </div>
+    <div class="copybox"><span class="why"><b>Договорились</b></span>
+      <p id="msg-da">Ксения, спасибо за разговор! Как договорились: магазин под ключ за 55 000 ₽, оплата в две части. Ниже договор и реквизиты. Как придёт первая часть, начинаю 🙂</p>
+      <button class="copy" type="button" data-src="msg-da">Скопировать</button>
+      <p class="why">Поменяйте вариант, сумму и число частей, если выбрала другое.</p>
+    </div>
+    <div class="copybox"><span class="why"><b>Думает</b></span>
+      <p id="msg-dumaet">Ксения, спасибо за разговор! Если появятся вопросы, пишите в любое время. Вернусь к вам в среду, хорошо?</p>
+      <button class="copy" type="button" data-src="msg-dumaet">Скопировать</button>
+    </div>
+    <div class="copybox"><span class="why"><b>Материалы</b>, после оплаты</span>
+      <p id="msg-mat">Чтобы начать, пришлите, пожалуйста:
+1. Условия доставки: службы, цены, бесплатная от какой суммы, самовывоз
+2. Условия обмена и возврата
+3. Таблицу размеров, если она у вас есть
+4. Номер Max для кнопки и почту для заказов
+5. Пару строк о магазине и 3–5 отзывов мам скриншотами
+6. Данные ИП или самозанятости для подключения оплаты
+Фото вещей возьму из ваших постов. Если чего-то нет, не страшно, начну с того, что есть 🙂</p>
+      <button class="copy" type="button" data-src="msg-mat">Скопировать</button>
+    </div>
+    <div class="card q">
+      <span class="why"><b>Итог звонка</b></span>
+      <textarea id="a-itog" rows="3" placeholder="О чём договорились, что дальше"></textarea>
+    </div>
+  </div>
+</section>
+
+<p class="status" id="status">Ответы сохраняются на этом телефоне.</p>
+</div>
+
+<script>
+{
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  const LS="zvonok-les-bebes";
+  let local={};try{local=JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){}
+  let db=null;const timers={};
+  const fmt=n=>Math.round(n).toLocaleString("ru-RU");
+  const ch=h=>{const r=Math.round(h*10)/10;return String(r).replace(".",",")+" ч"};
+
+  function calc(){
+    const v=(id,def)=>{const x=parseFloat(String($("#"+id).value).replace(",","."));return isFinite(x)&&x>0?x:def};
+    const p=v("c-perepiski",15),m=v("c-minuty",30),c=v("c-chek",4000),s=v("c-sait",55000);
+    const den=p*m/60,ned=den*7/2,z=Math.ceil(s/c);
+    $("#r-den").textContent=ch(den);
+    $("#r-nedelya").textContent=ch(ned);
+    $("#r-zakazy").textContent=z+" зак.";
+    const pl=(n,a,b,c)=>{const t=n%10,h=n%100;return n+" "+(t===1&&h!==11?a:t>=2&&t<=4&&(h<10||h>=20)?b:c)};
+    $("#r-fraza").textContent="Сейчас на переписку о заказах уходит около "+pl(Math.max(1,Math.round(den)),"часа","часов","часов")+" в день. Если хотя бы половину заказов мамы оформят сами, это примерно "+pl(Math.max(1,Math.round(ned)),"час","часа","часов")+" в неделю вам обратно. А весь сайт стоит как "+pl(z,"ваш средний заказ","ваших средних заказа","ваших средних заказов")+".";
+  }
+
+  function apply(k,v){
+    const el=document.getElementById(k);
+    if(!el)return;
+    if(el.type==="checkbox"){el.checked=!!v;el.closest(".chk")?.classList.toggle("done",!!v);return}
+    if(el.tagName==="TEXTAREA"||el.tagName==="INPUT"){if(document.activeElement!==el)el.value=v||"";if(el.classList.contains("num"))calc();if(el.tagName==="TEXTAREA")fitOne(el);return}
+    if(el.classList.contains("choice"))[...el.children].forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)));
+  }
+  function fitOne(t){t.style.height="auto";t.style.height=Math.min(t.scrollHeight+2,260)+"px"}
+  function save(k,v,delay){
+    local[k]=v;try{localStorage.setItem(LS,JSON.stringify(local))}catch(e){}
+    if(!db)return;
+    clearTimeout(timers[k]);
+    timers[k]=setTimeout(()=>{db.doc("otvety/"+k).set({v:v,t:Date.now()}).catch(()=>{$("#status").textContent="Не сохранилось в общем хранилище, ответ есть только на этом телефоне."})},delay||0);
+  }
+  Object.entries(local).forEach(([k,v])=>apply(k,v));
+  calc();
+
+  $$("input[type=checkbox]").forEach(c=>c.addEventListener("change",()=>{c.closest(".chk")?.classList.toggle("done",c.checked);save(c.id,c.checked)}));
+  $$("textarea").forEach(t=>{t.addEventListener("input",()=>{fitOne(t);save(t.id,t.value,700)});setTimeout(()=>fitOne(t),0)});
+  $$("input.num").forEach(i=>i.addEventListener("input",()=>{calc();save(i.id,i.value,700)}));
+  $$(".choice").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+    const on=b.getAttribute("aria-pressed")!=="true";[...g.children].forEach(x=>x.setAttribute("aria-pressed",String(on&&x===b)));save(g.id,on?b.dataset.v:"")}));
+
+  function copyText(text,btn){
+    const ok=()=>{const o=btn.textContent;btn.textContent="Скопировано";btn.classList.add("done");setTimeout(()=>{btn.textContent=o;btn.classList.remove("done")},1400)};
+    const fb=()=>{const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){}ta.remove()};
+    try{navigator.clipboard.writeText(text).then(ok,fb)}catch(e){fb()}
+  }
+  $$(".copy").forEach(b=>b.addEventListener("click",()=>copyText(document.getElementById(b.dataset.src).textContent,b)));
+
+  let start=0,iv=null;
+  const tick=()=>{const s=Math.floor((Date.now()-start)/1000),m=Math.floor(s/60);
+    $("#clock").textContent=String(m).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+    $("#timer").classList.toggle("late",m>=20);
+    $("#hint").textContent=m<2?"Начало: удобно ли, план, картинки, главное её словами":m<9?"Вопросы: заказ, наличие, новинки, ИП, доставка, Max":m<13?"Структура по слайдам, что добавить или убрать":m<17?"Цена: три варианта, пауза, «Какой вариант подходит?»":m<20?"Выбор варианта и оплата частями":"20 минут прошло, переходите к выбору"};
+  $("#tbtn").addEventListener("click",()=>{
+    if(iv){clearInterval(iv);iv=null;$("#tbtn").textContent="Заново";$("#tbtn").classList.remove("stop");return}
+    start=Date.now();iv=setInterval(tick,1000);tick();$("#tbtn").textContent="Стоп";$("#tbtn").classList.add("stop");
+    try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{})}catch(e){}
+  });
+
+  if(window.claude&&window.claude.use){
+    claude.use("db").then(d=>{
+      if(!d)return;db=d;
+      d.collection("otvety").onSnapshot(snap=>{
+        snap.docs.forEach(doc=>{const x=doc.data();if(x){local[doc.id]=x.v;apply(doc.id,x.v)}});
+        try{localStorage.setItem(LS,JSON.stringify(local))}catch(e){}
+        $("#status").textContent="Ответы сохраняются, я прочитаю их после звонка.";
+      },()=>{});
+    }).catch(()=>{});
+  }
+}
+</script>
+</body>
+</html>
