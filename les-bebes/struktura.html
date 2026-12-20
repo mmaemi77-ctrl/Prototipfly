@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les bébés · структура</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<style>
+/* Слайды структуры 4:5: 540×675 CSS, снимаются в 2x = 1080×1350 */
+:root{--bg:#FBF6F0;--paper:#FFFFFF;--ink:#4A3628;--muted:#86766A;--dim:#A99A8D;--line:#EEE3D8;--sky:#DCE8F4;--blush:#F5E0E1;--cream:#F3E6D9;--gold:#C49A6C;--rose:#BE6F7B;--max:#5B6CF0}
+*{box-sizing:border-box}
+body{margin:0;background:#E9E1D8;display:grid;gap:20px;justify-content:center;padding:20px;font-family:"Inter Tight",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+.slide{width:540px;height:675px;position:relative;overflow:hidden;background:var(--bg);isolation:isolate;padding:22px 24px 16px;display:grid;grid-template-rows:auto 1fr auto;gap:12px}
+.slide::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 32% at 100% 0%,var(--sky),transparent 70%),radial-gradient(50% 30% at 0% 100%,var(--blush),transparent 70%)}
+.top{display:grid;gap:7px}
+.br{display:flex;align-items:center;gap:9px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.br img{width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.br span{margin-left:auto;color:var(--dim)}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:31px;line-height:1.02;letter-spacing:-.005em}
+h1 em{font-style:italic;font-weight:600;color:var(--rose)}
+.top p{font-size:13px;color:var(--muted);line-height:1.42}
+
+.rows{display:grid;gap:7px;align-content:start}
+.r{display:grid;grid-template-columns:minmax(0,1fr) 152px;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:6px 6px 6px 14px;box-shadow:0 10px 24px -20px rgb(110 80 50 / .45)}
+.r .tx{display:grid;gap:2px;min-width:0}
+.no{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--gold)}
+.r h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:19px;line-height:1.05}
+.r p{font-size:11.5px;line-height:1.34;color:var(--muted)}
+.v{height:64px;border-radius:11px;background:var(--bg);border:1px solid var(--line);padding:6px;display:grid;gap:4px;align-content:start;overflow:hidden;position:relative}
+.v>*{min-width:0}
+.ln{display:block;height:5px;border-radius:3px;background:var(--line)}
+.ln.d{background:#CDBFB2}
+.ph{border-radius:7px;background:var(--cream) center/cover}
+.pill{display:inline-block;font-size:8px;font-weight:800;border-radius:99px;padding:3px 6px;background:var(--paper);border:1px solid var(--line);white-space:nowrap;line-height:1.2}
+.pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{display:block;background:var(--ink);color:var(--bg);border-radius:99px;text-align:center;font-size:8.5px;font-weight:800;padding:4px 6px;line-height:1.2}
+.tag{position:absolute;font-size:7px;font-weight:800;color:#fff;background:var(--rose);border-radius:99px;padding:2px 5px;line-height:1.2}
+.sz{font-size:7.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--dim);font-weight:600;letter-spacing:.04em}
+.foot b{color:var(--muted);font-weight:700}
+
+#s2 .v{height:70px}
+#s2 .rows{gap:8px}
+/* было и стало */
+.was{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-self:start}
+.was div{border-radius:14px;padding:10px 12px;display:grid;gap:3px;font-size:11.8px;line-height:1.38}
+.was b{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.was .old{background:var(--paper);border:1px dashed #D8C7B8;color:var(--muted)}
+.was .old b{color:var(--dim)}
+.was .new{background:var(--ink);color:var(--bg)}
+.was .new b{color:var(--gold)}
+
+/* слайд 3 */
+.msg{background:var(--paper);border:1px solid var(--line);border-radius:18px 18px 18px 5px;padding:12px 14px;font-size:12.5px;line-height:1.55;box-shadow:0 14px 30px -22px rgb(110 80 50 / .55)}
+.msg .hd{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:11px;font-weight:800;color:var(--max)}
+.msg .hd i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#4FA3FF,#7A5BF0);display:block}
+.msg .hd span{margin-left:auto;color:var(--dim);font-weight:600}
+.msg strong{display:block;font-size:13.5px;margin-bottom:2px}
+.msg .ok{display:inline-block;font-size:10px;font-weight:800;color:#2F7D57;background:#E3F3EA;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:1px}
+.cap{font-size:11px;color:var(--dim);margin-top:5px}
+.adm{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:9px}
+.adm h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;font-weight:700;line-height:1.05}
+.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.st div{display:grid;gap:5px;align-content:start}
+.st i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font:800 12px "Inter Tight",sans-serif;color:var(--rose)}
+.st span{font-size:11.2px;line-height:1.3;font-weight:600}
+.path{display:grid;gap:8px}
+.path b{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.path ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.path li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 7px;font-size:10.8px;line-height:1.3;font-weight:600;display:grid;gap:4px;align-content:start}
+.path li i{font-style:normal;font:800 13px/1 "Inter Tight",sans-serif;color:var(--rose)}
+.path li.you{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.path li.you i{color:var(--gold)}
+.note{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;background:var(--sky);border-radius:14px;padding:10px 12px;font-size:12px;line-height:1.4}
+.note i{width:30px;height:30px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--rose);font-size:14px}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<div class="slide" id="s1">
+  <div class="top">
+    <div class="br"><img src="img/logo.png" alt="">Структура сайта Les bébés<span>1/3</span></div>
+    <h1>Мама выбирает сама, вам приходит <em>готовая заявка</em></h1>
+    <p>Одна страница, четыре категории и&nbsp;ничего лишнего. Сначала то, как покупательница находит вещь.</p>
+  </div>
+  <div class="rows">
+    <div class="r"><div class="tx"><span class="no">01</span><h3>Шапка</h3><p>Логотип, корзина и&nbsp;кнопка Max. Видна всегда, пока листаешь</p></div>
+      <div class="v" style="align-content:center;gap:7px">
+        <div style="display:flex;align-items:center;gap:5px"><img src="img/logo.png" alt="" style="width:20px;height:20px;border-radius:50%"><span class="ln d" style="width:26px"></span><span class="ln" style="width:20px"></span><span style="margin-left:auto;width:15px;height:15px;border-radius:5px;border:1.6px solid var(--ink);position:relative"><span style="position:absolute;top:-6px;right:-6px;width:11px;height:11px;border-radius:50%;background:var(--rose);color:#fff;font:800 7px/11px 'Inter Tight';text-align:center">2</span></span></div>
+        <div style="display:flex;gap:4px"><span class="pill">Каталог</span><span class="pill" style="background:var(--max);border-color:var(--max);color:#fff">Max</span></div>
+      </div></div>
+    <div class="r"><div class="tx"><span class="no">02</span><h3>Первый экран</h3><p>Фото новой коллекции и&nbsp;кнопка «Смотреть новинки». Оплата на&nbsp;сайте, доставка по&nbsp;России</p></div>
+      <div class="v" style="grid-template-columns:minmax(0,1fr) 56px;gap:5px;align-content:stretch">
+        <div style="display:grid;gap:4px;align-content:center"><span class="ln d" style="width:92%;height:6px"></span><span class="ln d" style="width:70%;height:6px"></span><span class="ln" style="width:80%"></span><span class="btn" style="margin-top:2px">Смотреть новинки</span></div>
+        <div class="ph" style="background-image:url(img/malyshka.jpg);background-position:50% 35%"></div>
+      </div></div>
+    <div class="r"><div class="tx"><span class="no">03</span><h3>Категории</h3><p>Четыре кнопки, закрепляются сверху при прокрутке. Мама на&nbsp;праздник не&nbsp;листает пижамы</p></div>
+      <div class="v" style="grid-template-columns:1fr 1fr;gap:5px;align-content:center">
+        <span class="pill on" style="text-align:center">Нарядное</span><span class="pill" style="text-align:center">Повседневное</span><span class="pill" style="text-align:center">Выписка</span><span class="pill" style="text-align:center">Аксессуары</span>
+      </div></div>
+    <div class="r"><div class="tx"><span class="no">04</span><h3>Каталог</h3><p>Карточки как в&nbsp;Instagram. Размеры в&nbsp;наличии видны сразу, проданное пропадает само</p></div>
+      <div class="v" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:4px">
+        <div style="display:grid;gap:2px;position:relative"><div class="ph" style="height:44px;background-image:url(img/p-tulle.jpg)"></div><span class="sz">74 · 80 · 86</span><span class="ln" style="width:70%"></span></div>
+        <div style="display:grid;gap:2px;position:relative"><div class="ph" style="height:44px;background-image:url(img/p-blue.jpg)"></div><span class="sz">62 · 68</span><span class="ln" style="width:60%"></span><span class="tag" style="left:3px;top:3px">новинка</span></div>
+        <div style="display:grid;gap:2px;position:relative"><div class="ph" style="height:44px;background-image:url(img/p-hound.jpg)"></div><span class="sz" style="color:var(--rose)">остался 92</span><span class="ln" style="width:65%"></span></div>
+      </div></div>
+    <div class="r"><div class="tx"><span class="no">05</span><h3>Карточка вещи</h3><p>Несколько фото, выбор размера, состав и&nbsp;таблица размеров. Кнопка «В&nbsp;корзину»</p></div>
+      <div class="v" style="grid-template-columns:50px minmax(0,1fr);gap:6px;align-content:stretch">
+        <div class="ph" style="background-image:url(img/p-tartan.jpg)"></div>
+        <div style="display:grid;gap:4px;align-content:center"><span class="ln d" style="width:85%"></span><div style="display:flex;gap:3px"><span class="pill">74</span><span class="pill on">80</span><span class="pill">86</span></div><span class="btn">В корзину</span></div>
+      </div></div>
+  </div>
+  <div class="foot"><span>Набросок для&nbsp;<b>Les bébés</b> · Краснодар</span><span>FOR.MI</span></div>
+</div>
+
+<!-- 2 -->
+<div class="slide" id="s2" style="grid-template-rows:auto auto 1fr auto">
+  <div class="top">
+    <div class="br"><img src="img/logo.png" alt="">Структура сайта Les bébés<span>2/3</span></div>
+    <h1>Заказ и&nbsp;оплата <em>без переписки</em></h1>
+    <p>Ответы на&nbsp;вопросы, которые вы пишете каждый день, стоят прямо на&nbsp;странице.</p>
+  </div>
+  <div class="rows">
+    <div class="r"><div class="tx"><span class="no">06</span><h3>Корзина и&nbsp;оформление</h3><p>Имя, телефон, пункт выдачи на&nbsp;карте. Доставка считается сама, оплата картой или по&nbsp;СБП</p></div>
+      <div class="v" style="gap:4px;align-content:center">
+        <div style="display:grid;grid-template-columns:1fr 34px;gap:4px"><span style="display:block;height:12px;border-radius:5px;background:var(--paper);border:1px solid var(--line)"></span><span style="display:block;height:12px;border-radius:5px;background:var(--sky);position:relative"><span style="position:absolute;left:12px;top:2px;width:7px;height:7px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--rose)"></span></span></div>
+        <span style="display:block;height:12px;border-radius:5px;background:var(--paper);border:1px solid var(--line)"></span>
+        <div style="display:flex;gap:3px;align-items:center"><span class="pill">Карта</span><span class="pill">СБП</span><span class="btn" style="flex:1">Оплатить</span></div>
+      </div></div>
+    <div class="r"><div class="tx"><span class="no">07</span><h3>Доставка, оплата, возврат</h3><p>Раскрывающиеся пункты и&nbsp;таблица размеров по&nbsp;росту и&nbsp;возрасту</p></div>
+      <div class="v" style="gap:5px;align-content:center">
+        <div style="display:flex;justify-content:space-between;font-size:8px;font-weight:700"><span>Доставка</span><span>+</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:8px;font-weight:700"><span>Обмен и возврат</span><span>+</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:8px;font-weight:700"><span>Таблица размеров</span><span>−</span></div>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px"><span class="ln d"></span><span class="ln"></span><span class="ln"></span><span class="ln"></span></div>
+      </div></div>
+    <div class="r"><div class="tx"><span class="no">08</span><h3>О&nbsp;магазине</h3><p>Пара тёплых строк о&nbsp;вас, 5&nbsp;лет работы и&nbsp;отзывы мам из&nbsp;сторис</p></div>
+      <div class="v" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;align-content:stretch">
+        <div class="ph" style="background-image:url(img/p-pink.jpg)"></div>
+        <div class="ph" style="background-image:url(img/p-sleep.jpg)"></div>
+        <div class="ph" style="background-image:url(img/p-white.jpg)"></div>
+      </div></div>
+    <div class="r"><div class="tx"><span class="no">09</span><h3>Подвал</h3><p>Max, Telegram, Instagram и&nbsp;реквизиты. Защита от&nbsp;мошенников, которые пишут от&nbsp;вашего имени</p></div>
+      <div class="v" style="align-content:center;justify-items:center;gap:6px">
+        <div style="display:flex;gap:4px"><span class="pill" style="background:var(--max);border-color:var(--max);color:#fff">Max</span><span class="pill">Telegram</span><span class="pill">Instagram</span></div>
+        <span class="ln d" style="width:70%"></span><span class="ln" style="width:50%"></span>
+      </div></div>
+  </div>
+  <div class="was">
+    <div class="old"><b>Было</b>До&nbsp;полутора часов переписки на&nbsp;одну покупательницу: размер, наличие, доставка, реквизиты.</div>
+    <div class="new"><b>Стало</b>Мама выбирает и&nbsp;оплачивает сама. Вам остаётся упаковать заказ.</div>
+  </div>
+  <div class="foot"><span>Набросок для&nbsp;<b>Les bébés</b> · Краснодар</span><span>FOR.MI</span></div>
+</div>
+
+<!-- 3 -->
+<div class="slide" id="s3" style="grid-template-rows:auto auto auto auto 1fr auto">
+  <div class="top">
+    <div class="br"><img src="img/logo.png" alt="">Что видите вы<span>3/3</span></div>
+    <h1>Готовая заявка и&nbsp;<em>новинка за&nbsp;пару минут</em></h1>
+    <p>Сайт ведётся с&nbsp;телефона: добавить вещь быстрее, чем выложить пост.</p>
+  </div>
+  <div>
+    <div class="msg">
+      <div class="hd"><i></i>Сайт Les bébés<span>14:32</span></div>
+      <strong>Новый заказ №&nbsp;128<span class="ok">оплачен</span></strong>
+      Платье «Облако», размер 86 · 4&nbsp;290&nbsp;₽<br>
+      Мария, +7&nbsp;900&nbsp;000-00-00<br>
+      Пункт выдачи: Ростов-на-Дону, ул.&nbsp;Садовая · доставка 390&nbsp;₽
+    </div>
+    <p class="cap">Приходит вам в&nbsp;Max, ВКонтакте или на&nbsp;почту. Пример, данные условные.</p>
+  </div>
+  <div class="adm">
+    <h3>Новинка на&nbsp;сайте с&nbsp;телефона</h3>
+    <div class="st">
+      <div><i>1</i><span>Загружаете фото</span></div>
+      <div><i>2</i><span>Пишете название и&nbsp;цену</span></div>
+      <div><i>3</i><span>Отмечаете размеры и&nbsp;сколько штук</span></div>
+      <div><i>4</i><span>Нажимаете «Опубликовать»</span></div>
+    </div>
+  </div>
+  <div class="path"><b>Как проходит заказ</b><ol>
+    <li><i>1</i>Выбирает вещь и&nbsp;размер</li>
+    <li><i>2</i>Кладёт в&nbsp;корзину</li>
+    <li><i>3</i>Выбирает пункт выдачи</li>
+    <li><i>4</i>Оплачивает на&nbsp;сайте</li>
+    <li class="you"><i>5</i>Вам приходит заявка</li>
+  </ol></div>
+  <div class="note" style="align-self:start"><i>✓</i><span>Купили последний размер, и&nbsp;он сам пропадает с&nbsp;сайта. Две мамы не&nbsp;оплатят одно и&nbsp;то&nbsp;же платье.</span></div>
+  <div class="foot"><span>Набросок для&nbsp;<b>Les bébés</b> · Краснодар</span><span>FOR.MI</span></div>
+</div>
+
+</body>
+</html>

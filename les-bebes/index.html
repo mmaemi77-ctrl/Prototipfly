@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les bébés · детская одежда</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#FBF6F0;--paper:#fff;--ink:#4A3628;--muted:#7E6E62;--line:#EEE3D8;--sky:#DCE8F4;--blush:#F5E0E1;--gold:#C49A6C;--rose:#BE6F7B;--max:#5B6CF0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+h1,p{margin:0}
+
+.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;isolation:isolate;overflow:hidden}
+.photo{position:absolute;z-index:-1;top:0;right:0;bottom:0;width:56%;background:url(img/malyshka.jpg) 50% 38%/cover;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 32%);mask-image:linear-gradient(90deg,transparent 0%,#000 32%)}
+.hero::after{content:"";position:absolute;z-index:-1;inset:auto 0 0 0;height:30%;background:linear-gradient(180deg,transparent,var(--bg) 85%)}
+.hero::before{content:"";position:absolute;z-index:-2;inset:0;background:radial-gradient(40% 50% at 0% 100%,var(--blush),transparent 70%),radial-gradient(30% 40% at 30% 0%,var(--sky),transparent 70%)}
+
+header{display:flex;align-items:center;gap:36px;padding:22px 64px}
+.logo{display:grid;justify-items:center;line-height:1}
+.logo svg{width:13px;height:12px;color:var(--gold);margin-bottom:2px}
+.logo b{font:700 30px/1 "Cormorant Garamond",serif;letter-spacing:.01em}
+.logo small{font-size:8.5px;letter-spacing:.24em;color:var(--muted);margin-top:4px;border-top:1px solid var(--gold);padding-top:4px}
+nav{display:flex;gap:28px;font-weight:600;font-size:15px}
+nav a{color:var(--muted)}
+.right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.maxb{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;background:rgb(255 255 255 / .8);border:1px solid var(--line);border-radius:99px;padding:9px 16px;backdrop-filter:blur(6px)}
+.maxb i{width:18px;height:18px;border-radius:6px;background:linear-gradient(135deg,#4FA3FF,#7A5BF0)}
+.cart{width:46px;height:46px;border-radius:50%;background:var(--ink);display:grid;place-items:center;position:relative}
+.cart svg{width:20px;height:20px;color:var(--bg)}
+.cart span{position:absolute;top:-3px;right:-3px;width:19px;height:19px;border-radius:50%;background:var(--rose);color:#fff;font:800 11px/19px "Inter Tight";text-align:center}
+.burger{display:none}
+
+.txt{align-self:center;padding:0 64px;max-width:860px;display:grid;gap:22px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+h1{font:700 clamp(40px,3.9vw,56px)/1.04 "Cormorant Garamond",serif;letter-spacing:-.01em}
+h1 em{font-style:italic;font-weight:600;color:var(--rose)}
+.sub{font-size:21px;line-height:1.45;color:var(--muted);max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);font-weight:800;font-size:17px;border-radius:99px;padding:18px 32px}
+.btn.o{background:rgb(255 255 255 / .75);color:var(--ink);border:1px solid var(--line)}
+
+.args{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 64px 30px;position:relative}
+.args div{background:rgb(255 255 255 / .82);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:20px;padding:16px 20px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.args b{font:700 30px/1 "Cormorant Garamond",serif;color:var(--rose);min-width:44px}
+.args span{font-size:15px;line-height:1.35;font-weight:600}
+
+@media (max-width:760px){
+  header{padding:14px 18px;gap:12px}
+  nav,.maxb{display:none}
+  .logo b{font-size:24px}.logo small{font-size:7px}
+  .cart{width:40px;height:40px}
+  .burger{display:grid;gap:5px;width:40px;height:40px;place-content:center;border-radius:50%;border:1px solid var(--line);background:rgb(255 255 255 / .7)}
+  .burger i{display:block;width:16px;height:1.6px;background:var(--ink);border-radius:2px}
+  .photo{width:100%;bottom:auto;height:50%;background-position:50% 32%;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+  .hero::after{display:none}
+  .txt{align-self:end;padding:0 18px;gap:12px}
+  .eyebrow{font-size:11px}
+  h1{font-size:36px}
+  .sub{font-size:16.5px}
+  .btn{font-size:16px;padding:15px 24px;width:100%;justify-content:center}
+  .btn.o{display:none}
+  .args{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:16px 18px 18px}
+  .args div{grid-template-columns:1fr;gap:4px;padding:10px;border-radius:14px;align-content:start}
+  .args b{font-size:21px}
+  .args span{font-size:11.5px}
+}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="photo" role="img" aria-label="Малышка в голубом платье с белой панамкой"></div>
+  <header>
+    <a class="logo" href="#"><svg viewBox="0 0 24 22"><path fill="currentColor" d="M12 21S1 14.4 1 7.3A5.6 5.6 0 0 1 12 4.6 5.6 5.6 0 0 1 23 7.3C23 14.4 12 21 12 21z"/></svg><b>Les bébés</b><small>ДЕТСКАЯ ОДЕЖДА</small></a>
+    <nav><a href="#">Нарядное</a><a href="#">Повседневное</a><a href="#">Выписка</a><a href="#">Аксессуары</a><a href="#">Доставка</a></nav>
+    <div class="right">
+      <a class="maxb" href="#"><i></i>Написать в Max</a>
+      <a class="cart" href="#" aria-label="Корзина"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>2</span></a>
+      <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+  </header>
+  <div class="txt">
+    <span class="eyebrow">Детская одежда 0–3 года · Краснодар</span>
+    <h1>Нарядное для малышей<br><em>от&nbsp;выписки до&nbsp;первого праздника</em></h1>
+    <p class="sub">Выбирайте вещь и&nbsp;размер, оплачивайте на&nbsp;сайте. Доставим по&nbsp;всей России.</p>
+    <div class="cta"><a class="btn" href="#">Смотреть новинки</a><a class="btn o" href="#">Таблица размеров</a></div>
+  </div>
+  <div class="args">
+    <div><b>19,4К</b><span>подписчиков в&nbsp;Instagram</span></div>
+    <div><b>✓</b><span>Размеры в&nbsp;наличии видно сразу</span></div>
+    <div><b>СБП</b><span>Оплата на&nbsp;сайте, доставка по&nbsp;России</span></div>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "page": "index.html",
+  "eyebrow": "Les bébés · главный экран",
+  "title": "Мама выбирает размер и&nbsp;оплачивает сама, <em>вам приходит готовая заявка</em>",
+  "chips": ["Размеры в наличии видно сразу", "Оплата на сайте", "Новинку добавить с телефона"],
+  "bg": "#2B211B",
+  "ink": "#FBF3EA",
+  "label": "#E6C6A6",
+  "accent": "#BE6F7B",
+  "accentText": "#F2C6CC",
+  "emGradient": "linear-gradient(95deg,#F6C9CF 0%,#EBC3B0 50%,#C9DDF2 100%)",
+  "photo": "",
+  "backdrop": "radial-gradient(60% 40% at 88% 62%,rgb(190 111 123 / .45),transparent 70%),radial-gradient(45% 32% at 8% 72%,rgb(150 180 220 / .28),transparent 70%),radial-gradient(50% 30% at 70% 0%,rgb(196 154 108 / .30),transparent 70%),#2B211B",
+  "logo": "img/logo.png",
+  "fontsUrl": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,600&family=Inter+Tight:wght@600;700&display=swap",
+  "titleFont": "\"Cormorant Garamond\",serif",
+  "titleWeight": 700,
+  "titleSize": 29,
+  "titleTracking": "-.005em",
+  "emStyle": "italic",
+  "uiFont": "\"Inter Tight\",sans-serif"
+}
