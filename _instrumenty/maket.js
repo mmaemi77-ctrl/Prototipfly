@@ -20,6 +20,9 @@ const cfg=Object.assign({
   accent:'#B8693A',
   accentText:'#F0B482',
   photo:'',
+  photoPlace:'center 40%/cover', // где стоит фото-фон (пример с фото внизу: rassylka/2026-12-24/ekrany/marusya)
+  photoOpacity:.35,
+  photoShade:'', // своя затемняющая заливка поверх фото, по умолчанию тёмная сверху и снизу
   logo:'',
   phoneWait:0,
   // шрифты рамки: по умолчанию Lora + Onest, можно заменить (пример: goodstore-crimea/maket.json)
@@ -73,7 +76,7 @@ const esc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;',
   await prep(p,cfg.phone);
   await p.screenshot({path:path.join(dir,shotPh)});
 
-  const bgPhoto=cfg.photo?`background:url("${url(cfg.photo)}") center 40%/cover;opacity:.35;`:cfg.backdrop?`background:${cfg.backdrop};opacity:1;`:'';
+  const bgPhoto=cfg.photo?`background:url("${url(cfg.photo)}") ${cfg.photoPlace} no-repeat;opacity:${cfg.photoOpacity};`:cfg.backdrop?`background:${cfg.backdrop};opacity:1;`:'';
   const logo=cfg.logo?`<img src="${url(cfg.logo)}" alt="">`:'';
   const chips=cfg.chips.map((c,i)=>`<span class="${i===0?'c':''}">${esc(c)}</span>`).join('');
   const html=`<!doctype html><html lang="ru"><head><meta charset="utf-8">
@@ -82,7 +85,7 @@ const esc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;',
 *{box-sizing:border-box}body{margin:0}
 .s{width:540px;height:675px;position:relative;overflow:hidden;background:${cfg.bg};font-family:${cfg.uiFont};color:${cfg.ink};isolation:isolate}
 .s::before{content:"";position:absolute;inset:0;z-index:-2;${bgPhoto}}
-${cfg.photo?`.s::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,color-mix(in srgb,${cfg.bg} 96%,transparent) 0%,color-mix(in srgb,${cfg.bg} 70%,transparent) 40%,color-mix(in srgb,${cfg.bg} 92%,transparent) 100%)}`:''}
+${cfg.photo?`.s::after{content:"";position:absolute;inset:0;z-index:-1;background:${cfg.photoShade||`linear-gradient(180deg,color-mix(in srgb,${cfg.bg} 96%,transparent) 0%,color-mix(in srgb,${cfg.bg} 70%,transparent) 40%,color-mix(in srgb,${cfg.bg} 92%,transparent) 100%)`}}`:''}
 .top{padding:26px 26px 0;display:grid;gap:8px}
 .br{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:${cfg.label}}
 .br img{width:28px;height:28px;border-radius:50%;background:#fff;object-fit:cover}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Скальный · отель на Алтае</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap">
+<style>
+:root{--dark:#141A13;--cream:#F6F0E2;--soft:#D3D5C8;--sand:#EBCB98}
+*{box-sizing:border-box;margin:0}
+body{background:var(--dark);color:var(--cream);font-family:"Inter Tight",sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.hero{position:relative;min-height:100vh;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;padding:0 88px}
+.ph{position:absolute;z-index:-2;left:0;top:-535px;width:100%;min-width:1440px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(16 22 15/.84) 0,rgb(16 22 15/.66) 34%,rgb(16 22 15/.08) 52%,transparent 66%,rgb(16 22 15/.8) 86%,var(--dark) 100%)}
+header{display:flex;align-items:center;gap:14px;padding-top:26px}
+header img{width:60px;height:60px;border-radius:50%}
+header b{font:500 17px/1.2 Unbounded}
+header small{display:block;color:var(--soft);font:500 14px "Inter Tight";margin-top:4px}
+nav{margin-left:auto;display:flex;gap:30px;font-size:16px;font-weight:500}
+.txt{margin-top:46px;max-width:860px}
+.eye{color:var(--sand);font-weight:600;font-size:18px}
+h1{font:500 44px/1.17 Unbounded;letter-spacing:-.025em;margin:12px 0 16px}
+h1 em{font-style:normal;color:var(--sand)}
+.sub{font-size:21px;line-height:1.42;max-width:560px}
+.bar{margin-top:auto;display:grid;grid-template-columns:.9fr 1.25fr .85fr 1.1fr auto;align-items:center;background:rgb(28 36 26/.72);backdrop-filter:blur(18px);border:1px solid rgb(235 203 152/.28);border-radius:24px;padding:16px 16px 16px 10px;box-shadow:0 30px 70px -20px rgb(0 0 0/.7)}
+.c{padding:4px 20px;border-right:1px solid rgb(255 255 255/.14)}
+.c.t{border:0}
+.c label{display:block;font-size:14px;color:var(--soft);margin-bottom:7px}
+.st{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600;font-size:19px;white-space:nowrap}
+.st button{width:32px;height:32px;border-radius:50%;background:rgb(255 255 255/.13);font-size:18px;line-height:1;flex:none}
+.sum{font-weight:600;font-size:19px;line-height:32px;color:var(--sand);white-space:nowrap}
+.go{background:linear-gradient(180deg,#F0C98D,#D79A55);color:#251805;font-weight:700;font-size:19px;padding:23px 32px;border-radius:16px}
+.args{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;padding:22px 8px 26px;font-size:16px;color:var(--soft)}
+.args b{display:block;color:#fff;font-size:18px;font-weight:600;margin-bottom:3px}
+.msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--cream);color:#251805;padding:14px 20px;border-radius:14px;font-weight:600;width:max-content;max-width:90vw}
+@media(max-width:760px){
+ .hero{padding:0 18px;min-height:100svh}
+ .ph{width:640px;min-width:0;left:-172px;top:-78px}
+ .hero::before{background:linear-gradient(180deg,rgb(16 22 15/.84) 0,rgb(16 22 15/.7) 32%,rgb(16 22 15/.05) 44%,transparent 58%,rgb(20 26 19/.75) 74%,var(--dark) 84%)}
+ header{padding-top:16px;gap:11px} header img{width:46px;height:46px} header b{font-size:14px} header small{font-size:13px}
+ nav{display:none}
+ .txt{margin-top:18px} .eye{font-size:15px}
+ h1{font-size:22.5px;margin:7px 0 9px} .sub{font-size:16px;line-height:1.4;text-wrap:balance}
+ .bar{grid-template-columns:1fr 1fr;gap:9px 0;padding:12px;border-radius:22px;background:rgb(28 36 26/.82)}
+ .c{padding:0 10px} .c.d{order:-1;grid-column:1/-1;border:0;border-bottom:1px solid rgb(255 255 255/.14);padding-bottom:11px}
+ .c.g{border:0} .c.t{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+ .c label{font-size:13px;margin-bottom:5px} .c.t label{margin:0;font-size:14.5px} .st{font-size:17px} .sum{font-size:16px}
+ .go{grid-column:1/-1;padding:16px;font-size:18px}
+ .args div:nth-child(n+3){display:none}
+ .args{grid-template-columns:1fr 1fr;padding:14px 4px 18px;font-size:14px} .args b{font-size:15.5px}
+}
+</style></head><body>
+<section class="hero">
+<img class="ph" src="img/dom.jpg" alt="Дома отеля «Скальный» среди сосен">
+<header><img src="img/logo.png" alt=""><div><b>Скальный</b><small>отель на Алтае</small></div>
+<nav><span>Дома</span><span>Цены</span><span>Что включено</span><span>Что рядом</span><span>Как доехать</span></nav></header>
+<div class="txt"><p class="eye">Отель на Бирюзовой Катуни</p>
+<h1>Свой дом среди сосен, <br><em>15&nbsp;минут до&nbsp;Манжерока</em></h1>
+<p class="sub">Шесть домов в скандинавском стиле. Выберите свой и&nbsp;дату заезда, цену увидите сразу</p></div>
+<div class="bar">
+<div class="c"><label>Дом</label><div class="st"><button data-k="h" data-v="-1" aria-label="Предыдущий дом">‹</button><span id="h"></span><button data-k="h" data-v="1" aria-label="Следующий дом">›</button></div></div>
+<div class="c d"><label>Заезд</label><div class="st"><button data-k="d" data-v="-1" aria-label="Раньше">‹</button><span id="d"></span><button data-k="d" data-v="1" aria-label="Позже">›</button></div></div>
+<div class="c g"><label>Ночей</label><div class="st"><button data-k="n" data-v="-1" aria-label="Меньше ночей">−</button><span id="n"></span><button data-k="n" data-v="1" aria-label="Больше ночей">+</button></div></div>
+<div class="c t"><label id="l"></label><div class="sum">из вашего прайса</div></div>
+<button class="go" id="go">Забронировать</button></div>
+<div class="args"><div><b>6 домов</b>лес прямо у&nbsp;дома</div><div><b>15 минут</b>до курорта Манжерок</div><div><b>30 минут</b>от аэропорта Горно-Алтайска</div><div><b>Бирюзовая Катунь</b>отель на её территории</div></div>
+</section>
+<script>
+// Цен в присланных скриншотах нет: вместо суммы стоит «из вашего прайса», цифры не выдумываем
+const min=new Date(2027,0,11),S={h:3,d:4,n:3},L={h:[1,6],d:[0,60],n:[1,14]},$=i=>document.getElementById(i);
+function draw(){const a=new Date(min);a.setDate(a.getDate()+S.d);
+ $('d').textContent=a.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long'});
+ $('h').textContent='№ '+S.h;$('n').textContent=S.n;
+ $('l').textContent='Цена за '+S.n+(S.n==1?' ночь':S.n<5?' ночи':' ночей')}
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=Math.min(L[k][1],Math.max(L[k][0],S[k]+ +b.dataset.v));draw()});
+$('go').onclick=()=>{const m=document.createElement('div');m.className='msg';m.textContent='Это набросок: здесь заявка с домом и датой уйдёт отелю';document.body.append(m);setTimeout(()=>m.remove(),3500)};
+draw();
+</script></body></html>

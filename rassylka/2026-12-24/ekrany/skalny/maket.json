@@ -1,0 +1,12 @@
+{
+ "eyebrow": "Скальный · главный экран",
+ "title": "Гость сам выбирает дом, <em>дату и&nbsp;видит цену</em>",
+ "chips": ["Бронь без переписки", "Заявка сразу с домом и датой", "Все 6 домов на виду"],
+ "bg": "#141A13", "ink": "#F6F0E2", "label": "#EBCB98", "accent": "#A86F35", "accentText": "#EBCB98",
+ "photo": "img/dom.jpg", "logo": "img/logo.png",
+ "fontsUrl": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Unbounded:wght@500;600&display=swap",
+ "titleFont": "Unbounded,sans-serif", "titleWeight": 500, "titleSize": 24, "titleTracking": "-.02em",
+ "emStyle": "normal", "emGradient": "linear-gradient(95deg,#F6DDB3,#DDA25C)", "uiFont": "'Inter Tight',sans-serif",
+ "photoPlace": "center bottom/cover", "photoOpacity": 1,
+ "photoShade": "linear-gradient(180deg,rgb(20 26 19/.94) 0,rgb(20 26 19/.8) 30%,rgb(20 26 19/.45) 65%,rgb(20 26 19/.8) 100%)"
+}
