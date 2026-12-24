@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KanLee Art · свадебное агентство, Алматы и Бишкек</title>
+<meta name="description" content="Набросок сайта KanLee Art: свадьбы, подготовка по этапам, Алматы и Бишкек, заявка на почту">
+<meta property="og:title" content="KanLee Art · набросок сайта">
+<meta property="og:image" content="https://mmaemi77-ctrl.github.io/kanlee-almaty/og-glavnyi.jpg">
+<meta name="theme-color" content="#150E10">
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#150E10;--sand:#F6F0EE;--stone:#DECFCB;--ink:#1F1517;--muted:#6F5F62;--a1:#6E1F2B;--a2:#8E2E3C;--gold:#E2C48E;
+ --h:"Unbounded",sans-serif;--t:"Inter Tight",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:var(--t);color:#fff;background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+header{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:22px 56px}
+.who{display:flex;align-items:center;gap:12px}
+.who img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff;border:1.5px solid rgb(255 255 255 / .5)}
+.who b{display:block;font-family:var(--h);font-weight:500;font-size:16px}
+.who span{font-size:12px;opacity:.72;letter-spacing:.06em;text-transform:uppercase}
+nav{display:flex;gap:28px;font-size:14.5px;font-weight:500}nav a{opacity:.85}
+.tg{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:11px 18px;border-radius:999px;background:rgb(255 255 255 / .1);border:1px solid rgb(255 255 255 / .3)}
+.hero{position:relative;height:100vh;min-height:760px;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:1fr 560px;gap:48px;padding:108px 56px 44px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 60% at 78% 55%,rgb(142 46 60 / .36),transparent 70%),radial-gradient(40% 40% at 5% 100%,rgb(226 196 142 / .18),transparent 70%)}
+.in{align-self:center}
+.eb{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:var(--h);font-weight:500;font-size:44px;line-height:1.1;letter-spacing:-.025em;margin:14px 0 16px}
+h1 em{font-style:normal;background:linear-gradient(95deg,#F7EACB 0%,#E2C48E 50%,#C39E5C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;line-height:1.5;color:rgb(255 255 255 / .8);max-width:560px;margin:0 0 24px}
+.calc{max-width:560px;background:var(--sand);color:var(--ink);border-radius:20px;padding:20px 22px 22px;box-shadow:0 30px 60px -24px rgb(0 0 0 / .6)}
+.calc h2{margin:0 0 4px;font-family:var(--h);font-weight:500;font-size:17px;letter-spacing:-.01em}
+.calc p{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+.seg{display:flex;gap:6px;margin-bottom:12px}.seg label{flex:1;position:relative}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;font-size:14px;font-weight:600;padding:10px 6px;border-radius:12px;border:1px solid var(--stone);background:#fff;cursor:pointer;white-space:nowrap}
+.seg input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--sand)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.f{display:grid;gap:4px;background:#fff;border:1px solid var(--stone);border-radius:12px;padding:8px 12px}
+.f small{font-size:11.5px;color:var(--muted);font-weight:600}
+.f input,.f select{font:inherit;font-size:16px;font-weight:600;border:0;padding:0;background:none;color:var(--ink);outline:none;width:100%;appearance:none}
+.go{display:flex;width:100%;justify-content:center;align-items:center;gap:10px;font:inherit;font-size:15.5px;font-weight:700;color:#fff;background:linear-gradient(95deg,var(--a1) 0%,var(--a2) 100%);border:0;border-radius:14px;padding:15px;cursor:pointer}
+.go svg{width:18px;height:18px}
+.nums{display:flex;gap:32px;margin-top:24px}.nums div{display:grid;gap:2px}
+.nums b{font-family:var(--h);font-weight:500;font-size:24px;letter-spacing:-.02em}
+.nums span{font-size:13px;color:rgb(255 255 255 / .7)}
+.pic{position:relative;border-radius:28px;overflow:visible}
+.pic>img{display:block;width:100%;height:100%;object-fit:cover;object-position:45% 45%;border-radius:28px;box-shadow:0 40px 80px -30px rgb(0 0 0 / .8)}
+.case{position:absolute;left:-44px;bottom:28px;width:300px;background:rgb(0 0 0 / .62);backdrop-filter:blur(12px);border:1px solid rgb(255 255 255 / .18);border-radius:20px;padding:10px;display:flex;gap:12px;align-items:center}
+.case img{width:96px;height:96px;flex:none;object-fit:cover;object-position:50% 45%;border-radius:13px}
+.case .ct{padding:4px 4px 4px 2px}
+.case .tag{display:inline-block;margin:0 0 7px;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--bg);background:var(--gold);border-radius:999px;padding:4px 9px}
+.case b{display:block;font-family:var(--h);font-weight:500;font-size:15px;line-height:1.25}
+.case span{display:block;margin-top:4px;font-size:12.5px;color:rgb(255 255 255 / .75)}
+.case.noimg{padding:14px 16px}
+@media (max-width:700px){
+ header{padding:14px 16px;background:linear-gradient(180deg,rgb(0 0 0 / .55),transparent)}
+ nav,.tg span{display:none}.tg{padding:10px 12px}
+ .who img{width:38px;height:38px}.who b{font-size:14.5px}.who span{font-size:10.5px}
+ .hero{display:flex;flex-direction:column;height:auto;min-height:0;padding:0 16px 22px;gap:0}
+ .hero::before{background:radial-gradient(80% 30% at 70% 30%,rgb(142 46 60 / .36),transparent 70%)}
+ .pic{order:-1;margin:0 -16px;height:330px;border-radius:0}
+ .pic>img{border-radius:0;object-position:45% 45%;box-shadow:none}
+ .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0 / .35) 0%,transparent 30%,transparent 62%,var(--bg) 100%)}
+ .case{left:16px;right:16px;bottom:-6px;width:auto;z-index:2;padding:8px}
+ .case img{width:64px;height:64px}
+ .case .tag{font-size:9.5px;margin-bottom:5px}.case b{font-size:13.5px}.case span{font-size:11.5px}
+ .in{margin-top:22px}
+ .eb{font-size:10.5px;letter-spacing:.12em}
+ h1{font-size:27px;margin:10px 0 10px}
+ .lead{font-size:14.5px;margin-bottom:16px}
+ .calc{padding:16px 14px 16px}.calc h2{font-size:15.5px}
+ .seg span{font-size:13px;padding:9px 4px}
+ .nums{gap:16px;margin-top:18px}.nums b{font-size:16px;white-space:nowrap}
+}
+
+.hero{display:flex;align-items:center;padding:112px 56px 56px;gap:0}
+.hero::before{display:none}
+.in{width:600px;align-self:center}
+h1{font-size:60px;line-height:1.04;margin:16px 0 18px}
+.lead{font-size:18px;max-width:500px}
+.pic{position:absolute;inset:0;z-index:-1;border-radius:0}
+.pic>img{border-radius:0;box-shadow:none;filter:brightness(1.15) saturate(1.08)}
+.pic::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgb(21 14 16 / .94) 0%,rgb(21 14 16 / .8) 30%,rgb(21 14 16 / .25) 58%,rgb(21 14 16 / .05) 100%),
+  linear-gradient(0deg,rgb(21 14 16 / .6) 0%,transparent 32%),linear-gradient(180deg,rgb(21 14 16 / .55) 0%,transparent 20%)}
+.case{display:none}
+.calc{max-width:540px;background:rgb(18 17 16 / .5);backdrop-filter:blur(16px);border:1px solid rgb(255 255 255 / .16);color:#fff}
+.calc p{color:rgb(255 255 255 / .66)}
+.seg span{background:rgb(255 255 255 / .07);border-color:rgb(255 255 255 / .18);color:#fff}
+.seg input:checked+span{background:var(--gold);border-color:var(--gold);color:#17150F}
+.f{background:rgb(255 255 255 / .07);border-color:rgb(255 255 255 / .18)}
+.f small{color:rgb(255 255 255 / .6)}
+.f input,.f select{color:#fff}
+.go{background:linear-gradient(95deg,#F4E6C6 0%,var(--gold) 100%);color:#17150F}
+@media (max-width:700px){
+ .hero{display:block;padding:0 16px 22px}
+ .pic{position:absolute;inset:0 0 auto 0;height:540px;margin:0}
+ .pic::after{background:linear-gradient(180deg,rgb(21 14 16 / .5) 0%,transparent 22%,rgb(21 14 16 / .55) 55%,var(--bg) 96%)}
+ .case{display:none}
+ .in{width:auto;padding-top:262px;margin-top:0}
+ h1{font-size:36px;margin:10px 0 10px}
+ .lead{font-size:15px}
+}
+
+.pic{left:auto;width:64%}
+.pic>img{filter:none}
+.pic::after{background:linear-gradient(90deg,rgb(21 14 16) 0%,rgb(21 14 16 / .75) 12%,rgb(21 14 16 / .3) 28%,transparent 44%),
+  linear-gradient(180deg,rgb(21 14 16 / .55) 0%,transparent 18%),linear-gradient(0deg,rgb(21 14 16 / .35) 0%,transparent 20%)}
+.in{position:relative;z-index:1;width:560px}
+@media (max-width:700px){
+ .hero{display:flex;flex-direction:column;align-items:stretch;padding:0 16px 22px}
+ .pic{position:relative;inset:auto;width:auto;height:300px;margin:0 -16px;order:-1;align-self:stretch}
+ .pic::after{background:linear-gradient(180deg,rgb(21 14 16 / .6) 0%,transparent 28%,transparent 70%,rgb(21 14 16) 100%)}
+ .in{padding-top:6px;width:auto}
+}
+
+header{padding:24px 88px}
+.hero{padding:112px 88px 156px}
+.in{position:static;width:680px}
+.eb{font-size:13px}
+h1{font-size:44px;line-height:1.16;letter-spacing:-.02em;margin:18px 0 20px}
+.lead{font-size:20px;line-height:1.5;max-width:560px;color:rgb(255 255 255 / .9);margin:0 0 32px}
+.calc{max-width:560px;padding:22px 24px 24px}
+.calc h2{font-size:18px}.calc p{font-size:14.5px}
+.go{font-size:17.5px;padding:19px;border-radius:16px;box-shadow:0 16px 36px -14px var(--gold)}
+.nums{position:absolute;z-index:1;left:88px;right:88px;bottom:36px;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+ border-top:1px solid rgb(255 255 255 / .18);padding-top:20px}
+.nums::before{content:"";position:absolute;left:-88px;right:-88px;top:-70px;bottom:-36px;z-index:-1;background:linear-gradient(0deg,rgb(21 14 16 / .94) 40%,transparent)}
+.nums div{padding-right:24px;align-content:start}
+.nums div+div{padding-left:24px;border-left:1px solid rgb(255 255 255 / .14)}
+.nums b{font-size:19px;line-height:1.25}
+.nums span{font-size:14px;line-height:1.4;color:rgb(255 255 255 / .72)}
+@media (max-width:700px){
+ header{padding:14px 16px}
+ .hero{padding:0 16px 26px}
+ .in{width:auto}
+ h1{font-size:26px;line-height:1.18;margin:12px 0 12px}
+ .lead{font-size:16px;margin-bottom:20px}
+ .go{font-size:16.5px;padding:17px}
+ .nums{position:static;grid-template-columns:1fr 1fr;row-gap:16px;margin-top:22px;padding-top:18px}
+ .nums::before{display:none}
+ .nums div,.nums div+div{padding:0 12px 0 0;border:0}
+ .nums b{font-size:15px;white-space:normal}
+ .nums span{font-size:12.5px}
+}
+.case{display:flex;left:auto;right:88px;top:112px;bottom:auto;z-index:2;width:330px;background:rgb(0 0 0 / .5);backdrop-filter:blur(14px)}@media (max-width:700px){.case{display:none}}h1{font-size:40px}@media (max-width:700px){h1{font-size:21px}}
+/* ниже главного экрана: структура, что дальше, подвал, окна */
+html{scroll-behavior:smooth}
+.p2{display:none;gap:10px}
+.p2 .row{margin-bottom:0}
+.agree{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;font-size:13px;line-height:1.45;color:rgb(255 255 255 / .75);margin:2px 0}
+.agree input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--gold)}
+.agree button{font:inherit;color:var(--gold);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.r2{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px}
+.bk{font:inherit;font-size:18px;color:#fff;background:rgb(255 255 255 / .08);border:1px solid rgb(255 255 255 / .2);border-radius:14px;cursor:pointer}
+.go:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.note{font-size:12.5px;color:rgb(255 255 255 / .6);text-align:center}
+.sum2{font-size:14px;color:rgb(255 255 255 / .75)}
+.sum2 b{color:#fff}
+
+.wr{max-width:1180px;margin:0 auto;padding:0 clamp(16px,5vw,88px)}
+.ey{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.sx{padding:clamp(48px,7vw,96px) 0 0}
+.sx h2,.nx h2{font-family:var(--h);font-weight:500;font-size:clamp(24px,3.2vw,38px);line-height:1.15;letter-spacing:-.02em;margin:12px 0 14px}
+.sx-lead{font-size:17.5px;line-height:1.55;color:rgb(255 255 255 / .78);max-width:62ch;margin:0}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:30px;border-top:1px solid rgb(255 255 255 / .16)}
+.flow div{padding:16px 18px 0 0;display:grid;gap:4px;align-content:start}
+.flow div+div{padding-left:18px;border-left:1px solid rgb(255 255 255 / .1)}
+.flow b{font-family:var(--h);font-weight:500;font-size:15.5px}
+.flow span{font-size:14.5px;color:rgb(255 255 255 / .66);line-height:1.45}
+.bl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:34px 0 0}
+.bl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:start;background:#1E1416;border:1px solid #36262A;border-radius:22px;padding:14px 18px 16px 14px;transition:box-shadow .3s}
+.bl.hl{box-shadow:0 0 0 2px var(--gold)}
+.bl .ph{height:150px;border-radius:14px;background:#2E2024 center/cover}
+.bl .ph.two{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:none}
+.bl .ph.two span{border-radius:10px;background:#2E2024 center/cover}
+.bl .no{font-family:var(--h);font-size:12px;color:var(--gold);letter-spacing:.12em}
+.bl h3{font-family:var(--h);font-weight:500;font-size:18px;line-height:1.2;letter-spacing:-.01em;margin:6px 0 6px}
+.bl .why{font-size:14.5px;color:#fff;margin:0 0 8px;line-height:1.45}
+.bl ul{margin:0;padding-left:17px;display:grid;gap:3px;font-size:14px;color:rgb(255 255 255 / .66);line-height:1.4}
+.bl .ic{height:150px;border-radius:14px;background:linear-gradient(160deg,#3A1A21,#22171A);display:grid;place-items:center;color:var(--gold);font-family:var(--h);font-size:30px}
+.nx{padding:clamp(56px,7vw,96px) 0}
+.nx-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:32px;align-items:start;border-top:1px solid rgb(255 255 255 / .16);padding-top:28px}
+.nsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:n}
+.nsteps div{display:grid;gap:6px;align-content:start}
+.nsteps div::before{counter-increment:n;content:counter(n);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#17150F;font-family:var(--h);font-size:15px}
+.nsteps b{font-family:var(--h);font-weight:500;font-size:16px}
+.nsteps span{font-size:14.5px;color:rgb(255 255 255 / .68);line-height:1.45}
+.ft{background:#0F0A0B;border-top:1px solid #36262A}
+.ft-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:24px 0 16px}
+.soc{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.soc a{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;background:rgb(255 255 255 / .07);border:1px solid rgb(255 255 255 / .16)}
+.soc svg{width:17px;height:17px}
+.docs{display:flex;gap:18px;flex-wrap:wrap}
+.docs button{font:inherit;font-size:13.5px;color:rgb(255 255 255 / .66);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 0 26px;border-top:1px solid #2A1E21;font-size:13.5px;color:rgb(255 255 255 / .6)}
+.ft-bot b{font-weight:800;letter-spacing:.06em;color:#fff}
+.sign{display:inline-flex;align-items:center;gap:10px}
+.rnd{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#2E2024;color:#fff}
+.rnd svg{width:16px;height:16px}
+dialog{border:0;padding:0;background:transparent;color:#fff;max-width:min(440px,calc(100vw - 24px));width:100%}
+dialog::backdrop{background:rgb(10 6 7 / .74);backdrop-filter:blur(3px)}
+.dl{background:#22171A;border:1px solid #3A2A2E;border-radius:22px;padding:18px;display:grid;gap:14px}
+.dl-h{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dl-h h2{font-family:var(--h);font-weight:500;font-size:19px;margin:0}
+.x{width:36px;height:36px;border-radius:50%;border:0;background:#2E2024;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.mail{background:#F6F1EA;color:#1F1517;border-radius:14px;overflow:hidden;font-size:14.5px;line-height:1.55}
+.mail .mh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#EDE3DA;border-bottom:1px solid #DDCFC6}
+.mail .mh img{width:28px;height:28px;border-radius:50%}
+.mail .mh b{font-size:13.5px;display:block}
+.mail .mh small{display:block;font-size:12px;color:#6F5F62}
+.mail .mb{padding:12px 14px;white-space:pre-line}
+.dl .go{padding:15px;font-size:16px}
+.doc{display:grid;gap:10px;font-size:14.5px;color:rgb(255 255 255 / .8)}
+.doc p{margin:0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:50;background:#F6F1EA;color:#1F1517;font-weight:600;font-size:14px;border-radius:12px;padding:11px 16px;max-width:calc(100vw - 32px);box-shadow:0 10px 30px rgb(0 0 0 / .5)}
+@media (max-width:900px){.bl-grid{grid-template-columns:1fr}.nx-in{grid-template-columns:1fr}}
+@media (max-width:700px){
+ .flow{grid-template-columns:1fr 1fr;row-gap:16px}.flow div+div{border-left:0;padding-left:0}.flow div{padding-right:10px}
+ .bl{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px}
+ .bl .ph,.bl .ic{height:110px}.bl .ic{font-size:22px}
+ .bl h3{font-size:16px}.bl ul{font-size:13.5px}
+ .nsteps{grid-template-columns:1fr}
+ .ft-top,.ft-bot{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="who"><img src="img/logo.png" alt=""><div><b>KanLee Art</b><span>Свадебное агентство · Алматы</span></div></div>
+  <nav><a href="#s-svadby">Свадьбы</a><a href="#s-podgotovka">Как готовим</a><a href="#s-komanda">Команда</a><a href="#s-novyi-god">Новый год</a><a href="#s-kontakty">Контакты</a></nav>
+  <a class="tg" href="#zayavka"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg><span>Обсудить свадьбу</span></a>
+</header>
+<section class="hero">
+  <div class="in">
+    <div class="eb">Свадебное агентство · Алматы, Бишкек и&nbsp;весь мир</div>
+    <h1>Свадьба как в&nbsp;кино,<br><em>а&nbsp;вы спокойны, как дома</em></h1>
+    <p class="lead">Строим мир из&nbsp;вашей истории: от&nbsp;идеи и&nbsp;площадки до&nbsp;последнего танца. Вы отдыхаете, подготовку ведём мы.</p>
+    <form class="calc" id="zayavka" novalidate aria-label="Заявка на свадьбу">
+      <h2>Обсудить вашу свадьбу</h2>
+      <p>Город, дата и&nbsp;гости, предложим идею и&nbsp;смету</p>
+      <div class="p1" id="p1">
+        <div class="seg" role="radiogroup" aria-label="Город"><label><input type="radio" name="t" value="Алматы" checked><span>Алматы</span></label><label><input type="radio" name="t" value="Бишкек"><span>Бишкек</span></label><label><input type="radio" name="t" value="Другая страна"><span>Другая страна</span></label></div>
+        <div class="row">
+          <label class="f"><small>Гостей</small><input id="f-g" value="120" inputmode="numeric" aria-label="Сколько гостей"></label>
+          <label class="f"><small>Когда</small><select id="f-w" aria-label="Когда свадьба"><option>Весна 2027</option><option>Лето 2027</option><option>Осень 2027</option><option>Пока не&nbsp;знаем</option></select></label>
+        </div>
+        <button type="button" class="go" id="go1">Обсудить свадьбу <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="p2" id="p2">
+        <p class="sum2" id="sum2"></p>
+        <div class="row">
+          <label class="f"><small>Имя</small><input id="f-n" type="text" autocomplete="given-name" placeholder="Айгерим"></label>
+          <label class="f"><small>Телефон</small><input id="f-p" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 7…"></label>
+        </div>
+        <label class="agree"><input type="checkbox" id="f-ok"><span>Даю <button type="button" data-doc="consent">согласие на&nbsp;обработку персональных данных</button> и&nbsp;принимаю <button type="button" data-doc="policy">политику конфиденциальности</button></span></label>
+        <div class="r2"><button type="button" class="bk" id="back" aria-label="Назад">←</button><button type="submit" class="go" id="send" disabled>Отправить заявку</button></div>
+        <p class="note">Это набросок: заявка никуда не&nbsp;отправится</p>
+      </div>
+    </form>
+    <div class="nums"><div><b>Алматы · Бишкек</b><span>и&nbsp;свадьбы по&nbsp;всему миру</span></div><div><b>Подготовка открыта</b><span>показываем каждый этап</span></div><div><b>Декор и&nbsp;свет</b><span>ткани, цветы, скульптуры</span></div><div><b>Новый год под ключ</b><span>оформление для бизнеса</span></div></div>
+  </div>
+  <div class="pic">
+    <img src="img/zal.jpg" alt="Зал с колоннами из гортензий и роз под хрустальными люстрами">
+    <a class="case" href="#s-svadby"><img src="img/banket.jpg" alt=""><div class="ct"><span class="tag">Под открытым небом</span><b>Банкет в&nbsp;саду</b><span>Ткани, свет и&nbsp;скульптуры</span></div></a>
+  </div>
+</section>
+
+<section class="sx">
+  <div class="wr">
+    <div class="ey">Структура сайта</div>
+    <h2>Что будет на&nbsp;сайте KanLee Art</h2>
+    <p class="sx-lead">8 блоков на&nbsp;одной странице. Каждый отвечает на&nbsp;вопрос, который пара сейчас задаёт в&nbsp;WhatsApp: сколько стоит, что входит, кто будет с&nbsp;нами и&nbsp;работаете&nbsp;ли вы в&nbsp;Бишкеке.</p>
+    <div class="flow">
+      <div><b>Видит ваш пост</b><span>зал с&nbsp;цветочными колоннами или ёлку «Северное сияние»</span></div>
+      <div><b>Открывает сайт</b><span>по&nbsp;ссылке в&nbsp;шапке Instagram</span></div>
+      <div><b>Смотрит свадьбы и&nbsp;этапы</b><span>форматы, цену «от» и&nbsp;команду</span></div>
+      <div><b>Вам приходит заявка</b><span>письмо на&nbsp;почту: город, дата, гости, формат</span></div>
+    </div>
+    <div class="bl-grid">
+      <article class="bl" id="s-glavnyi"><div class="ph" style="background-image:url(img/zal.jpg)"></div><div><span class="no">01</span><h3>Главный экран и&nbsp;заявка</h3><p class="why">За&nbsp;три секунды понятно, кто вы, где работаете и&nbsp;как начать разговор</p><ul><li>«Свадьба как в&nbsp;кино, а&nbsp;вы спокойны, как дома»</li><li>Город: Алматы, Бишкек, другая страна</li><li>Гости и&nbsp;когда</li><li>Заявка приходит на&nbsp;почту</li></ul></div></article>
+      <article class="bl" id="s-svadby"><div class="ph two"><span style="background-image:url(img/zal.jpg)"></span><span style="background-image:url(img/banket.jpg)"></span></div><div><span class="no">02</span><h3>Свадьбы</h3><p class="why">Пара видит свадьбу целиком, а&nbsp;не&nbsp;один кадр в&nbsp;ленте</p><ul><li>4–6 историй: город, площадка, гостей</li><li>Идея пары и&nbsp;6–8 кадров</li><li>Кнопка «Хочу так&nbsp;же»: эта свадьба попадает в&nbsp;заявку</li></ul></div></article>
+      <article class="bl" id="s-podgotovka"><div class="ic">5&nbsp;шагов</div><div><span class="no">03</span><h3>Как мы готовим</h3><p class="why">«Спокойно, как дома» становится видно глазами</p><ul><li>Идея и&nbsp;бюджет</li><li>Площадка и&nbsp;подрядчики</li><li>Декор, цветы и&nbsp;свет</li><li>Тайминг и&nbsp;репетиция</li><li>День свадьбы: координатор рядом</li></ul></div></article>
+      <article class="bl" id="s-goroda"><div class="ic">KZ · KG</div><div><span class="no">04</span><h3>Алматы, Бишкек и&nbsp;весь мир</h3><p class="why">Пара из&nbsp;Бишкека сразу видит, что вы работаете и&nbsp;у&nbsp;неё</p><ul><li>Свой WhatsApp у&nbsp;каждого города</li><li>Площадки, с&nbsp;которыми работаете</li><li>Свадьба в&nbsp;другой стране: что берёте на&nbsp;себя</li></ul></div></article>
+      <article class="bl" id="s-formaty"><div class="ic">от&nbsp;₸</div><div><span class="no">05</span><h3>Форматы и&nbsp;цена «от»</h3><p class="why">Пара заранее понимает, что входит и&nbsp;с&nbsp;какой суммы начинается разговор</p><ul><li>Полная организация</li><li>Координация в&nbsp;день свадьбы</li><li>Декор, цветы и&nbsp;свет</li><li>Суммы уточним у&nbsp;вас</li></ul></div></article>
+      <article class="bl" id="s-komanda"><div class="ic" style="font-size:18px">Команда</div><div><span class="no">06</span><h3>Команда</h3><p class="why">Свадьбу на&nbsp;120 гостей доверяют людям, а&nbsp;не&nbsp;логотипу</p><ul><li>Кто ведёт пару от&nbsp;первой встречи</li><li>Декораторы и&nbsp;координаторы</li><li>Фото и&nbsp;роли</li></ul></div></article>
+      <article class="bl" id="s-otzyvy"><div class="ph" style="background-image:url(img/banket.jpg)"></div><div><span class="no">07</span><h3>Слова пар</h3><p class="why">Отзыв рядом с&nbsp;кадрами той самой свадьбы</p><ul><li>Имена и&nbsp;город</li><li>Видео или переписка, если пары согласны</li></ul></div></article>
+      <article class="bl" id="s-novyi-god"><div class="ph two"><span style="background-image:url(img/ng-elka.jpg)"></span><span style="background-image:url(img/ng-girlyandy.jpg)"></span></div><div><span class="no">08</span><h3>Новый год под ключ</h3><p class="why">Бизнес, который ищет оформление, не&nbsp;листает свадьбы</p><ul><li>Ёлки, ярмарки, световые инсталляции</li><li>Для кого делаете, уточним у&nbsp;вас</li><li>Своя форма заявки для бизнеса</li></ul></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="nx">
+  <div class="wr nx-in">
+    <div><div class="ey">Что дальше</div><h2>Три шага до&nbsp;сайта</h2></div>
+    <div class="nsteps">
+      <div><b>Утверждаем структуру</b><span>Вы смотрите и&nbsp;говорите, какие блоки убрать или добавить</span></div>
+      <div><b>Собираем материалы</b><span>4–6 свадеб с&nbsp;фото, форматы, цена «от», команда</span></div>
+      <div><b>Сайт готов примерно за&nbsp;8&nbsp;рабочих дней</b><span>Ссылка встаёт в&nbsp;шапку Instagram, заявки приходят на&nbsp;почту</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="ft" id="s-kontakty">
+  <div class="wr">
+    <div class="ft-top">
+      <div class="soc">
+        <a href="https://wa.me/77071915827" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Алматы</a>
+        <a href="https://wa.me/996555709124" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Бишкек</a>
+        <a href="https://www.instagram.com/kanleeart.weddings/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>@kanleeart.weddings</a>
+      </div>
+      <div class="docs"><button type="button" data-doc="policy">Политика конфиденциальности</button><button type="button" data-doc="consent">Согласие на&nbsp;обработку персональных данных</button></div>
+    </div>
+    <div class="ft-bot">
+      <span>Подготовила Анастасия Абдуллаева</span>
+      <span class="sign"><span><b>FOR.MI</b> designed &amp; developed by ABN</span><a class="rnd" href="https://t.me/abanev_dev" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tg"/></svg></a></span>
+    </div>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <div class="dl">
+    <div class="dl-h"><h2 id="dlg-t">Так заявка придёт вам</h2><button type="button" class="x" data-close aria-label="Закрыть">×</button></div>
+    <div class="mail"><div class="mh"><img src="img/logo.png" alt=""><span><b>Заявка с&nbsp;сайта KanLee Art</b><small id="m-from"></small></span></div><div class="mb" id="m-t"></div></div>
+    <p class="note">Это набросок: письмо никуда не&nbsp;ушло. На&nbsp;готовом сайте оно придёт на&nbsp;вашу почту</p>
+    <button type="button" class="go" data-close>Понятно</button>
+  </div>
+</dialog>
+
+<dialog id="docs" aria-labelledby="doc-t">
+  <div class="dl">
+    <div class="dl-h"><h2 id="doc-t">Политика конфиденциальности</h2><button type="button" class="x" data-close aria-label="Закрыть">×</button></div>
+    <div class="doc" id="doc-b"></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" hidden></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.4 4.3 2.9 11.5c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.5c.2.6.4.8.9.8s.6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L22.8 5.8c.3-1.3-.4-1.9-1.4-1.5zM8.6 14.1l9.6-6c.5-.3.9-.1.5.2l-7.8 7.1-.3 3.3-2-4.6z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3Z"/></symbol>
+</svg>
+
+<script>
+/* Факты: Instagram @kanleeart.weddings (шапка: «Организация свадеб и мероприятий. Строим мир из вашей истории. Красиво, как в кино. Спокойно, как дома. Алматы · Бишкек · весь мир»,
+   ссылки «Обсудить вашу свадьбу» wa.me/77071915827 и «W/a Bishkek» wa.me/996555709124, хайлайтс Process, Sen Sulu KG, Актуальное, Almaty). Скриншоты профиля 10 декабря 2026.
+   Этапы подготовки, форматы и цены условные, уточняются у агентства. */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const city=()=>$('input[name="t"]:checked').value;
+function step(k){$("#p1").style.display=k===1?"":"none";$("#p2").style.display=k===2?"grid":"none"}
+$("#go1").onclick=()=>{
+  const g=$("#f-g").value.trim()||"120";
+  $("#sum2").innerHTML=`<b>${city()}</b> · гостей: ${g.replace(/[<>&"]/g,"")} · ${$("#f-w").value.toLowerCase()}`;
+  step(2);
+};
+$("#back").onclick=()=>step(1);
+$("#f-ok").onchange=e=>{$("#send").disabled=!e.target.checked};
+function openDlg(d){if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","")}
+function closeDlg(d){if(typeof d.close==="function")d.close();else d.removeAttribute("open")}
+$("#zayavka").onsubmit=e=>{
+  e.preventDefault();if(!$("#f-ok").checked)return;
+  const name=$("#f-n").value.trim()||"Айгерим",tel=$("#f-p").value.trim()||"+7 7…",g=$("#f-g").value.trim()||"120";
+  $("#m-from").textContent=`от ${name} · только что`;
+  $("#m-t").textContent=`• Город: ${city()}\n• Когда: ${$("#f-w").value.toLowerCase()}\n• Гостей: ${g}\n• ${name}, ${tel}`;
+  openDlg($("#dlg"));
+};
+$$("[data-close]").forEach(b=>b.onclick=()=>closeDlg(b.closest("dialog")));
+$$("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)closeDlg(d)}));
+$$('a[href^="#s-"]').forEach(a=>a.addEventListener("click",()=>{const b=$(a.getAttribute("href"));if(!b||!b.classList.contains("bl"))return;b.classList.add("hl");setTimeout(()=>b.classList.remove("hl"),1600)}));
+const OWNER="[ИП или ТОО, уточнить]";
+const DOCS={
+  policy:["Политика конфиденциальности",`<p>${OWNER} обрабатывает имя и телефон, которые вы оставляете в заявке, только чтобы связаться с вами и обсудить свадьбу.</p><p>Данные не передаются третьим лицам. Отозвать согласие можно, написав в WhatsApp KanLee Art.</p><p>Полный текст с реквизитами появится на готовом сайте.</p>`],
+  consent:["Согласие на обработку персональных данных",`<p>Отмечая галочку, вы соглашаетесь, что ${OWNER} обработает ваше имя и телефон, чтобы ответить на заявку.</p><p>Согласие действует до его отзыва. Отозвать его можно, написав в WhatsApp KanLee Art.</p>`]
+};
+$$("[data-doc]").forEach(b=>b.addEventListener("click",()=>{const [t,h]=DOCS[b.dataset.doc];$("#doc-t").textContent=t;$("#doc-b").innerHTML=h;openDlg($("#docs"))}));
+</script>
+</body>
+</html>

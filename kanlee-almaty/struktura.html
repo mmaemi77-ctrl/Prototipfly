@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KanLee Art · структура</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+/* Слайды структуры 4:5 для WhatsApp и директа: 540×675 CSS, снимаются в 2x = 1080×1350 */
+:root{--bg:#150E10;--bg2:#1B1214;--surface:#22171A;--surface2:#2E2024;--surface3:#3D2B30;--ink:#F6F1EA;--muted:#BBAAA6;--dim:#8C7B78;--line:#3A2A2E;--gold:#D9B678;--gold-hi:#E2C48E;--wine:#6E1F2B;--wine2:#8E2E3C;--wa:#25D366}
+*{box-sizing:border-box}
+body{margin:0;background:#000;display:grid;gap:20px;justify-content:center;padding:20px;font-family:"Inter Tight",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+.slide{width:540px;height:675px;position:relative;overflow:hidden;background:var(--bg);isolation:isolate;padding:24px 24px 18px;display:grid;grid-template-rows:auto 1fr auto;gap:14px}
+.slide::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/zal.jpg) 60% 30%/cover;opacity:.26}
+.slide::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 40% at 90% 0%,rgb(142 46 60 / .35),transparent 70%),linear-gradient(180deg,rgb(21 14 16 / .5) 0%,var(--bg) 34%)}
+.top{display:grid;gap:9px}
+.br{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi)}
+.br img{width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 1px rgb(255 255 255 / .2)}
+.br span{margin-left:auto;color:var(--muted)}
+h1{font-family:Unbounded,sans-serif;font-weight:500;font-size:24px;line-height:1.16;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(95deg,#F7EACB 0%,#E2C48E 50%,#C39E5C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top p{font-size:14px;color:#E0D4CE;line-height:1.45}
+
+.rows{display:grid;gap:8px;align-content:start}
+.r{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:9px 9px 9px 14px}
+.r .t{display:grid;gap:3px}
+.r .no{font-family:Unbounded,sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.12em;color:var(--gold)}
+.r h3{font-family:Unbounded,sans-serif;font-weight:500;font-size:15.5px;line-height:1.2;letter-spacing:-.01em}
+.r p{font-size:12.5px;line-height:1.38;color:var(--muted)}
+.v{height:84px;border-radius:11px;background:var(--bg2);border:1px solid var(--line);padding:7px;display:grid;gap:4px;align-content:start;overflow:hidden;min-width:0}
+.ln{display:block;height:5px;border-radius:3px;background:#4A383C}
+.ln.w{background:#EFE6DE}
+.ln.g{background:var(--gold)}
+.pl{display:block;height:13px;border-radius:5px;background:var(--surface3)}
+.pl.g{background:var(--gold)}
+.pl.wn{background:var(--wine2)}
+.ph{border-radius:6px;background:var(--surface3) center/cover}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;align-items:start;margin-top:4px}
+.steps i{display:grid;gap:3px;justify-items:center}
+.steps i::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--surface3)}
+.steps i.on::before{background:var(--gold)}
+.steps i b{display:block;width:80%;height:4px;border-radius:2px;background:#4A383C}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--dim);font-weight:600;letter-spacing:.04em}
+.foot b{color:var(--muted);font-weight:700}
+
+/* слайд 3 */
+.mail{background:#F6F1EA;color:#1F1517;border-radius:16px;overflow:hidden;font-size:13.5px;line-height:1.5;box-shadow:0 20px 40px -20px rgb(0 0 0 / .8)}
+.mail .mh{display:flex;align-items:center;gap:10px;padding:9px 13px;background:#EDE3DA;border-bottom:1px solid #DDCFC6}
+.mail .mh img{width:26px;height:26px;border-radius:50%}
+.mail .mh b{font-size:13px;display:block}
+.mail .mh small{display:block;font-size:11px;color:#6F5F62}
+.mail .mh em{margin-left:auto;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--wine);border-radius:999px;padding:3px 8px}
+.mail .mb{padding:12px 14px;white-space:pre-line;font-size:15px;line-height:1.55}
+.inbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:grid;gap:6px}
+.inbox .h{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.inbox .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;font-size:13px;border-top:1px solid var(--line);padding-top:8px}
+.inbox .it i{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 7px;background:var(--surface3);color:var(--ink)}
+.inbox .it i.a{background:var(--gold);color:#1F1517}
+.inbox .it i.b{background:var(--wine2)}
+.inbox .it span{color:#E0D4CE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inbox .it small{color:var(--dim);font-size:11px}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pts div{border-top:2px solid var(--gold);padding-top:8px;display:grid;gap:2px}
+.pts b{font-size:14px}
+.pts span{font-size:12.5px;color:var(--muted);line-height:1.35}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<div class="slide" id="s1">
+  <div class="top">
+    <div class="br"><img src="img/logo.png" alt="">Структура сайта KanLee Art<span>1/3</span></div>
+    <h1>Пара выбирает вас <em>до&nbsp;первого сообщения</em></h1>
+    <p>Свадьбы целиком, подготовка по&nbsp;этапам и&nbsp;два города на&nbsp;одной странице. Пишут вам те, кто уже всё посмотрел.</p>
+  </div>
+  <div class="rows">
+    <div class="r"><div class="t"><span class="no">01</span><h3>Главный экран и&nbsp;заявка</h3><p>«Свадьба как в&nbsp;кино, а&nbsp;вы спокойны, как дома». Город, гости, когда. Заявка приходит на&nbsp;почту</p></div>
+      <div class="v" style="grid-template-columns:minmax(0,1fr) 54px;gap:5px">
+        <div style="display:grid;gap:4px;align-content:start"><span class="ln w" style="width:92%;height:7px"></span><span class="ln g" style="width:70%;height:7px"></span><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:3px"><span class="pl g" style="height:10px"></span><span class="pl" style="height:10px"></span><span class="pl" style="height:10px"></span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:2px"><span class="pl" style="height:10px"></span><span class="pl" style="height:10px"></span></div><span class="pl g" style="height:10px;width:70%"></span></div>
+        <div class="ph" style="background-image:url(img/zal.jpg)"></div>
+      </div></div>
+    <div class="r"><div class="t"><span class="no">02</span><h3>Свадьбы</h3><p>Каждая история целиком: город, площадка, сколько гостей, идея и&nbsp;6–8 кадров</p></div>
+      <div class="v" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:4px">
+        <div style="display:grid;gap:3px;align-content:start"><div class="ph" style="height:54px;background-image:url(img/zal.jpg)"></div><span class="ln w" style="width:85%"></span><span class="ln" style="width:60%"></span></div>
+        <div style="display:grid;gap:3px;align-content:start"><div class="ph" style="height:54px;background-image:url(img/banket.jpg)"></div><span class="ln w" style="width:75%"></span><span class="ln" style="width:55%"></span></div>
+        <div style="display:grid;gap:3px;align-content:start"><div class="ph" style="height:54px"></div><span class="ln w" style="width:80%"></span><span class="ln" style="width:50%"></span></div>
+      </div></div>
+    <div class="r"><div class="t"><span class="no">03</span><h3>Как мы готовим</h3><p>Этапы от&nbsp;идеи и&nbsp;площадки до&nbsp;последнего танца, как в&nbsp;хайлайтс Process</p></div>
+      <div class="v" style="align-content:center">
+        <div class="steps"><i class="on"><b></b></i><i class="on"><b></b></i><i class="on"><b></b></i><i><b></b></i><i><b></b></i></div>
+        <div style="height:2px;margin:-21px 10% 19px;background:linear-gradient(90deg,var(--gold) 0 55%,var(--surface3) 55%);position:relative;z-index:-1"></div>
+        <span class="ln w" style="width:70%;margin-top:4px"></span><span class="ln" style="width:90%"></span>
+      </div></div>
+    <div class="r"><div class="t"><span class="no">04</span><h3>Алматы, Бишкек и&nbsp;весь мир</h3><p>У&nbsp;каждого города свой WhatsApp. Отдельно свадьба в&nbsp;другой стране</p></div>
+      <div class="v" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px">
+        <div style="display:grid;gap:4px;align-content:start;background:var(--surface2);border-radius:7px;padding:6px"><span class="ln g" style="width:60%;height:6px"></span><span class="ln" style="width:85%"></span><span class="ln" style="width:70%"></span><span class="pl" style="height:12px;background:var(--wa);margin-top:3px"></span></div>
+        <div style="display:grid;gap:4px;align-content:start;background:var(--surface2);border-radius:7px;padding:6px"><span class="ln g" style="width:55%;height:6px"></span><span class="ln" style="width:80%"></span><span class="ln" style="width:65%"></span><span class="pl" style="height:12px;background:var(--wa);margin-top:3px"></span></div>
+      </div></div>
+  </div>
+  <div class="foot"><span>Набросок для&nbsp;<b>KanLee Art</b> · Алматы и&nbsp;Бишкек</span><span>FOR.MI</span></div>
+</div>
+
+<!-- 2 -->
+<div class="slide" id="s2">
+  <div class="top">
+    <div class="br"><img src="img/logo.png" alt="">Структура сайта KanLee Art<span>2/3</span></div>
+    <h1>Что поможет <em>решиться</em></h1>
+    <p>Форматы, цена «от», команда и&nbsp;слова пар. Ответы на&nbsp;вопросы, которые сейчас задают в&nbsp;WhatsApp.</p>
+  </div>
+  <div class="rows">
+    <div class="r"><div class="t"><span class="no">05</span><h3>Форматы и&nbsp;цена «от»</h3><p>Полная организация, координация, декор. Что входит в&nbsp;каждый и&nbsp;с&nbsp;какой суммы начинается</p></div>
+      <div class="v" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:4px">
+        <div style="display:grid;gap:4px;align-content:start;background:var(--surface2);border-radius:7px;padding:6px"><span class="ln w" style="width:80%"></span><span class="ln" style="width:90%"></span><span class="ln" style="width:70%"></span><span class="pl g" style="height:10px;margin-top:6px"></span></div>
+        <div style="display:grid;gap:4px;align-content:start;background:var(--surface2);border-radius:7px;padding:6px;box-shadow:inset 0 0 0 1px var(--gold)"><span class="ln w" style="width:75%"></span><span class="ln" style="width:85%"></span><span class="ln" style="width:65%"></span><span class="pl g" style="height:10px;margin-top:6px"></span></div>
+        <div style="display:grid;gap:4px;align-content:start;background:var(--surface2);border-radius:7px;padding:6px"><span class="ln w" style="width:70%"></span><span class="ln" style="width:80%"></span><span class="ln" style="width:60%"></span><span class="pl g" style="height:10px;margin-top:6px"></span></div>
+      </div></div>
+    <div class="r"><div class="t"><span class="no">06</span><h3>Команда</h3><p>Кто ведёт пару от&nbsp;первой встречи до&nbsp;последнего танца, с&nbsp;фото и&nbsp;ролями</p></div>
+      <div class="v" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-content:center">
+        <div style="display:grid;gap:4px;justify-items:center"><span style="width:34px;height:34px;border-radius:50%;background:var(--surface3)"></span><span class="ln w" style="width:80%"></span><span class="ln" style="width:60%"></span></div>
+        <div style="display:grid;gap:4px;justify-items:center"><span style="width:34px;height:34px;border-radius:50%;background:var(--surface3)"></span><span class="ln w" style="width:75%"></span><span class="ln" style="width:55%"></span></div>
+        <div style="display:grid;gap:4px;justify-items:center"><span style="width:34px;height:34px;border-radius:50%;background:var(--surface3)"></span><span class="ln w" style="width:80%"></span><span class="ln" style="width:60%"></span></div>
+      </div></div>
+    <div class="r"><div class="t"><span class="no">07</span><h3>Слова пар</h3><p>Отзывы рядом с&nbsp;кадрами их&nbsp;свадьбы, с&nbsp;именами и&nbsp;городом</p></div>
+      <div class="v" style="grid-template-columns:44px minmax(0,1fr);gap:6px">
+        <div class="ph" style="height:68px;background-image:url(img/banket.jpg)"></div>
+        <div style="display:grid;gap:4px;align-content:start"><span class="ln g" style="width:40%;height:6px"></span><span class="ln" style="width:95%"></span><span class="ln" style="width:85%"></span><span class="ln" style="width:70%"></span><span class="ln w" style="width:45%;margin-top:3px"></span></div>
+      </div></div>
+    <div class="r"><div class="t"><span class="no">08</span><h3>Новый год под ключ</h3><p>Свой раздел для бизнеса: ёлки, ярмарки, свет. Отдельная форма заявки</p></div>
+      <div class="v" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:72px;gap:4px;padding:5px">
+        <div class="ph" style="background-image:url(img/ng-elka.jpg)"></div>
+        <div class="ph" style="background-image:url(img/ng-girlyandy.jpg)"></div>
+      </div></div>
+  </div>
+  <div class="foot"><span>Набросок для&nbsp;<b>KanLee Art</b> · Алматы и&nbsp;Бишкек</span><span>FOR.MI</span></div>
+</div>
+
+<!-- 3 -->
+<div class="slide" id="s3">
+  <div class="top">
+    <div class="br"><img src="img/logo.png" alt="">Что видите вы<span>3/3</span></div>
+    <h1>Заявка приходит <em>уже с&nbsp;ответами</em></h1>
+    <p>Город, дата, гости и&nbsp;формат в&nbsp;одном письме на&nbsp;вашу почту. Пример, имена и&nbsp;цифры условные.</p>
+  </div>
+  <div class="rows" style="gap:18px;align-content:center">
+    <div class="mail"><div class="mh"><img src="img/logo.png" alt=""><span><b>Заявка с&nbsp;сайта KanLee Art</b><small>от&nbsp;Айгерим · сегодня, 21:40</small></span><em>Алматы</em></div><div class="mb">• Когда: май 2027
+• Гостей: 120
+• Формат: полная организация
+• Понравилась свадьба: банкет в&nbsp;саду
+• Айгерим, +7&nbsp;7…</div></div>
+    <div class="inbox">
+      <span class="h">Заявки за&nbsp;неделю</span>
+      <div class="it"><i class="a">Алматы</i><span>120 гостей · май 2027 · полная организация</span><small>сегодня</small></div>
+      <div class="it"><i class="b">Бишкек</i><span>60 гостей · июнь 2027 · декор и&nbsp;свет</span><small>вчера</small></div>
+      <div class="it"><i>Новый год</i><span>ТРЦ · ноябрь 2027 · оформление под ключ</span><small>пн</small></div>
+    </div>
+    <div class="pts">
+      <div><b>Город сразу</b><span>видно, кто из&nbsp;команды берёт пару</span></div>
+      <div><b>Формат и&nbsp;гости</b><span>до&nbsp;первого звонка, без «а&nbsp;сколько вас?»</span></div>
+      <div><b>Новый год отдельно</b><span>заявки бизнеса не&nbsp;теряются среди свадеб</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Набросок для&nbsp;<b>KanLee Art</b> · Алматы и&nbsp;Бишкек</span><span>FOR.MI</span></div>
+</div>
+
+</body>
+</html>
