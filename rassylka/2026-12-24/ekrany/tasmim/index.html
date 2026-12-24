@@ -3,79 +3,85 @@
 <title>Tasmim · закрытая одежда, Махачкала</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Inter+Tight:wght@400;500;600;700&display=swap">
 <style>
-:root{--ink:#1B1A24;--cream:#F6EFE6;--soft:#CFC9CF;--sand:#E3C6A2}
+:root{--bg:#F1E7DA;--navy:#1F2350;--soft:#625D6B;--gold:#96703A}
 *{box-sizing:border-box;margin:0}
-body{background:var(--ink);color:var(--cream);font-family:"Inter Tight",sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--navy);font-family:"Inter Tight",sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
 .hero{position:relative;min-height:100vh;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;padding:0 88px}
-.ph{position:absolute;z-index:-2;right:0;top:-150px;width:940px;-webkit-mask:linear-gradient(90deg,transparent 0,#000 42%);mask:linear-gradient(90deg,transparent 0,#000 42%);filter:brightness(1.12)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(27 26 36/.6) 0,transparent 22%,transparent 60%,rgb(27 26 36/.9) 90%,var(--ink) 100%)}
+.ph{position:absolute;z-index:-2;right:0;top:0;width:860px;opacity:0;transition:opacity .5s;-webkit-mask:linear-gradient(90deg,transparent 0,rgb(0 0 0/.12) 7%,rgb(0 0 0/.55) 17%,#000 28%);mask:linear-gradient(90deg,transparent 0,rgb(0 0 0/.12) 7%,rgb(0 0 0/.55) 17%,#000 28%)}
+.ph.on{opacity:1}
+.ph.l{width:770px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 66%,rgb(241 231 218/.92) 88%,var(--bg) 96%)}
 header{display:flex;align-items:center;gap:14px;padding-top:28px}
 header img{width:54px;height:54px;border-radius:50%}
 header b{font:400 25px/1 Forum;letter-spacing:.12em}
 header small{display:block;color:var(--soft);font:500 14px "Inter Tight";margin-top:5px}
-nav{margin-left:auto;display:flex;gap:30px;font-size:16px;font-weight:500}
-.txt{margin-top:84px;max-width:620px}
-.eye{color:var(--sand);font-weight:600;font-size:18px}
-h1{font:400 58px/1.1 Forum;margin:16px 0 20px}
-h1 em{font-style:normal;color:var(--sand)}
-.sub{font-size:21px;line-height:1.45;max-width:480px}
-.bar{margin-top:auto;display:grid;grid-template-columns:auto auto auto auto auto;justify-content:space-between;gap:12px;align-items:center;background:rgb(40 37 50/.74);backdrop-filter:blur(18px);border:1px solid rgb(227 198 162/.28);border-radius:24px;padding:14px;box-shadow:0 30px 70px -20px rgb(0 0 0/.7)}
-.look{display:flex;align-items:center;gap:14px;padding:7px 18px 7px 7px;border-radius:16px;border:2px solid transparent}
-.look img{width:78px;height:104px;object-fit:cover;border-radius:11px;display:block}
-.look b{display:block;font-size:17px;font-weight:600;margin-bottom:4px}
-.look span{font-size:15px;color:var(--soft);line-height:1.4;display:block}
-.look[aria-pressed=true]{border-color:var(--sand);background:rgb(227 198 162/.13)}
-.sz{padding:0 10px}
-.lb{font-size:14px;color:var(--soft);margin-bottom:9px;white-space:nowrap}
+nav{margin-left:34px;display:flex;gap:24px;font-size:16px;font-weight:500}
+.txt{margin-top:78px;max-width:620px;position:relative}
+.wing{width:66px;display:block;margin-bottom:18px}
+.eye{color:var(--gold);font-weight:600;font-size:18px}
+h1{font:400 58px/1.1 Forum;margin:14px 0 18px}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{font-size:21px;line-height:1.45;max-width:470px;color:#3D3C55}
+.ar{position:absolute;top:400px;width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 10px 30px -8px rgb(31 35 80/.4);font-size:26px;line-height:1;text-align:center}
+#prev{right:710px}#next{right:88px}
+.bar{margin-top:auto;display:grid;grid-template-columns:auto auto auto auto;justify-content:space-between;gap:14px;align-items:center;background:rgb(255 252 247/.9);backdrop-filter:blur(18px);border:1px solid #fff;border-radius:26px;padding:12px 14px;box-shadow:0 26px 60px -22px rgb(31 35 80/.45)}
+.looks{display:flex;gap:4px}
+.look{width:104px;padding:6px 4px 8px;border-radius:16px;border:2px solid transparent;text-align:center;font-size:14.5px;font-weight:600;line-height:1.2}
+.look img{width:78px;height:86px;object-fit:cover;object-position:45% 20%;border-radius:12px;display:block;margin:0 auto 7px}
+.look[aria-pressed=true]{border-color:var(--gold);background:#F6EBDA}
+.lb{font-size:14px;color:var(--soft);margin-bottom:8px;white-space:nowrap}
 .szs{display:flex;gap:7px}
-.szs button{width:44px;height:44px;border-radius:50%;background:rgb(255 255 255/.1);text-align:center;font-weight:600}
-.szs button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
-.tot{padding-left:6px}
-.sum{font:400 34px/1 Forum;color:var(--sand);white-space:nowrap}
-.go{background:var(--sand);color:#241A10;font-weight:700;font-size:19px;padding:25px 32px;border-radius:16px;text-align:center}
-.args{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;padding:22px 8px 26px;font-size:16px;color:var(--soft)}
-.args b{display:block;color:#fff;font-size:18px;font-weight:600;margin-bottom:3px}
-.msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--cream);color:var(--ink);padding:14px 20px;border-radius:14px;font-weight:600;width:max-content;max-width:90vw}
+.szs button{width:44px;height:44px;border-radius:50%;background:#EFE5D8;text-align:center;font-weight:600}
+.szs button[aria-pressed=true]{background:var(--navy);color:#fff}
+.tot{min-width:236px}
+.sum{font:400 36px/1 Forum;white-space:nowrap}
+.go{background:var(--navy);color:#fff;font-weight:700;font-size:19px;padding:26px 30px;border-radius:17px;text-align:center}
+.args{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;padding:18px 8px 22px;font-size:16px;color:var(--soft)}
+.args b{display:block;color:var(--navy);font-size:18px;font-weight:600;margin-bottom:3px}
+.msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:14px 20px;border-radius:14px;font-weight:600;width:max-content;max-width:90vw}
 @media(max-width:760px){
- .hero{padding:0 16px;min-height:100svh}
- .ph{width:530px;right:-95px;top:-62px;-webkit-mask:linear-gradient(180deg,#000 70%,transparent 98%);mask:linear-gradient(180deg,#000 70%,transparent 98%)}
- .hero::before{background:linear-gradient(180deg,rgb(27 26 36/.75) 0,rgb(27 26 36/.1) 16%,transparent 34%,rgb(27 26 36/.88) 56%,var(--ink) 72%)}
- header{padding-top:16px;gap:11px} header img{width:44px;height:44px} header b{font-size:21px} header small{font-size:13px}
- nav{display:none}
+ .hero{padding:0 14px;min-height:100svh}
+ .ph,.ph.l{width:100%;left:0;top:0;-webkit-mask:none;mask:none}
+ .hero::before{background:linear-gradient(180deg,transparent 300px,rgb(241 231 218/.9) 392px,var(--bg) 425px)}
+ header{padding-top:14px;gap:10px} header>div{background:rgb(255 252 247/.88);border-radius:12px;padding:6px 11px} header img{width:44px;height:44px} header b{font-size:19px} header small{font-size:12.5px;margin-top:2px}
+ nav,.wing,.sub,.args{display:none}
  .txt{margin-top:auto;padding-top:300px} .eye{font-size:15px}
- h1{font-size:35px;margin:7px 0 9px} .sub{font-size:16.5px;line-height:1.4}
- .bar{margin-top:16px;grid-template-columns:1fr 1fr;gap:9px;padding:10px;border-radius:22px}
- .look{gap:9px;padding:5px;white-space:nowrap} .look img{width:52px;height:70px;border-radius:9px} .look b{font-size:15px;margin-bottom:2px} .look span{font-size:13px}
- .sz{padding:0 4px} .lb{font-size:13px;margin-bottom:6px} .szs button{width:40px;height:40px}
- .sum{font-size:30px}
+ h1{font-size:36px;margin:5px 0 0}
+ .ar{top:205px;width:46px;height:46px;font-size:22px} #prev{right:auto;left:12px} #next{right:12px}
+ .bar{margin:13px 0 14px;grid-template-columns:auto auto;gap:11px;padding:10px;border-radius:22px}
+ .looks{grid-column:1/-1;justify-content:space-between;gap:0} .look{width:83px;padding:4px 0 6px;font-size:13px} .look img{width:64px;height:68px;margin-bottom:5px}
+ .lb{font-size:13px;margin-bottom:5px} .szs button{width:42px;height:42px}
+ .tot{min-width:178px} .sum{font-size:32px}
  .go{grid-column:1/-1;padding:16px;font-size:18px}
- .args{display:none}
- .txt+.bar{margin-bottom:16px}
 }
 </style></head><body>
 <section class="hero">
-<img class="ph" src="img/manzhet.jpg" alt="Манжет с металлическими крыльями Tasmim">
+<img class="ph" src="img/sviter.jpg" alt="Свитер и юбка со сборкой"><img class="ph l" src="img/longsliv.jpg" alt="Лонгслив и юбка"><img class="ph" src="img/plate.jpg" alt="Платье на молнии">
 <header><img src="img/logo.png" alt=""><div><b>TASMIM</b><small>Махачкала, Ермошкина 76</small></div>
-<nav><span>Платья</span><span>Костюмы</span><span>Юбки</span><span>Для умры</span><span>Как заказать</span></nav></header>
-<div class="txt"><p class="eye">Закрытая одежда, ателье в Махачкале</p>
-<h1>Вещи, которые узнают <em>по&nbsp;крыльям на&nbsp;манжете</em></h1>
-<p class="sub">Платья, костюмы и комплекты для умры. Выберите образ и сразу увидите цену.</p></div>
+<nav><span>Образы</span><span>Для умры</span><span>Коврики для молитвы</span></nav></header>
+<div class="txt"><img class="wing" src="img/krylya.png" alt=""><p class="eye">Закрытая одежда, ателье в Махачкале</p>
+<h1>Вещи, которые <br><em>узнают по&nbsp;крыльям</em></h1>
+<p class="sub">Листайте образы, выбирайте размер и&nbsp;сразу видите цену.</p></div>
+<button class="ar" id="prev" aria-label="Предыдущий образ">‹</button><button class="ar" id="next" aria-label="Следующий образ">›</button>
 <div class="bar">
-<button class="look" data-l="0"><img src="img/longsliv.jpg" alt=""><div><b>Лонгслив</b><span>4&nbsp;900&nbsp;₽</span><span>+ юбка 8&nbsp;500&nbsp;₽</span></div></button>
-<button class="look" data-l="1"><img src="img/sviter.jpg" alt=""><div><b>Свитер</b><span>7&nbsp;500&nbsp;₽</span><span>+ юбка 8&nbsp;500&nbsp;₽</span></div></button>
+<div class="looks"><button class="look" data-l="0"><img src="img/sviter.jpg" alt="">Свитер<br>и юбка</button><button class="look" data-l="1"><img src="img/longsliv.jpg" alt="">Лонгслив<br>и юбка</button><button class="look" data-l="2"><img src="img/plate.jpg" alt="">Платье<br>на молнии</button><button class="look" id="kov"><img src="img/kovriki.jpg" style="object-position:center" alt="">Коврики для молитвы</button></div>
 <div class="sz"><div class="lb">Размер</div><div class="szs"><button data-s="S">S</button><button data-s="M">M</button><button data-s="L">L</button></div></div>
-<div class="tot"><div class="lb">Образ с юбкой</div><div class="sum" id="s"></div></div>
+<div class="tot"><div class="lb" id="n"></div><div class="sum" id="s"></div></div>
 <button class="go" id="go">Заказать образ</button></div>
-<div class="args"><div><b>Свои крылья на вещах</b>металл или вышивка</div><div><b>Комплекты для умры</b>лёгкие и закрытые</div><div><b>Фирменная коробка</b>готовый подарок</div><div><b>Можно зайти в ателье</b>Ермошкина 76</div></div>
+<div class="args"><div><b>Свои крылья на вещах</b>металл или вышивка</div><div><b>Комплекты для умры</b>лёгкие и закрытые</div><div><b>Коврики для молитвы</b>в фирменной коробке</div><div><b>Можно примерить</b>Ермошкина 76, 2 этаж</div></div>
 </section>
 <script>
-// Цены из сторис 24.12.2026. Размерный ряд условный, уточнить у ателье
-const P=[4900,7500],SK=8500;let l=1,z='M';
-const A=q=>document.querySelectorAll(q);
+// Цены из сторис 24.12.2026, у платья цены пока нет. Размерный ряд условный, уточнить у ателье
+const P=[['Свитер 7 500 + юбка 8 500',16000],['Лонгслив 4 900 + юбка 8 500',13400],['Платье на молнии',0]];let l=0,z='M';
+const A=q=>document.querySelectorAll(q),$=i=>document.getElementById(i);
 function draw(){A('[data-l]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===l));A('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===z));
- document.getElementById('s').textContent=(P[l]+SK).toLocaleString('ru-RU')+' ₽'}
-A('[data-l]').forEach(b=>b.onclick=()=>{l=+b.dataset.l;draw()});A('[data-s]').forEach(b=>b.onclick=()=>{z=b.dataset.s;draw()});
-document.getElementById('go').onclick=()=>{const m=document.createElement('div');m.className='msg';m.textContent='Это набросок: здесь заказ с размером и суммой уйдёт в ателье';document.body.append(m);setTimeout(()=>m.remove(),3500)};
+ A('.ph').forEach((p,i)=>p.classList.toggle('on',i===l));$('n').textContent=P[l][0];$('s').textContent=P[l][1]?P[l][1].toLocaleString('ru-RU')+' ₽':'Цену уточним'}
+const go=i=>{l=(i+3)%3;draw()};
+A('[data-l]').forEach(b=>b.onclick=()=>go(+b.dataset.l));A('[data-s]').forEach(b=>b.onclick=()=>{z=b.dataset.s;draw()});
+$('prev').onclick=()=>go(l-1);$('next').onclick=()=>go(l+1);
+let x0;const h=document.querySelector('.hero');h.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});h.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(l+(d<0?1:-1))});
+const say=t=>{const m=document.createElement('div');m.className='msg';m.textContent=t;document.body.append(m);setTimeout(()=>m.remove(),3500)};
+$('go').onclick=()=>say('Это набросок: здесь заказ с размером и суммой уйдёт в ателье');$('kov').onclick=()=>say('Это набросок: здесь откроются коврики');
 draw();
 </script></body></html>
