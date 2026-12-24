@@ -1,0 +1,10 @@
+{
+ "eyebrow":"Tasmim · главный экран",
+ "title":"Клиентка сама собирает образ, <em>вам&nbsp;приходит готовый&nbsp;заказ</em>",
+ "chips":["Цена видна сразу","Размер уже в заказе","Успеть к Рамадану"],
+ "bg":"#1B1A24","ink":"#F6EFE6","label":"#E3C6A2","accent":"#8A6748","accentText":"#E3C6A2",
+ "backdrop":"radial-gradient(60% 40% at 85% 65%,rgb(190 150 110/.42),transparent 70%),radial-gradient(50% 35% at 8% 72%,rgb(78 76 130/.5),transparent 70%),#1B1A24",
+ "logo":"img/logo.png",
+ "fontsUrl":"https://fonts.googleapis.com/css2?family=Forum&family=Inter+Tight:wght@600;700;800&display=swap",
+ "titleFont":"Forum,serif","titleWeight":400,"titleSize":32,"emStyle":"normal","uiFont":"'Inter Tight',sans-serif"
+}

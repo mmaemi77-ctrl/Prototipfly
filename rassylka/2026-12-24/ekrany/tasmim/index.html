@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tasmim · закрытая одежда, Махачкала</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#1B1A24;--cream:#F6EFE6;--soft:#CFC9CF;--sand:#E3C6A2}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:var(--cream);font-family:"Inter Tight",sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.hero{position:relative;min-height:100vh;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;padding:0 88px}
+.ph{position:absolute;z-index:-2;right:0;top:-150px;width:940px;-webkit-mask:linear-gradient(90deg,transparent 0,#000 42%);mask:linear-gradient(90deg,transparent 0,#000 42%);filter:brightness(1.12)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(27 26 36/.6) 0,transparent 22%,transparent 60%,rgb(27 26 36/.9) 90%,var(--ink) 100%)}
+header{display:flex;align-items:center;gap:14px;padding-top:28px}
+header img{width:54px;height:54px;border-radius:50%}
+header b{font:400 25px/1 Forum;letter-spacing:.12em}
+header small{display:block;color:var(--soft);font:500 14px "Inter Tight";margin-top:5px}
+nav{margin-left:auto;display:flex;gap:30px;font-size:16px;font-weight:500}
+.txt{margin-top:84px;max-width:620px}
+.eye{color:var(--sand);font-weight:600;font-size:18px}
+h1{font:400 58px/1.1 Forum;margin:16px 0 20px}
+h1 em{font-style:normal;color:var(--sand)}
+.sub{font-size:21px;line-height:1.45;max-width:480px}
+.bar{margin-top:auto;display:grid;grid-template-columns:auto auto auto auto auto;justify-content:space-between;gap:12px;align-items:center;background:rgb(40 37 50/.74);backdrop-filter:blur(18px);border:1px solid rgb(227 198 162/.28);border-radius:24px;padding:14px;box-shadow:0 30px 70px -20px rgb(0 0 0/.7)}
+.look{display:flex;align-items:center;gap:14px;padding:7px 18px 7px 7px;border-radius:16px;border:2px solid transparent}
+.look img{width:78px;height:104px;object-fit:cover;border-radius:11px;display:block}
+.look b{display:block;font-size:17px;font-weight:600;margin-bottom:4px}
+.look span{font-size:15px;color:var(--soft);line-height:1.4;display:block}
+.look[aria-pressed=true]{border-color:var(--sand);background:rgb(227 198 162/.13)}
+.sz{padding:0 10px}
+.lb{font-size:14px;color:var(--soft);margin-bottom:9px;white-space:nowrap}
+.szs{display:flex;gap:7px}
+.szs button{width:44px;height:44px;border-radius:50%;background:rgb(255 255 255/.1);text-align:center;font-weight:600}
+.szs button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+.tot{padding-left:6px}
+.sum{font:400 34px/1 Forum;color:var(--sand);white-space:nowrap}
+.go{background:var(--sand);color:#241A10;font-weight:700;font-size:19px;padding:25px 32px;border-radius:16px;text-align:center}
+.args{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;padding:22px 8px 26px;font-size:16px;color:var(--soft)}
+.args b{display:block;color:#fff;font-size:18px;font-weight:600;margin-bottom:3px}
+.msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--cream);color:var(--ink);padding:14px 20px;border-radius:14px;font-weight:600;width:max-content;max-width:90vw}
+@media(max-width:760px){
+ .hero{padding:0 16px;min-height:100svh}
+ .ph{width:530px;right:-95px;top:-62px;-webkit-mask:linear-gradient(180deg,#000 70%,transparent 98%);mask:linear-gradient(180deg,#000 70%,transparent 98%)}
+ .hero::before{background:linear-gradient(180deg,rgb(27 26 36/.75) 0,rgb(27 26 36/.1) 16%,transparent 34%,rgb(27 26 36/.88) 56%,var(--ink) 72%)}
+ header{padding-top:16px;gap:11px} header img{width:44px;height:44px} header b{font-size:21px} header small{font-size:13px}
+ nav{display:none}
+ .txt{margin-top:auto;padding-top:300px} .eye{font-size:15px}
+ h1{font-size:35px;margin:7px 0 9px} .sub{font-size:16.5px;line-height:1.4}
+ .bar{margin-top:16px;grid-template-columns:1fr 1fr;gap:9px;padding:10px;border-radius:22px}
+ .look{gap:9px;padding:5px;white-space:nowrap} .look img{width:52px;height:70px;border-radius:9px} .look b{font-size:15px;margin-bottom:2px} .look span{font-size:13px}
+ .sz{padding:0 4px} .lb{font-size:13px;margin-bottom:6px} .szs button{width:40px;height:40px}
+ .sum{font-size:30px}
+ .go{grid-column:1/-1;padding:16px;font-size:18px}
+ .args{display:none}
+ .txt+.bar{margin-bottom:16px}
+}
+</style></head><body>
+<section class="hero">
+<img class="ph" src="img/manzhet.jpg" alt="Манжет с металлическими крыльями Tasmim">
+<header><img src="img/logo.png" alt=""><div><b>TASMIM</b><small>Махачкала, Ермошкина 76</small></div>
+<nav><span>Платья</span><span>Костюмы</span><span>Юбки</span><span>Для умры</span><span>Как заказать</span></nav></header>
+<div class="txt"><p class="eye">Закрытая одежда, ателье в Махачкале</p>
+<h1>Вещи, которые узнают <em>по&nbsp;крыльям на&nbsp;манжете</em></h1>
+<p class="sub">Платья, костюмы и комплекты для умры. Выберите образ и сразу увидите цену.</p></div>
+<div class="bar">
+<button class="look" data-l="0"><img src="img/longsliv.jpg" alt=""><div><b>Лонгслив</b><span>4&nbsp;900&nbsp;₽</span><span>+ юбка 8&nbsp;500&nbsp;₽</span></div></button>
+<button class="look" data-l="1"><img src="img/sviter.jpg" alt=""><div><b>Свитер</b><span>7&nbsp;500&nbsp;₽</span><span>+ юбка 8&nbsp;500&nbsp;₽</span></div></button>
+<div class="sz"><div class="lb">Размер</div><div class="szs"><button data-s="S">S</button><button data-s="M">M</button><button data-s="L">L</button></div></div>
+<div class="tot"><div class="lb">Образ с юбкой</div><div class="sum" id="s"></div></div>
+<button class="go" id="go">Заказать образ</button></div>
+<div class="args"><div><b>Свои крылья на вещах</b>металл или вышивка</div><div><b>Комплекты для умры</b>лёгкие и закрытые</div><div><b>Фирменная коробка</b>готовый подарок</div><div><b>Можно зайти в ателье</b>Ермошкина 76</div></div>
+</section>
+<script>
+// Цены из сторис 24.12.2026. Размерный ряд условный, уточнить у ателье
+const P=[4900,7500],SK=8500;let l=1,z='M';
+const A=q=>document.querySelectorAll(q);
+function draw(){A('[data-l]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===l));A('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===z));
+ document.getElementById('s').textContent=(P[l]+SK).toLocaleString('ru-RU')+' ₽'}
+A('[data-l]').forEach(b=>b.onclick=()=>{l=+b.dataset.l;draw()});A('[data-s]').forEach(b=>b.onclick=()=>{z=b.dataset.s;draw()});
+document.getElementById('go').onclick=()=>{const m=document.createElement('div');m.className='msg';m.textContent='Это набросок: здесь заказ с размером и суммой уйдёт в ателье';document.body.append(m);setTimeout(()=>m.remove(),3500)};
+draw();
+</script></body></html>
