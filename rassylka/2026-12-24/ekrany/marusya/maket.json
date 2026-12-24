@@ -1,0 +1,27 @@
+{
+ "eyebrow": "Домик у Маруси · главный экран",
+ "title": "Гость сам видит цену <em>и&nbsp;бронирует дату</em>",
+ "chips": [
+  "Без «сколько стоит?»",
+  "Заявка сразу с датой",
+  "Баня и купель в цене"
+ ],
+ "bg": "#17110F",
+ "ink": "#FBF3E6",
+ "label": "#F4B963",
+ "accent": "#D9782E",
+ "accentText": "#F4B963",
+ "photo": "img/kupel.jpg",
+ "logo": "img/logo.png",
+ "fontsUrl": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Unbounded:wght@500;600&display=swap",
+ "titleFont": "Unbounded,sans-serif",
+ "titleWeight": 500,
+ "titleSize": 24,
+ "titleTracking": "-.02em",
+ "emStyle": "normal",
+ "emGradient": "linear-gradient(95deg,#FFD894,#F2A24B)",
+ "uiFont": "'Inter Tight',sans-serif",
+ "photoPlace": "left -150px bottom -30px/760px auto",
+ "photoOpacity": 1,
+ "photoShade": "linear-gradient(180deg,#17110F 0,#17110F 28%,rgb(23 17 15/.45) 52%,rgb(23 17 15/.1) 72%,rgb(23 17 15/.75) 100%)"
+}

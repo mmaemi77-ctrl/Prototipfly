@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Домик у Маруси · A-frame под Уфой</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap">
+<style>
+:root{--night:#10142A;--sky:#3A4468;--cream:#FBF3E6;--soft:#D5D6E2;--gold:#F4B963;--ember:#E98B3C}
+*{box-sizing:border-box;margin:0}
+body{background:var(--night);color:var(--cream);font-family:"Inter Tight",sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.hero{position:relative;min-height:100vh;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#262E50 0,#2B3356 45%,#141830 78%,#10142A 100%);display:flex;flex-direction:column;padding:0 88px}
+.ph{position:absolute;z-index:-2;right:-20px;top:-318px;width:1060px;-webkit-mask:linear-gradient(90deg,transparent 2%,#000 40%);mask:linear-gradient(90deg,transparent 2%,#000 40%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(620px 420px at 73% 47%,rgb(244 170 80/.17),transparent 70%),linear-gradient(180deg,rgb(16 20 42/.5) 0,transparent 20%,transparent 58%,rgb(16 20 42/.88) 84%,var(--night) 96%)}
+header{display:flex;align-items:center;gap:14px;padding-top:28px}
+header img{width:58px;height:58px;border-radius:50%}
+header b{font:500 17px/1.2 Unbounded}
+header small{display:block;color:var(--soft);font:500 14px "Inter Tight";margin-top:4px}
+nav{margin-left:auto;display:flex;gap:30px;font-size:16px;font-weight:500}
+.txt{margin-top:84px;max-width:610px}
+.eye{color:var(--gold);font-weight:600;font-size:18px}
+h1{font:500 44px/1.17 Unbounded;letter-spacing:-.025em;margin:16px 0 20px;text-wrap:balance}
+h1 em{font-style:normal;background:linear-gradient(95deg,#FFD894,#F2A24B 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:21px;line-height:1.45;max-width:500px;color:#ECEBF1}
+.sub b{color:#fff;font-weight:700}
+.bar{margin-top:auto;display:grid;grid-template-columns:1.25fr .85fr .85fr 1.05fr auto;align-items:center;background:rgb(24 28 52/.62);backdrop-filter:blur(18px);border:1px solid rgb(255 226 180/.25);border-radius:24px;padding:16px 16px 16px 10px;box-shadow:0 30px 70px -20px rgb(0 0 0/.7)}
+.c{padding:4px 20px;border-right:1px solid rgb(255 255 255/.14)}
+.c.t{border:0}
+.c label{display:block;font-size:14px;color:var(--soft);margin-bottom:7px}
+.st{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600;font-size:19px;white-space:nowrap}
+.st button{width:32px;height:32px;border-radius:50%;background:rgb(255 255 255/.12);font-size:18px;line-height:1;flex:none}
+.sum{font:600 25px/1.2 Unbounded;color:var(--gold);white-space:nowrap}
+.go{background:linear-gradient(180deg,#FFCB7C,#EE9A42);color:#2A1706;font-weight:700;font-size:19px;padding:23px 32px;border-radius:16px;box-shadow:0 12px 34px -8px rgb(240 150 60/.7)}
+.args{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;padding:24px 8px 28px;font-size:16px;color:var(--soft)}
+.args b{display:block;color:#fff;font-size:18px;font-weight:600;margin-bottom:3px}
+.msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--cream);color:#2A1706;padding:14px 20px;border-radius:14px;font-weight:600;width:max-content;max-width:90vw}
+.m{display:none}
+@media(max-width:760px){
+ .hero{padding:0 18px;min-height:100svh;background:linear-gradient(180deg,#3A4468 0,#3A4468 22%,#10142A 80%)}
+ .ph{width:545px;left:-128px;right:auto;top:34px;-webkit-mask:linear-gradient(180deg,transparent 0,#000 18%,#000 80%,transparent 98%);mask:linear-gradient(180deg,transparent 0,#000 18%,#000 80%,transparent 98%)}
+ .hero::before{background:linear-gradient(180deg,rgb(16 20 42/.55) 0,rgb(16 20 42/.12) 40%,transparent 60%,rgb(16 20 42/.9) 84%,var(--night) 100%)}
+ header{padding-top:16px;gap:11px} header img{width:46px;height:46px} header b{font-size:14px} header small{font-size:13px}
+ nav{display:none}
+ .txt{margin-top:20px} .eye{font-size:15px}
+ h1{font-size:27px;margin:8px 0 10px} .sub{font-size:16.5px;line-height:1.4}
+ .bar{grid-template-columns:1fr 1fr;gap:9px 0;padding:12px;border-radius:22px;background:rgb(24 28 52/.72)}
+ .c{padding:0 10px} .c.d{grid-column:1/-1;border:0;border-bottom:1px solid rgb(255 255 255/.14);padding-bottom:11px}
+ .c.g{border:0} .c.t{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+ .c label{font-size:13px;margin-bottom:5px} .c.t label{margin:0;font-size:14.5px} .st{font-size:17px} .sum{font-size:22px}
+ .go{grid-column:1/-1;padding:16px;font-size:18px}
+ .args div:nth-child(n+3){display:none}
+ .args{grid-template-columns:1fr 1fr;padding:14px 4px 20px;font-size:14px} .args b{font-size:15.5px}
+}
+</style></head><body>
+<section class="hero">
+<img class="ph" src="img/dom.jpg" alt="Домик у Маруси зимним вечером">
+<header><img src="img/logo.png" alt=""><div><b>Домик у Маруси</b><small>Русский Юрмаш</small></div>
+<nav><span>Дом</span><span>Баня и купель</span><span>Цены</span><span>Отзывы</span><span>Как доехать</span></nav></header>
+<div class="txt"><p class="eye">A-frame в 15 минутах от Уфы</p>
+<h1>Баня и купель <em>без счёта часов</em></h1>
+<p class="sub">Дом с панорамными окнами, купель и мангал только для вас.<br>Всё в цене: <b>от&nbsp;10&nbsp;000&nbsp;₽ за&nbsp;двоих</b></p></div>
+<div class="bar">
+<div class="c d"><label>Заезд в 17:00</label><div class="st"><button data-k="d" data-v="-1" aria-label="Раньше">‹</button><span id="d"></span><button data-k="d" data-v="1" aria-label="Позже">›</button></div></div>
+<div class="c"><label>Ночей</label><div class="st"><button data-k="n" data-v="-1" aria-label="Меньше ночей">−</button><span id="n"></span><button data-k="n" data-v="1" aria-label="Больше ночей">+</button></div></div>
+<div class="c g"><label>Взрослых</label><div class="st"><button data-k="g" data-v="-1" aria-label="Меньше гостей">−</button><span id="g"></span><button data-k="g" data-v="1" aria-label="Больше гостей">+</button></div></div>
+<div class="c t"><label>Баня и купель в цене</label><div class="sum" id="s"></div></div>
+<button class="go" id="go">Забронировать</button></div>
+<div class="args"><div><b>Без чужих гостей</b>дом и двор только ваши</div><div><b>До 6 гостей</b>дети до 14 лет бесплатно</div><div><b>Купель фурако</b>чистят после каждого гостя</div><div><b>15 минут от Уфы</b>выезд в 12:00, без спешки</div></div>
+</section>
+<script>
+// Цены из закрепа: пн–чт 10 000 ₽, пт–вс 12 000 ₽ за двоих, доп. гость +1 000 ₽ (считаем за ночь, уточнить у хозяев)
+const min=new Date(2027,0,11),S={d:4,n:1,g:4},L={d:[0,60],n:[1,7],g:[1,6]},$=i=>document.getElementById(i);
+function draw(){const a=new Date(min);a.setDate(a.getDate()+S.d);
+ $('d').textContent=a.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long'});
+ let sum=0;for(let i=0;i<S.n;i++){const x=new Date(a);x.setDate(x.getDate()+i);sum+=([1,2,3,4].includes(x.getDay())?10000:12000)+Math.max(0,S.g-2)*1000}
+ $('n').textContent=S.n;$('g').textContent=S.g;$('s').textContent=sum.toLocaleString('ru-RU')+' ₽'}
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=Math.min(L[k][1],Math.max(L[k][0],S[k]+ +b.dataset.v));draw()});
+$('go').onclick=()=>{const m=document.createElement('div');m.className='msg';m.textContent='Это набросок: здесь заявка с датой и суммой уйдёт хозяевам';document.body.append(m);setTimeout(()=>m.remove(),3500)};
+draw();
+</script></body></html>
