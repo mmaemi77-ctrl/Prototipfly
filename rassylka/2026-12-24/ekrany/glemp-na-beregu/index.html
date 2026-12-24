@@ -1,0 +1,43 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Глемп «На Берегу»</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#141A20;color:#F5F1EB;font-family:'Inter Tight',sans-serif}
+.hero{position:relative;height:100vh;min-height:780px;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
+.ph{position:absolute;z-index:-1;right:0;top:0;width:780px;height:100%;background:url(doma.jpg) 50% 0/cover}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#141A20 0%,rgb(20 26 32/.8) 10%,rgb(20 26 32/.35) 22%,transparent 38%),linear-gradient(0deg,#141A20 5%,rgb(20 26 32/.75) 14%,transparent 28%),linear-gradient(180deg,rgb(20 26 32/.5),transparent 14%)}
+header{display:flex;align-items:center;justify-content:space-between;padding:30px 88px;font-weight:600;font-size:17px}
+.lg{display:flex;align-items:center;gap:12px;font:600 17px Unbounded}
+.lg svg{width:38px}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 88px}
+.k{color:#F0A077;font-weight:600;font-size:18px;margin-bottom:18px}
+h1{font:600 44px/1.18 Unbounded;letter-spacing:-.02em;max-width:760px}
+.sub{font-size:21px;line-height:1.45;margin:20px 0 34px;max-width:560px;text-wrap:balance;color:#E4DFD8}
+form{width:760px;background:rgb(20 26 32/.72);backdrop-filter:blur(16px);border:1px solid rgb(255 255 255/.18);border-radius:22px;padding:22px}
+.r{display:grid;grid-template-columns:1fr 1.15fr .9fr;gap:12px}
+.f{background:rgb(255 255 255/.1);border-radius:13px;padding:11px 16px}
+.f small{display:block;font-size:14px;color:#C9C6C1;margin-bottom:3px}.f b{font-size:18px;font-weight:600}
+.b{display:flex;align-items:center;gap:10px;margin-top:14px}
+.c{border:1px solid rgb(255 255 255/.32);border-radius:99px;padding:10px 17px;font-size:16px;font-weight:500}
+.c.on{background:#F5F1EB;color:#141A20;border-color:#F5F1EB}
+button{margin-left:auto;border:0;border-radius:14px;background:#C4552E;color:#fff;font:700 18px 'Inter Tight';padding:17px 30px}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:0 88px;padding:22px 0 30px;border-top:1px solid rgb(255 255 255/.2);font-size:16px;color:#D9D5CF}
+.st b{display:block;font-size:19px;color:#fff;margin-bottom:2px}
+@media(max-width:700px){
+.ph{width:100%;height:560px;background-position:72% 0}
+.ph::after{background:linear-gradient(0deg,#141A20 4%,rgb(20 26 32/.85) 26%,transparent 50%),linear-gradient(180deg,rgb(20 26 32/.6),transparent 18%)}
+header{padding:20px}.tel{display:none}.lg{font-size:15px}
+main{padding:0 20px;justify-content:flex-end}
+.k{font-size:15px;margin-bottom:10px}h1{font-size:28px}h1 span{display:none}.sub{font-size:16.5px;margin:12px 0 18px}
+form{width:100%;padding:14px;border-radius:20px}.r{grid-template-columns:1fr 1fr;gap:8px}.r .f:nth-child(3){display:none}.f{padding:9px 12px}.f small{font-size:13px}.f b{font-size:16px}
+.b{flex-wrap:wrap;gap:7px;margin-top:10px}.c{font-size:15px;padding:8px 13px}button{width:100%;padding:16px;margin-top:4px}
+.st{grid-template-columns:1fr 1fr;margin:16px 20px 0;padding:14px 0 20px;gap:12px;font-size:14px}.st b{font-size:16px}.st div:nth-child(n+3){display:none}}
+</style></head><body><section class="hero"><div class="ph"></div>
+<header><div class="lg"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="20" r="18"/><path d="M9 27 20 10l11 17M17 27v-6h6v6M6 30q7-4 14 0t14 0"/></svg>На Берегу</div><div class="tel">+7 917 308-73-99</div></header>
+<main><div class="k">Аренда A-frame в Шумейке, рядом с Саратовом</div>
+<h1>Дом у Волги, <span>панорамная </span>баня и&nbsp;чан</h1>
+<p class="sub">Выберите дом и даты, добавьте баню или чан. Всё в&nbsp;одной заявке.</p>
+<form><div class="r"><div class="f"><small>Дом</small><b>«Закат»</b></div><div class="f"><small>Даты</small><b>8–10 января</b></div><div class="f"><small>Гости</small><b>4 человека</b></div></div>
+<div class="b"><span class="c on">Баня</span><span class="c on">Чан</span><span class="c">Купель</span><button type="button">Отправить заявку</button></div></form></main>
+<div class="st"><div><b>4 дома A-frame</b>с беседками</div><div><b>2 бани</b>с панорамными окнами</div><div><b>Чаны и купели</b>горячие и холодные</div><div><b>Бассейн и сапы</b>и велосипеды</div></div>
+</section></body></html>

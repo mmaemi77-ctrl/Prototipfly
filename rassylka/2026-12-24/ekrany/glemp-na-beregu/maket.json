@@ -1,0 +1,4 @@
+{"eyebrow":"Глемп «На Берегу»","title":"Гость сам выбирает дом, даты и баню.<br><em>Вам приходит готовая заявка</em>","chips":["Дом и даты сразу в заявке","Баня и чан в один клик","Без поиска дат по хайлайтс"],
+"bg":"#141A20","ink":"#F5F1EB","label":"#F0A077","accent":"#C4552E","accentText":"#F0A077",
+"fontsUrl":"https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Inter+Tight:wght@600;700;800&display=swap","titleFont":"Unbounded","titleWeight":600,"titleSize":20,"titleTracking":"-.02em","emStyle":"normal","uiFont":"'Inter Tight',sans-serif",
+"backdrop":"radial-gradient(circle at 80% 45%,rgb(196 85 46/.45),transparent 48%),radial-gradient(circle at 10% 90%,rgb(90 120 145/.4),transparent 50%)"}
