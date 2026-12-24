@@ -1,0 +1,11 @@
+{
+ "eyebrow":"Живой родник · главный экран",
+ "title":"Гость сам выбирает дом, <em>дату&nbsp;и&nbsp;видит&nbsp;цену</em>",
+ "chips":["11 домов в одном месте","Чан и сауна в заявке","Цена сразу"],
+ "bg":"#0B1A13","ink":"#FBF5E8","label":"#F6BE62","accent":"#B9782A","accentText":"#F6BE62",
+ "photo":"img/les.jpg","logo":"img/logo.png","photoPlace":"left 0 top 150px/640px auto","photoOpacity":1,
+ "photoShade":"linear-gradient(180deg,#0B1A13 0,#0B1A13 30%,rgb(11 26 19/.45) 58%,rgb(11 26 19/.35) 75%,rgb(11 26 19/.8) 100%)",
+ "fontsUrl":"https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Unbounded:wght@500;600&display=swap",
+ "titleFont":"Unbounded,sans-serif","titleWeight":500,"titleSize":24,"titleTracking":"-.02em","emStyle":"normal",
+ "emGradient":"linear-gradient(95deg,#FFE0A0,#F2AE4B)","uiFont":"'Inter Tight',sans-serif"
+}

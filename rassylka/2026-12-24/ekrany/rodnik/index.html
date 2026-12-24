@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Живой родник · A-frame в дубовом лесу под Уфой</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap">
+<style>
+:root{--deep:#0B1A13;--green:#14301F;--cream:#FBF5E8;--soft:#CBD6CC;--gold:#F6BE62}
+*{box-sizing:border-box;margin:0}
+body{background:var(--deep);color:var(--cream);font-family:"Inter Tight",sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.hero{position:relative;min-height:100vh;overflow:hidden;isolation:isolate;background:radial-gradient(900px 700px at 20% 30%,#1D4530,var(--deep) 85%);display:flex;flex-direction:column;padding:0 88px}
+.ph{position:absolute;z-index:-2;right:0;top:0;width:900px;-webkit-mask:linear-gradient(90deg,transparent 0,#000 24%);mask:linear-gradient(90deg,transparent 0,#000 24%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(11 26 19/.72) 0,transparent 17%,transparent 80%,rgb(11 26 19/.86) 92%,var(--deep) 100%)}
+header{display:flex;align-items:center;gap:14px;padding-top:24px}
+header img{width:58px;height:58px;border-radius:50%}
+header b{font:500 17px/1.2 Unbounded}
+header small{display:block;color:var(--soft);font:500 14px "Inter Tight";margin-top:4px}
+nav{margin-left:auto;display:flex;gap:28px;font-size:16px;font-weight:600;text-shadow:0 1px 8px rgb(0 0 0/.6)}
+.txt{margin-top:44px;max-width:570px}
+.eye{color:var(--gold);font-weight:600;font-size:18px}
+h1{font:500 44px/1.17 Unbounded;letter-spacing:-.025em;margin:12px 0 16px}
+h1 em{font-style:normal;background:linear-gradient(95deg,#FFE0A0,#F2AE4B 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:20px;line-height:1.42;color:#E9EFE8;max-width:500px} .sub b{color:#fff}
+.card{margin-top:26px;width:540px;background:rgb(16 40 27/.74);backdrop-filter:blur(18px);border:1px solid rgb(246 214 150/.28);border-radius:24px;padding:18px;box-shadow:0 30px 70px -20px rgb(0 0 0/.75);display:grid;gap:14px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{border:1.5px solid rgb(255 255 255/.16);border-radius:14px;padding:11px 10px;text-align:left;font-weight:600;font-size:16px;line-height:1.2;white-space:nowrap}
+.seg small{display:block;color:var(--soft);font-weight:500;font-size:14px;margin-top:3px}
+.seg .on{border-color:var(--gold);background:rgb(246 190 98/.16)}
+.row{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+.st{display:flex;align-items:center;justify-content:space-between;gap:6px;background:rgb(255 255 255/.07);border-radius:14px;padding:8px;font-weight:600;font-size:17px;white-space:nowrap}
+.st button{width:32px;height:32px;border-radius:50%;background:rgb(255 255 255/.13);font-size:18px;line-height:1;flex:none}
+.ext{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ext button{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:500;text-align:left;white-space:nowrap}
+.ext i{width:22px;height:22px;border-radius:7px;border:1.5px solid rgb(255 255 255/.4);display:grid;place-items:center;font:700 14px/1 "Inter Tight";color:transparent;flex:none}
+.ext .on i{background:var(--gold);border-color:var(--gold);color:#23180A}
+.pay{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid rgb(255 255 255/.14);padding-top:14px}
+.pay small{display:block;color:var(--soft);font-size:14px;margin-bottom:3px}
+.sum{font:600 27px/1.15 Unbounded;color:var(--gold);white-space:nowrap}
+.go{background:linear-gradient(180deg,#FFD182,#EFA544);color:#23180A;font-weight:700;font-size:19px;padding:19px 34px;border-radius:16px;box-shadow:0 12px 34px -8px rgb(240 165 68/.6)}
+.args{margin-top:auto;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;padding:20px 4px 26px;font-size:16px;color:var(--soft)}
+.args b{display:block;color:#fff;font-size:18px;font-weight:600;margin-bottom:3px}
+.msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--cream);color:#23180A;padding:14px 20px;border-radius:14px;font-weight:600;width:max-content;max-width:90vw}
+@media(max-width:760px){
+ .hero{padding:0 16px;min-height:100svh;background:linear-gradient(180deg,#14301F 0,#1C3D2C 30%,var(--deep) 75%)}
+ .ph{width:450px;left:-36px;right:auto;top:196px;-webkit-mask:linear-gradient(180deg,transparent 0,#000 13%,#000 78%,transparent 98%);mask:linear-gradient(180deg,transparent 0,#000 13%,#000 78%,transparent 98%)}
+ .hero::before{background:linear-gradient(180deg,transparent 68%,rgb(11 26 19/.75) 88%,var(--deep) 100%)}
+ header{padding-top:14px;gap:11px} header img{width:44px;height:44px} header b{font-size:14px} header small{font-size:13px} nav{display:none}
+ .txt{margin-top:14px} .eye{font-size:15px} h1{font-size:28px;margin:6px 0 8px} .sub{font-size:16px;line-height:1.36}
+ .card{margin-top:auto;margin-bottom:16px;width:auto;padding:12px;gap:9px;border-radius:22px;background:rgb(16 40 27/.84)}
+ .seg{gap:6px} .seg button{font-size:14px;padding:8px} .seg small{font-size:13px;margin-top:1px}
+ .st{font-size:15.5px;padding:6px} .ext button{font-size:14.5px;gap:7px}
+ .pay{padding-top:10px} .sum{font-size:22px} .pay small{font-size:13px} .go{font-size:17px;padding:15px 20px}
+ .args{display:none}
+}
+</style></head><body>
+<section class="hero">
+<img class="ph" src="img/dom.jpg" alt="Дом A-frame и банный чан зимой">
+<header><img src="img/logo.png" alt=""><div><b>Живой родник</b><small>Йәншишмә</small></div>
+<nav><span>Дома</span><span>Чан и сауна</span><span>Цены</span><span>Гости</span><span>+7 961 355-23-23</span></nav></header>
+<div class="txt"><p class="eye">Блохино, 20 минут от Уфы</p>
+<h1>Свой A-frame <br><em>в дубовом лесу</em></h1>
+<p class="sub">Дом на двоих или на компанию до шести, рядом сауна и чан. <b>От&nbsp;6&nbsp;500&nbsp;₽ за&nbsp;сутки</b></p></div>
+<div class="card">
+<div class="seg"><button data-h="0">На двоих<small>до 2 гостей</small></button><button data-h="1">Компакт<small>3–4 гостя</small></button><button data-h="2">Компания<small>5–6 гостей</small></button></div>
+<div class="row"><div class="st"><button data-k="d" data-v="-1" aria-label="Раньше">‹</button><span id="d"></span><button data-k="d" data-v="1" aria-label="Позже">›</button></div>
+<div class="st"><button data-k="n" data-v="-1" aria-label="Меньше суток">−</button><span id="n"></span><button data-k="n" data-v="1" aria-label="Больше суток">+</button></div></div>
+<div class="ext"><button data-e="0"><i>✓</i>Чан, 3 500 ₽</button><button data-e="1"><i>✓</i>Сауна, 4 500 ₽</button></div>
+<div class="pay"><div><small>Итого</small><div class="sum" id="s"></div></div><button class="go" id="go">Забронировать</button></div>
+</div>
+<div class="args"><div><b>11 домов в лесу</b>от двоих до шести гостей</div><div><b>Чан на террасе</b>под открытым небом</div><div><b>Сауна</b>два часа за 4 500 ₽</div><div><b>20 минут от Уфы</b>Блохино, Мирная, 7А</div></div>
+</section>
+<script>
+// Прайс из сторис от 20.10.2026: вс–чт / пт–сб за сутки; сауна 2 часа 4 500 ₽, банный чан 3 500 ₽
+const P=[[6500,8500],[8500,11500],[11500,14500]],E=[3500,4500],L={d:[0,60],n:[1,7]},S={h:0,d:4,n:1,e:[true,false]},min=new Date(2027,0,11);
+const $=i=>document.getElementById(i),all=q=>document.querySelectorAll(q);
+function draw(){const a=new Date(min);a.setDate(a.getDate()+S.d);
+ $('d').textContent=a.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long'});
+ $('n').textContent=S.n===1?'1 сутки':S.n+' суток';
+ let t=0;for(let i=0;i<S.n;i++){const x=new Date(a);x.setDate(x.getDate()+i);t+=P[S.h][x.getDay()>4?1:0]}
+ S.e.forEach((v,i)=>t+=v?E[i]:0);$('s').textContent=t.toLocaleString('ru-RU')+' ₽';
+ all('[data-h]').forEach(b=>{b.classList.toggle('on',+b.dataset.h===S.h);b.setAttribute('aria-pressed',+b.dataset.h===S.h)});
+ all('[data-e]').forEach(b=>{b.classList.toggle('on',S.e[b.dataset.e]);b.setAttribute('aria-pressed',S.e[b.dataset.e])})}
+all('[data-h]').forEach(b=>b.onclick=()=>{S.h=+b.dataset.h;draw()});
+all('[data-e]').forEach(b=>b.onclick=()=>{S.e[b.dataset.e]=!S.e[b.dataset.e];draw()});
+all('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=Math.min(L[k][1],Math.max(L[k][0],S[k]+ +b.dataset.v));draw()});
+$('go').onclick=()=>{const m=document.createElement('div');m.className='msg';m.textContent='Это набросок: здесь заявка с домом, датой и суммой уйдёт вам';document.body.append(m);setTimeout(()=>m.remove(),3500)};
+draw();
+</script></body></html>
